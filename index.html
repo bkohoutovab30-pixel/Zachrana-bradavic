@@ -349,6 +349,33 @@ label{color:#c9bda8}
  .panel{border-radius:2px}
 }
 
+
+/* SAMOSTATNÁ PROMÍTACÍ OBRAZOVKA */
+body.tv-mode{background:radial-gradient(ellipse at 50% 0%,#454238 0,#242521 42%,#0b0c0b 100%);overflow-x:hidden}
+body.tv-mode:before{opacity:.24}
+body.tv-mode header{min-height:0;padding:20px 12px 12px}
+body.tv-mode header .kicker{display:block;font-size:13px}
+body.tv-mode header h1{font-size:clamp(34px,5vw,64px);margin:7px 0}
+body.tv-mode header .sub{font-size:clamp(15px,2vw,22px)}
+body.tv-mode main{max-width:1500px;padding:12px 3vw 40px}
+body.tv-mode #welcome,body.tv-mode #game,body.tv-mode footer{display:none!important}
+#tvScreen{display:none}
+body.tv-mode #tvScreen{display:block}
+#tvStage{max-width:1250px;margin:0 auto}
+#tvStage .panel{padding:clamp(22px,4vw,55px);font-size:clamp(18px,2vw,27px)}
+#tvStage h2{font-size:clamp(32px,5vw,58px)}
+#tvStage h3{font-size:clamp(24px,3vw,36px)}
+#tvStage p{line-height:1.55}
+#tvStage .scene-art{max-width:1000px}
+#tvStage .scene-art svg{max-height:360px}
+#tvStage button,#tvStage input,#tvStage select,#tvStage textarea,#tvStage label,#tvStage .toolbar{display:none!important}
+#tvStage .roster-row{grid-template-columns:1fr}
+#tvStage .roster-row>div:first-child{font-size:1.2em}
+.tv-wait{text-align:center;padding:12vh 18px;color:#e8d6ad}
+.tv-wait .sigil{font-size:clamp(60px,10vw,120px);margin-bottom:20px}
+.tv-wait h2{font-size:clamp(30px,5vw,58px)}
+@media(max-width:700px){body.tv-mode main{padding:8px}.tv-wait{padding-top:8vh}}
+
 </style>
 </head>
 <body>
@@ -362,11 +389,12 @@ label{color:#c9bda8}
 <button onclick="start()">Začít dobrodružství</button>
 </section>
 <section id="game" class="hidden">
-<div class="toolbar"><div class="kicker">Průběh mise</div><button class="secondary" onclick="togglePresentation()">⛶ Režim pro televizi</button></div>
+<div class="toolbar"><div class="kicker">Průběh mise</div><button class="secondary" onclick="openTvScreen()">⛶ Otevřít obrazovku pro TV</button></div>
 <div class="panel"><div class="grid" id="chapters"></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div id="progressText" class="notice"></div></div>
 <div class="panel" id="stage"></div>
 <div class="panel"><h2>Ochranné artefakty</h2><p>Po splnění každé kapitoly získáte jeden artefakt. Na konci je děti společně položí na oltář.</p><div id="artifacts"></div></div>
 </section>
+<section id="tvScreen"><div id="tvStage"><div class="tv-wait"><div class="sigil">🏰</div><div class="kicker">Škola čar a kouzel • Bradavice</div><h2>Čekáme na začátek dobrodružství…</h2><p>Obrazovka pro děti se připravuje.</p></div></div></section>
 </main><footer>Kouzelnická výprava • Záchrana Bradavic</footer>
 <script>
 const chapters=[
@@ -461,4 +489,33 @@ function finishMission(){
  $('finalMessage').innerHTML='<h2>Bradavice jsou zachráněny!</h2><p>Morvianova kletba byla zlomena. Díky vám je hrad opět v bezpečí.</p><div style="font-size:42px">🏰 ✨ 🪄</div>';
 }
 function togglePresentation(){document.body.classList.toggle('presentation');if(!document.fullscreenElement){document.documentElement.requestFullscreen?.().catch(()=>{})}else{document.exitFullscreen?.()}}
+
+/* Oddělená obrazovka pro televizi: ovládání zůstává na notebooku. */
+const tvChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('zachrana-bradavic-tv') : null;
+let tvWindow = null;
+function openTvScreen(){
+  const url = new URL(window.location.href);
+  url.searchParams.set('tv','1');
+  tvWindow = window.open(url.toString(),'bradaviceTV','popup,width=1280,height=800');
+  if(!tvWindow){alert('Prohlížeč zablokoval nové okno. Povolte vyskakovací okna pro tuto stránku a zkuste to znovu.');return;}
+  setTimeout(syncTv,500);
+}
+function syncTv(){
+  if(!tvChannel)return;
+  const stage=$('stage');
+  if(!stage)return;
+  tvChannel.postMessage({type:'screen',html:stage.innerHTML,title:chapters[current]?.title||'Záchrana Bradavic',progress:done.filter(Boolean).length});
+}
+function initTvScreen(){
+  document.body.classList.add('tv-mode');
+  const target=$('tvStage');
+  if(tvChannel)tvChannel.onmessage=(event)=>{
+    const data=event.data||{};
+    if(data.type==='screen'){
+      target.innerHTML='<div class="kicker">Kapitola • '+escapeHtml(data.title||'Bradavice')+'</div><div class="progress-track"><div class="progress-fill" style="width:'+Math.max(0,Math.min(100,(data.progress||0)*20))+'%"></div></div><div class="panel">'+data.html+'</div>';
+    }
+  };
+}
+if(new URLSearchParams(location.search).get('tv')==='1')initTvScreen();
+
 </script></body></html>
