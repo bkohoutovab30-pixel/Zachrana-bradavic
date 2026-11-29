@@ -46,13 +46,56 @@ label{display:block;color:var(--muted);margin:12px 0 6px}
 footer{text-align:center;color:#8f8b82;font:12px Arial;padding:25px}
 body.presentation header .kicker,body.presentation footer{display:none}body.presentation main{max-width:1250px}body.presentation .panel{padding:clamp(20px,4vw,42px)}
 @media(max-width:620px){.panel{padding:17px}.roster-row{grid-template-columns:1fr auto}.roster-row select{grid-column:1}.roster-row button{grid-column:2;grid-row:1/3}.house-list{gap:7px}.house-card{padding:8px}.crest{width:66px;height:78px}}
+
+/* KOUZELNICKÁ VIZUÁLNÍ VRSTVA */
+:root{--gold:#e9cf8b;--cream:#fff5df;--muted:#c9c0ad;--panel:#172033;--line:#b18b50;--ink:#080d18}
+body{font-family:Georgia,'Palatino Linotype',serif;background:radial-gradient(ellipse at 50% 0%,#344765 0,#182338 34%,#080d18 78%);color:var(--cream)}
+body:before{opacity:.22;background-image:radial-gradient(circle,#f6df9b 1px,transparent 1.7px),radial-gradient(circle,#9eb9d8 .8px,transparent 1.5px);background-size:61px 61px,97px 97px;background-position:0 0,23px 31px}
+header{overflow:hidden;padding:32px 16px 30px;background:linear-gradient(180deg,#070c18ee,#101a2b99 75%,transparent);border-bottom:1px solid #d5b87966}
+header:after{content:"";position:absolute;left:50%;bottom:-1px;width:min(760px,95vw);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.kicker{color:#e8c879;letter-spacing:.28em;font-size:10px}
+h1{font-size:clamp(38px,7vw,72px);letter-spacing:.035em;text-shadow:0 2px 2px #000,0 0 30px #d5b87966}
+.sub{color:#dfd3b9}
+main{max-width:1180px;padding-top:26px}
+.panel{position:relative;overflow:hidden;background:linear-gradient(145deg,#202d43f2,#111a2bf5 72%);border:1px solid #a88a5a;border-radius:18px;box-shadow:0 22px 65px #0008,inset 0 1px #fff2;margin:18px 0}
+.panel:before{content:"";position:absolute;inset:7px;border:1px solid #d6bd8050;border-radius:12px;pointer-events:none}
+.panel>*{position:relative}
+.intro{padding:clamp(30px,6vw,65px) 25px;background:radial-gradient(ellipse at 50% 5%,#52648266,transparent 54%),linear-gradient(145deg,#202d43f7,#0c1423f7)}
+.intro h2{font-size:clamp(30px,5vw,46px);text-shadow:0 3px 20px #000}
+h2{font-size:clamp(27px,4vw,36px);color:#f0d99f}
+h3{font-size:22px;color:#edcf83}
+button,.button{background:linear-gradient(135deg,#9b7843,#5d4327 65%,#3b2a1c);border:1px solid #e8cf91;border-radius:10px;box-shadow:0 5px 16px #0005,inset 0 1px #fff4;padding:12px 19px;color:#fff4d9}
+button:hover{filter:brightness(1.18);box-shadow:0 7px 22px #0008,0 0 18px #e8c87933}
+button.secondary{background:linear-gradient(135deg,#344760,#1c2a40);border-color:#9bb0c6}
+.chapter{position:relative;overflow:hidden;min-height:145px;border:1px solid #92794f;background:linear-gradient(145deg,#293950,#121c2d);box-shadow:inset 0 1px #fff2,0 7px 18px #0003;border-radius:13px;padding:15px}
+.chapter:after{content:"✧";position:absolute;right:10px;bottom:-17px;font-size:66px;color:#e8c87919}
+.chapter strong{font-size:17px;color:#f1d99e;line-height:1.35}
+.chapter .ch-icon{display:inline-grid;place-items:center;width:39px;height:39px;border:1px solid #d9bd7a;border-radius:50%;background:#101a2c;font-size:22px;box-shadow:0 0 18px #e8c87925}
+.chapter.active{background:linear-gradient(145deg,#5b4b34,#1e2b40);border-color:#f2d894;box-shadow:0 0 0 1px #e8c87944,0 0 24px #e8c87922}
+.chapter.locked{filter:saturate(.55);opacity:.5}
+.progress-track{height:10px;border-color:#a88a5a;background:#080e1a}
+.progress-fill{background:linear-gradient(90deg,#9b7438,#f4dfa4,#b58a48);box-shadow:0 0 12px #f4dfa4}
+.house-card{background:linear-gradient(145deg,#ffffff12,#080e1a55);border:1px solid #b39a6a;border-radius:14px;box-shadow:inset 0 1px #fff2,0 8px 18px #0003}
+.crest{filter:drop-shadow(0 7px 9px #0009)}
+.roster-row{border-color:#c8ad7540}
+.reveal{background:radial-gradient(ellipse at 50% 0%,#695536,#202b3e 68%);border-color:#e8c879;box-shadow:inset 0 0 35px #e8c87918,0 10px 24px #0005}
+.task{background:linear-gradient(100deg,#0b1424dd,#1d2b40bb);border-left:3px solid #e8c879;border-radius:0 12px 12px 0;box-shadow:inset 0 1px #fff1}
+.artifact{border-color:#c8ad7538;padding:14px 5px}
+.artifact .art-icon{display:grid;place-items:center;width:43px;height:43px;border:1px solid #b99b62;border-radius:50%;background:radial-gradient(circle,#4b4050,#111a2a);font-size:23px}
+.scene-art{margin:18px auto 22px;max-width:820px;border:1px solid #d3b67866;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#52617b,#182338 70%,#0a111e);box-shadow:0 15px 35px #0007,inset 0 0 45px #e8c87918}
+.scene-art svg{display:block;width:100%;height:auto;max-height:250px}
+.scene-caption{font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#d7c49b;margin:0 0 6px}
+.magic-divider{height:1px;background:linear-gradient(90deg,transparent,#d8bb7b,transparent);margin:18px auto;max-width:420px}
+.finale-stage{background:radial-gradient(ellipse at 50% 15%,#7d643c,#1b2b42 55%,#090f1b);border:1px solid #e8c879;border-radius:18px;padding:clamp(22px,5vw,48px);box-shadow:0 0 55px #e8c87924}
+@media(max-width:620px){.panel{border-radius:14px}.chapter{min-height:120px}.scene-art svg{max-height:190px}}
+
 </style>
 </head>
 <body>
-<header><div class="kicker">Kouzelnická výprava</div><h1>✦ Záchrana Bradavic ✦</h1><div class="sub">Velká kouzelnická mise začíná…</div></header>
+<header><div class="kicker">Kouzelnická výprava</div><div class="castle-mark" aria-hidden="true"><svg viewBox="0 0 620 150" role="img"><defs><linearGradient id="stone" x2="0" y2="1"><stop stop-color="#b9b1a0"/><stop offset="1" stop-color="#59677d"/></linearGradient><linearGradient id="moon"><stop stop-color="#fff0bd"/><stop offset="1" stop-color="#d5aa5e"/></linearGradient></defs><circle cx="500" cy="43" r="28" fill="url(#moon)" opacity=".8"/><path d="M0 137Q100 115 190 135T380 130T620 136V150H0Z" fill="#080f1c"/><g fill="url(#stone)" stroke="#d7c18e" stroke-width="1.5"><path d="M110 135V77H142V56L157 35L172 56V135Z"/><path d="M170 135V91H213V67L230 42L247 67V135Z"/><path d="M235 135V62H275V28L294 7L313 28V135Z"/><path d="M310 135V82H350V51L368 27L386 51V135Z"/><path d="M383 135V72H425V45L444 19L463 45V135Z"/><path d="M450 135V91H490V70L507 48L524 70V135Z"/></g><g fill="#e9cf8b"><path d="M151 75h7v13h-7zM224 83h7v13h-7zM288 45h8v15h-8zM362 68h7v13h-7zM438 62h7v13h-7zM501 91h7v12h-7z"/></g><path d="M275 135V100Q275 78 310 78Q345 78 345 100V135Z" fill="#172238" stroke="#e8c879" stroke-width="2"/><path d="M310 80V135" stroke="#e8c879" opacity=".5"/><path d="M0 137H620" stroke="#e8c879" stroke-width="2" opacity=".6"/></svg></div><h1>✦ Záchrana Bradavic ✦</h1><div class="sub">Velká kouzelnická mise začíná…</div></header>
 <main>
 <section id="welcome" class="panel intro">
-<div class="intro-art">🪄 🦉 ✨</div><div class="kicker">Tajemství pěti artefaktů</div>
+<div class="scene-caption">Pět artefaktů • Čtyři koleje • Jedna naděje</div><div class="scene-art"><svg viewBox="0 0 800 220" role="img" aria-label="Kouzelný hrad obklopený hvězdami"><defs><radialGradient id="glow"><stop stop-color="#f8dfa0" stop-opacity=".8"/><stop offset="1" stop-color="#f8dfa0" stop-opacity="0"/></radialGradient></defs><circle cx="400" cy="105" r="100" fill="url(#glow)"/><g fill="#d8c8a4" stroke="#f0d99f" stroke-width="2"><path d="M220 185V103H268V74L286 48L304 74V185Z"/><path d="M300 185V81H356V48L378 16L400 48V185Z"/><path d="M396 185V98H450V62L472 30L494 62V185Z"/><path d="M475 185V119H531V88L550 62L570 88V185Z"/></g><path d="M340 185V146Q340 111 400 111Q460 111 460 146V185Z" fill="#18243a" stroke="#e8c879" stroke-width="3"/><g fill="#f3d58c"><circle cx="100" cy="45" r="3"/><circle cx="168" cy="105" r="2"/><circle cx="625" cy="48" r="3"/><circle cx="704" cy="108" r="2"/><path d="M118 140l5-12 5 12 12 5-12 5-5 12-5-12-12-5zM650 145l4-10 4 10 10 4-10 4-4 10-4-10-10-4z"/></g><path d="M0 185Q130 168 250 186T500 184T800 185V220H0Z" fill="#0b1321"/></svg></div><div class="kicker">Tajemství pěti artefaktů</div>
 <h2>Vítejte v Bradavicích</h2>
 <p>Černokněžník Morvian ukradl pět ochranných artefaktů. Bez nich je hrad v nebezpečí. Čeká vás pět kouzelnických kapitol, pět zkoušek a jediný společný úkol: zachránit Bradavice!</p>
 <p class="notice">Odvaha, důvtip a spolupráce budou vašimi největšími kouzly.</p>
@@ -105,10 +148,20 @@ const tasks=[
 let current=0,done=[false,false,false,false,false],names=[],revealed={},summoned={};
 const $=id=>document.getElementById(id);
 function crest(h){let mark={gryffindor:'<path d="M50 29L59 38L72 34L69 49L79 59L64 63L59 78L48 68L35 75L36 59L24 50L39 43L40 29L50 37Z" fill="#f3d9a1" stroke="#4b1d20" stroke-width="2"/><path d="M42 47L48 51L55 45M43 58L50 62L59 55" fill="none" stroke="#6b2028" stroke-width="3" stroke-linecap="round"/>',slytherin:'<path d="M65 30C35 24 27 43 43 49C61 56 65 38 47 39C28 40 31 69 55 71C66 72 69 63 61 59" fill="none" stroke="#e7e5c7" stroke-width="7" stroke-linecap="round"/><path d="M60 57L75 53L67 66Z" fill="#e7e5c7"/><circle cx="58" cy="33" r="2.5" fill="#7d2632"/>',ravenclaw:'<path d="M23 63C33 38 49 29 77 28C70 39 61 47 50 53C64 52 73 57 81 67C59 63 44 69 29 83L34 65Z" fill="#e7e5c7" stroke="#182c4b" stroke-width="2"/><path d="M31 65L58 42M39 69L64 49M47 72L69 58" stroke="#315b91" stroke-width="2"/>',hufflepuff:'<path d="M29 43L38 30L48 39L60 30L72 43L69 62Q64 78 50 82Q36 78 31 62Z" fill="#e7e5c7" stroke="#574116" stroke-width="3"/><path d="M37 48L44 51M56 51L63 48M43 65Q50 70 57 65" fill="none" stroke="#574116" stroke-width="3" stroke-linecap="round"/>'}[h.id];return '<svg class="crest" viewBox="0 0 100 118" role="img" aria-label="Erb koleje '+h.name+'"><path d="M8 5H92V66Q90 91 50 112Q10 91 8 66Z" fill="'+h.dark+'" stroke="#e8c879" stroke-width="3"/><path d="M15 12H85V64Q83 85 50 103Q17 85 15 64Z" fill="'+h.color+'" stroke="#f4e3b2" stroke-width="1.5"/><path d="M50 13V100" stroke="#f4e3b2" opacity=".25"/><path d="M15 57H85" stroke="#f4e3b2" opacity=".25"/><g class="crest-symbol">'+mark+'</g><path d="M23 15L77 15" stroke="#f7e6bd" stroke-width="2"/></svg>'}
+function chapterArt(i){
+const art=[
+'<svg viewBox="0 0 800 230" role="img" aria-label="Moudrý klobouk a čtyři koleje"><defs><radialGradient id="hatGlow"><stop stop-color="#f1d99f" stop-opacity=".6"/><stop offset="1" stop-color="#f1d99f" stop-opacity="0"/></radialGradient></defs><circle cx="400" cy="115" r="120" fill="url(#hatGlow)"/><path d="M290 174Q300 138 354 125L372 78Q398 38 426 78L452 126Q506 140 514 174Q405 201 290 174Z" fill="#6b4c2b" stroke="#e9cf8b" stroke-width="4"/><path d="M372 78Q400 96 426 78M350 145Q400 160 454 145" fill="none" stroke="#d5b477" stroke-width="4"/><path d="M370 128q15-12 30 0M405 128q15-12 30 0" fill="none" stroke="#241a16" stroke-width="5"/><g fill="#f2d99c"><path d="M110 70l5-12 5 12 12 5-12 5-5 12-5-12-12-5zM660 75l5-12 5 12 12 5-12 5-5 12-5-12-12-5z"/></g><path d="M190 200H610" stroke="#e8c879" stroke-width="2" opacity=".5"/></svg>',
+'<svg viewBox="0 0 800 230" role="img" aria-label="Kouzelnické zkoušky: peříčko, provázek a míčky"><g fill="none" stroke="#e8c879" stroke-width="3"><path d="M150 177Q120 105 170 58Q205 115 150 177Z"/><path d="M150 177L170 58"/><path d="M380 48V185M380 48Q460 60 470 135Q430 165 380 145" stroke="#d9c18a"/><path d="M560 170Q610 115 665 170" stroke="#e8c879"/></g><g fill="#e9cf8b"><circle cx="600" cy="70" r="19"/><circle cx="650" cy="102" r="19"/><circle cx="700" cy="67" r="19"/></g><path d="M570 185H730" stroke="#c6a76c" stroke-width="5"/><path d="M100 190H700" stroke="#e8c879" opacity=".3"/></svg>',
+'<svg viewBox="0 0 800 230" role="img" aria-label="Kouzelnické lahvičky s barevnými lektvary"><g stroke="#e9cf8b" stroke-width="3"><path d="M245 60h58v24l18 20v91q0 12-12 12h-70q-12 0-12-12v-91l18-20z" fill="#263e62"/><path d="M371 48h58v30l18 21v96q0 12-12 12h-70q-12 0-12-12V99l18-21z" fill="#5a315e"/><path d="M497 60h58v24l18 20v91q0 12-12 12h-70q-12 0-12-12v-91l18-20z" fill="#315a49"/></g><g fill="#d9e8ff" opacity=".65"><path d="M250 140h48v49h-48z"/><path d="M376 128h48v61h-48z"/><path d="M502 140h48v49h-48z"/></g><g fill="#f5d992"><circle cx="275" cy="130" r="4"/><circle cx="400" cy="116" r="4"/><circle cx="525" cy="130" r="4"/></g><path d="M170 202H630" stroke="#e8c879" opacity=".4" stroke-width="2"/></svg>',
+'<svg viewBox="0 0 800 230" role="img" aria-label="Zakázaný les s tajemnými stromy a zlatonkou"><g stroke="#bca06d" stroke-width="5" fill="#182b2a"><path d="M170 195V65l-35-30 47 17 26-40 5 55 42-16-36 39v105z"/><path d="M340 195V40l-42-25 55 15 26-25 7 47 38-18-32 44v117z"/><path d="M575 195V66l-35-30 47 17 26-40 5 55 42-16-36 39v105z"/></g><g fill="#d8c18a"><circle cx="490" cy="103" r="17"/><path d="M473 101q-25-28-25-8 0 18 25 14M507 101q25-28 25-8 0 18-25 14" fill="none" stroke="#d8c18a" stroke-width="5"/></g><g fill="#f3d68e"><circle cx="105" cy="50" r="3"/><circle cx="670" cy="42" r="3"/><circle cx="720" cy="120" r="2"/></g><path d="M0 197Q200 177 400 200T800 194V230H0Z" fill="#0b1718"/></svg>',
+'<svg viewBox="0 0 800 230" role="img" aria-label="Zářící runy a závěrečné zaklínadlo"><g fill="#24354c" stroke="#e8c879" stroke-width="2"><path d="M145 58l35-20 35 20v42l-35 20-35-20z"/><path d="M270 58l35-20 35 20v42l-35 20-35-20z"/><path d="M395 58l35-20 35 20v42l-35 20-35-20z"/><path d="M520 58l35-20 35 20v42l-35 20-35-20z"/></g><g fill="#f3d995" font-family="Georgia" font-size="35" text-anchor="middle"><text x="180" y="91">ᚱ</text><text x="305" y="91">ᛟ</text><text x="430" y="91">ᚨ</text><text x="555" y="91">ᛞ</text></g><path d="M120 165H680" stroke="#e8c879" stroke-width="2"/><path d="M385 143l15-18 15 18-15 18z" fill="#e8c879"/></svg>'
+];
+return art[i]||art[0];
+}
 function start(){ $('welcome').classList.add('hidden');$('game').classList.remove('hidden');renderChapters();renderArtifacts();showChapter(0)}
 function unlocked(i){return i===0||done.slice(0,i).every(Boolean)}
 function renderChapters(){$('chapters').innerHTML=chapters.map((c,i)=>'<button class="chapter '+(i===current?'active ':'')+(!unlocked(i)?'locked':'')+'" '+(!unlocked(i)?'disabled':'')+' onclick="showChapter('+i+')"><span class="ch-icon">'+c.icon+'</span><strong>'+(i+1)+'. '+c.title+'</strong><small class="status">'+(done[i]?'Artefakt získán ✓':unlocked(i)?'Kapitola odemčena':'Uzamčeno')+'</small></button>').join('');const n=done.filter(Boolean).length;$('progressFill').style.width=(n*20)+'%';$('progressText').textContent=n+' z 5 artefaktů získáno'}
-function showChapter(i){if(!unlocked(i))return;current=i;renderChapters();let c=chapters[i];let html='<div class="kicker">Kapitola '+(i+1)+' z 5</div><h2>'+c.icon+' '+c.title+'</h2><p>'+c.text+'</p>';
+function showChapter(i){if(!unlocked(i))return;current=i;renderChapters();let c=chapters[i];let html='<div class="kicker">Kapitola '+(i+1)+' z 5</div><h2>'+c.icon+' '+c.title+'</h2><p>'+c.text+'</p><div class="scene-art">'+chapterArt(i)+'</div>';
 if(i===0){html+='<h3>Seznam mladých kouzelníků</h3><label for="names">Jména dětí – každé jméno napište na samostatný řádek</label><textarea id="names" rows="5" placeholder="Anička&#10;Matěj&#10;Eliška">'+escapeHtml(names.join('\n'))+'</textarea><button class="secondary" onclick="saveNames()">Uložit seznam jmen</button><div id="sorting"></div><div class="house-list">'+houses.map(h=>'<div class="house-card">'+crest(h)+'<b>'+h.name+'</b><small>'+h.animal+'</small></div>').join('')+'</div>'}
 if(i===1){html+='<h3>Tři kouzelnické zkoušky</h3>'+tasks[i].map((t,j)=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Zkouška splněna</label></div>').join('')}
 if(i===2){html+='<h3>Postup přípravy lektvaru</h3><p class="notice">Bezpečnost především: pokus provádí dospělý nebo probíhá pod jeho přímým dohledem. Nic se nepije.</p>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Hotovo</label></div>').join('')}
