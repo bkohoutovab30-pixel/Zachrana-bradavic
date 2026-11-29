@@ -376,10 +376,74 @@ body.tv-mode #tvScreen{display:block}
 .tv-wait h2{font-size:clamp(30px,5vw,58px)}
 @media(max-width:700px){body.tv-mode main{padding:8px}.tv-wait{padding-top:8vh}}
 
+
+/* NOVÁ VÝPRAVA VZHLEDEM STŘEDOVĚKÉHO KAMENNÉHO HRADU */
+:root{--gold:#d8b878;--cream:#f0e5cf;--muted:#c0b29a;--line:#88734f}
+body{background:radial-gradient(ellipse at 50% 5%,#514638 0,#2c2b26 36%,#101110 82%)}
+body:before{opacity:.34;background-image:repeating-linear-gradient(0deg,#e1d0aa0a 0 1px,transparent 1px 4px),radial-gradient(#d9c49a55 .8px,transparent 1.5px);background-size:auto,37px 37px}
+header{min-height:0;padding:24px 12px 30px;background:linear-gradient(180deg,#0b0d0cf5,#28251fdd 75%,#17181500);border-bottom:5px ridge #8b744d}
+.castle-mark{max-width:1000px;margin:0 auto -4px;filter:drop-shadow(0 13px 15px #000) drop-shadow(0 0 22px #d5ad6744)}
+.castle-mark svg{display:block;width:100%;height:auto;max-height:300px}
+h1{font-size:clamp(38px,7vw,76px);color:#f1dfbb;letter-spacing:.075em;text-shadow:0 4px 2px #000,0 0 24px #d4ae6a55}
+.sub{color:#d8c7a8;font-size:clamp(16px,2.4vw,22px)}
+.panel{background:linear-gradient(145deg,#3b3931f5,#22241ff7 65%,#151815f9);border:5px ridge #806b49;box-shadow:0 24px 60px #000c,inset 0 0 0 5px #171a17,inset 0 0 0 7px #b3955b44}
+.panel:before{inset:12px;border:1px solid #c5a76c66}
+.intro{background:linear-gradient(145deg,#454033f7,#242720fa 70%,#171a17)}
+.intro .scene-art,.scene-art{border:6px ridge #94784c;background:linear-gradient(180deg,#242a2a,#464236 55%,#191c19);box-shadow:inset 0 0 45px #000b,0 15px 32px #000b}
+.chapter{border:3px ridge #8d744c;background:linear-gradient(145deg,#514a3b,#282923 75%);box-shadow:inset 0 0 0 3px #1a1d19,0 9px 18px #0009}
+.chapter.active{background:linear-gradient(145deg,#725638,#39352a);border-color:#d6b878;box-shadow:0 0 24px #d7b66b44}
+.house-card{border:5px ridge #92784e;background:linear-gradient(145deg,#474235,#20231f);box-shadow:inset 0 0 24px #0009,0 10px 20px #0009}
+.reveal{border:5px ridge #c4a56b;background:radial-gradient(ellipse at 50% 10%,#78613e,#38372e 68%,#191c19)}
+.task{background:linear-gradient(100deg,#20231f,#414035);border-left:7px solid #a78650;box-shadow:inset 0 0 0 1px #b99a6444,0 6px 14px #0006}
+button,.button{border:3px ridge #c4a56c;background:linear-gradient(180deg,#987447,#67492c 52%,#38291d);box-shadow:inset 0 1px #fff5,inset 0 -4px #0005,0 6px 14px #0009}
+button.secondary{background:linear-gradient(180deg,#59614b,#343c30);border-color:#a6a17b}
+.finale-stage{border:7px ridge #c7a96d;background:radial-gradient(ellipse at 50% 10%,#81633d,#3d4034 55%,#141915);box-shadow:inset 0 0 0 8px #1c211b,0 0 55px #d2ad6840}
+.progress-track{border:2px inset #8e7853;background:#101310}
+.progress-fill{background:linear-gradient(90deg,#6b4b2b,#d9bd7d,#9c7541)}
+@media(max-width:620px){header{padding:18px 8px 22px}.castle-mark svg{max-height:190px}.panel{border-width:3px}}
+
 </style>
 </head>
 <body>
-<header><div class="kicker">Starobylá škola čar a kouzel • Bradavice</div><div class="castle-mark" aria-hidden="true"><svg viewBox="0 0 620 150" role="img"><defs><linearGradient id="stone" x2="0" y2="1"><stop stop-color="#b9b1a0"/><stop offset="1" stop-color="#59677d"/></linearGradient><linearGradient id="moon"><stop stop-color="#fff0bd"/><stop offset="1" stop-color="#d5aa5e"/></linearGradient></defs><circle cx="500" cy="43" r="28" fill="url(#moon)" opacity=".8"/><path d="M0 137Q100 115 190 135T380 130T620 136V150H0Z" fill="#080f1c"/><g fill="url(#stone)" stroke="#d7c18e" stroke-width="1.5"><path d="M110 135V77H142V56L157 35L172 56V135Z"/><path d="M170 135V91H213V67L230 42L247 67V135Z"/><path d="M235 135V62H275V28L294 7L313 28V135Z"/><path d="M310 135V82H350V51L368 27L386 51V135Z"/><path d="M383 135V72H425V45L444 19L463 45V135Z"/><path d="M450 135V91H490V70L507 48L524 70V135Z"/></g><g fill="#e9cf8b"><path d="M151 75h7v13h-7zM224 83h7v13h-7zM288 45h8v15h-8zM362 68h7v13h-7zM438 62h7v13h-7zM501 91h7v12h-7z"/></g><path d="M275 135V100Q275 78 310 78Q345 78 345 100V135Z" fill="#172238" stroke="#e8c879" stroke-width="2"/><path d="M310 80V135" stroke="#e8c879" opacity=".5"/><path d="M0 137H620" stroke="#e8c879" stroke-width="2" opacity=".6"/></svg></div><h1>✦ Záchrana Bradavic ✦</h1><div class="sub">Za kamennými branami hradu čeká dávné tajemství…</div></header>
+<header><div class="kicker">Starobylá škola čar a kouzel • Bradavice</div><div class="castle-mark" aria-hidden="true"><svg viewBox="0 0 1000 300" role="img" aria-label="Starobylý kamenný hrad s věžemi a hradbami">
+<defs>
+ <linearGradient id="castleStone" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b8aa8d"/><stop offset=".48" stop-color="#766d5d"/><stop offset="1" stop-color="#393b38"/></linearGradient>
+ <linearGradient id="castleShadow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#171a1a"/><stop offset="1" stop-color="#080b0c"/></linearGradient>
+ <linearGradient id="torch" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0a5"/><stop offset=".45" stop-color="#d89a42"/><stop offset="1" stop-color="#78351e"/></linearGradient>
+ <radialGradient id="castleMoon"><stop stop-color="#fff1c8" stop-opacity=".85"/><stop offset="1" stop-color="#d6b77c" stop-opacity="0"/></radialGradient>
+ <pattern id="stoneBlocks" width="46" height="27" patternUnits="userSpaceOnUse"><path d="M0 26H46M23 0V13M0 13H46M8 13V26" fill="none" stroke="#171a19" stroke-opacity=".28" stroke-width="1.5"/></pattern>
+</defs>
+<circle cx="790" cy="62" r="95" fill="url(#castleMoon)"/><circle cx="790" cy="62" r="34" fill="#e7d5ad" opacity=".8"/>
+<g fill="#e3d1a9" opacity=".8"><circle cx="130" cy="55" r="2"/><circle cx="230" cy="35" r="2"/><circle cx="650" cy="42" r="2"/><circle cx="890" cy="120" r="2"/><path d="M90 95l5-13 5 13 13 5-13 5-5 13-5-13-13-5zM920 55l4-10 4 10 10 4-10 4-4 10-4-10-10-4z"/></g>
+<path d="M0 265Q150 238 300 260T600 252T1000 260V300H0Z" fill="#0b0d0d"/>
+<!-- zadní věže -->
+<g fill="url(#castleStone)" stroke="#d0b98b" stroke-width="2">
+ <path d="M95 260V133H139V92L163 54L187 92V133H226V260Z"/>
+ <path d="M755 260V130H800V91L826 48L852 91V130H895V260Z"/>
+ <path d="M230 260V151H279V111L303 75L327 111V151H360V260Z"/>
+ <path d="M640 260V145H683V106L707 68L731 106V145H770V260Z"/>
+</g>
+<!-- hlavní hradby -->
+<path d="M120 260V190H250V160H365V135H635V160H750V190H880V260Z" fill="url(#castleStone)" stroke="#d4bf96" stroke-width="2.5"/>
+<path d="M120 190h130v-30h115v-25h270v25h115v30h130" fill="none" stroke="#d8c49c" stroke-width="4"/>
+<!-- cimbuří -->
+<g fill="#9d927c" stroke="#d0b98b" stroke-width="2"><path d="M112 190v-20h20v20h24v-20h20v20h24v-20h20v20h30v-18h22v18h26v-18h22v18h30v-20h22v20h30v-18h22v18h28v-18h22v18h30v-18h22v18h28v-20h22v20h28v-18h22v18h28v-20h22v20h28v-18h22v18h28v-20h22v20h28v-18h22v18h28v-20h22v20h28v-18h22v18h28v-20h22v20h28v-18h22v18h20v-30H112Z"/></g>
+<path d="M120 190H880V260H120Z" fill="url(#stoneBlocks)" opacity=".8"/>
+<!-- centrální brána -->
+<path d="M397 260V210Q397 145 500 145Q603 145 603 210V260Z" fill="#111616" stroke="#d4bd8c" stroke-width="4"/>
+<path d="M423 260V211Q423 169 500 169Q577 169 577 211V260Z" fill="url(#castleShadow)" stroke="#78694f" stroke-width="2"/>
+<path d="M485 260V212Q485 195 500 195Q515 195 515 212V260" fill="none" stroke="#8f754d" stroke-width="3"/>
+<path d="M500 147V260" stroke="#d4bd8c" opacity=".45"/>
+<!-- vysoká hlavní věž -->
+<path d="M420 150V78H454V48L500 5L546 48V78H580V150Z" fill="url(#castleStone)" stroke="#e0c99a" stroke-width="3"/>
+<path d="M454 78L500 5L546 78Z" fill="#37352f" stroke="#d0b98b" stroke-width="2"/>
+<path d="M480 150V112Q500 88 520 112V150Z" fill="#171c1b" stroke="#c7ac78" stroke-width="2"/>
+<path d="M492 150V118Q500 108 508 118V150" fill="none" stroke="#d9b66f" stroke-width="2"/>
+<!-- okna a pochodně -->
+<g fill="#171a19" stroke="#d0b98b" stroke-width="2"><path d="M145 145V124Q163 100 181 124V145Z"/><path d="M270 180V158Q303 126 336 158V180Z"/><path d="M665 178V155Q707 120 749 155V178Z"/><path d="M814 145V122Q826 103 838 122V145Z"/></g>
+<g fill="url(#torch)"><path d="M158 158q-12-17 1-30 1 11 8 14 9-12 8-20 18 20 4 36z"/><path d="M694 190q-12-17 1-30 1 11 8 14 9-12 8-20 18 20 4 36z"/></g>
+<g stroke="#d5c19a" stroke-width="2" opacity=".65"><path d="M95 260H905M230 151H360M640 145H770M420 78H580"/></g>
+</svg></div><h1>✦ Záchrana Bradavic ✦</h1><div class="sub">Za kamennými branami hradu čeká dávné tajemství…</div></header>
 <main>
 <section id="welcome" class="panel intro">
 <div class="scene-caption">Pět artefaktů • Čtyři koleje • Jedna naděje</div><div class="scene-art"><svg viewBox="0 0 800 220" role="img" aria-label="Kouzelný hrad obklopený hvězdami"><defs><radialGradient id="glow"><stop stop-color="#f8dfa0" stop-opacity=".8"/><stop offset="1" stop-color="#f8dfa0" stop-opacity="0"/></radialGradient></defs><circle cx="400" cy="105" r="100" fill="url(#glow)"/><g fill="#d8c8a4" stroke="#f0d99f" stroke-width="2"><path d="M220 185V103H268V74L286 48L304 74V185Z"/><path d="M300 185V81H356V48L378 16L400 48V185Z"/><path d="M396 185V98H450V62L472 30L494 62V185Z"/><path d="M475 185V119H531V88L550 62L570 88V185Z"/></g><path d="M340 185V146Q340 111 400 111Q460 111 460 146V185Z" fill="#18243a" stroke="#e8c879" stroke-width="3"/><g fill="#f3d58c"><circle cx="100" cy="45" r="3"/><circle cx="168" cy="105" r="2"/><circle cx="625" cy="48" r="3"/><circle cx="704" cy="108" r="2"/><path d="M118 140l5-12 5 12 12 5-12 5-5 12-5-12-12-5zM650 145l4-10 4 10 10 4-10 4-4 10-4-10-10-4z"/></g><path d="M0 185Q130 168 250 186T500 184T800 185V220H0Z" fill="#0b1321"/></svg></div><div class="kicker">Tajemství pěti artefaktů</div>
