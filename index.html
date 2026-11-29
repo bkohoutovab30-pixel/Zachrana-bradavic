@@ -89,10 +89,133 @@ button.secondary{background:linear-gradient(135deg,#344760,#1c2a40);border-color
 .finale-stage{background:radial-gradient(ellipse at 50% 15%,#7d643c,#1b2b42 55%,#090f1b);border:1px solid #e8c879;border-radius:18px;padding:clamp(22px,5vw,48px);box-shadow:0 0 55px #e8c87924}
 @media(max-width:620px){.panel{border-radius:14px}.chapter{min-height:120px}.scene-art svg{max-height:190px}}
 
+
+/* BRADAVICKÁ ATMOSFÉRA – kamenný hrad, Velká síň a staré pergameny */
+:root{
+ --gold:#e7c77f;--cream:#f7efd9;--muted:#c9bea8;--line:#a88b5d;
+ --panel:#171d29;--ink:#090d15;
+}
+body{
+ background:
+  radial-gradient(ellipse at 50% 8%,#3b4658 0,#1b2432 34%,#090d15 78%),
+  #090d15;
+}
+body:before{
+ opacity:.17;
+ background-image:
+  radial-gradient(circle,#f4dca3 1px,transparent 1.8px),
+  radial-gradient(circle,#c4d4e8 .8px,transparent 1.5px);
+ background-size:73px 73px,119px 119px;
+ background-position:8px 3px,39px 27px;
+}
+header{
+ min-height:250px;
+ background:
+  linear-gradient(180deg,#070a10f5 0%,#111b2bbd 66%,#10182700 100%);
+ border-bottom:1px solid #d5b87988;
+}
+header:before{
+ content:"";position:absolute;inset:0 0 auto;height:82px;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 8% 65%,#ffd98b 0 2px,transparent 4px),
+  radial-gradient(ellipse at 19% 46%,#ffd98b 0 2px,transparent 4px),
+  radial-gradient(ellipse at 31% 70%,#ffd98b 0 2px,transparent 4px),
+  radial-gradient(ellipse at 69% 70%,#ffd98b 0 2px,transparent 4px),
+  radial-gradient(ellipse at 81% 46%,#ffd98b 0 2px,transparent 4px),
+  radial-gradient(ellipse at 93% 65%,#ffd98b 0 2px,transparent 4px);
+ filter:drop-shadow(0 0 8px #f4c86b);
+ opacity:.85;
+}
+.castle-mark{max-width:760px;margin:0 auto;filter:drop-shadow(0 8px 12px #000b) drop-shadow(0 0 16px #d8b87522)}
+h1{font-variant:small-caps;letter-spacing:.07em;color:#fff4dc;text-shadow:0 3px 2px #000,0 0 24px #d5b87955}
+.kicker{font-variant:small-caps;letter-spacing:.3em;color:#e7ca8a}
+.panel{
+ background:
+  linear-gradient(90deg,#ffffff06 1px,transparent 1px),
+  linear-gradient(180deg,#293342f5,#131a26f8 65%,#0e1520f8);
+ background-size:34px 100%,auto;
+ border:1px solid #b49765;
+ border-radius:5px;
+ box-shadow:0 22px 60px #000b,inset 0 0 0 4px #111925,inset 0 0 0 5px #b497653d,inset 0 1px #fff3;
+}
+.panel:before{inset:10px;border:1px solid #d6bd8050;border-radius:2px}
+.intro{
+ background:
+  radial-gradient(ellipse at 50% 0%,#6a5a3c55,transparent 50%),
+  linear-gradient(145deg,#222b38f7,#111925fa);
+}
+.intro .scene-art{
+ position:relative;border-radius:3px;border:5px double #b99b62;
+ background:
+  radial-gradient(ellipse at 50% 60%,#c49b4e55,transparent 55%),
+  linear-gradient(180deg,#101827,#263348 55%,#111a25);
+ box-shadow:0 15px 40px #0009,inset 0 0 45px #e8c87922;
+}
+.intro .scene-art:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:
+  linear-gradient(90deg,transparent 0 13%,#d8bd7a10 13.2% 13.5%,transparent 13.7% 86.3%,#d8bd7a10 86.5% 86.8%,transparent 87%),
+  linear-gradient(0deg,#070c16aa,transparent 45%);
+}
+.scene-art{border-radius:4px;border:3px double #b99b62;background:linear-gradient(180deg,#111b2b,#263348 55%,#101722);box-shadow:0 14px 32px #0008,inset 0 0 35px #d7b8751c}
+.scene-art svg{filter:drop-shadow(0 4px 8px #0007)}
+.chapter{
+ border-radius:4px;
+ background:linear-gradient(145deg,#303b49,#141d2a 72%);
+ border:1px solid #a88b5d;
+ box-shadow:inset 0 0 0 3px #101722,inset 0 0 0 4px #b99b6233,0 8px 18px #0006;
+}
+.chapter.active{background:linear-gradient(145deg,#695537,#293343 75%);border-color:#f0d99f;box-shadow:0 0 0 1px #e8c87966,0 0 24px #e8c8792b}
+.chapter .ch-icon{border-radius:3px;background:linear-gradient(145deg,#594a36,#171e29);border:1px solid #c7a86c}
+.house-card{
+ border-radius:4px;
+ background:linear-gradient(145deg,#293342,#111923);
+ border:3px double #a88b5d;
+ box-shadow:inset 0 0 20px #0005,0 8px 18px #0005;
+}
+.crest{filter:drop-shadow(0 6px 8px #000b)}
+.reveal{
+ border-radius:4px;
+ background:
+  radial-gradient(ellipse at 50% 15%,#78613c,#273244 70%,#121a27);
+ border:3px double #e7c77f;
+ box-shadow:inset 0 0 0 5px #182131,inset 0 0 30px #f1d99f20,0 12px 30px #0008;
+}
+.task{
+ background:linear-gradient(100deg,#111a27f2,#273243d9);
+ border-left:4px solid #d7b875;
+ border-radius:2px;
+ box-shadow:inset 0 0 0 1px #b99b622c,0 5px 14px #0003;
+}
+button,.button{
+ border-radius:3px;
+ background:linear-gradient(180deg,#9b7a49,#65482a 48%,#3a2a1d);
+ border:1px solid #e8cf91;
+ box-shadow:inset 0 1px #fff5,inset 0 -3px #0003,0 5px 14px #0006;
+ letter-spacing:.015em;
+}
+button.secondary{background:linear-gradient(180deg,#46566b,#26364b);border-color:#b3a17e}
+input,textarea,select{
+ border-radius:3px;background:#0d1521;border:1px solid #9e865e;
+ box-shadow:inset 0 2px 8px #0007;color:#fff4dc;
+}
+.artifact{border-color:#b99b6244}
+.artifact .art-icon{border-radius:4px;border:2px double #c6a76c;background:linear-gradient(145deg,#4a443b,#121a27)}
+.finale-stage{
+ border-radius:4px;border:4px double #e7c77f;
+ background:radial-gradient(ellipse at 50% 10%,#76603c,#283548 52%,#0b111b);
+ box-shadow:inset 0 0 0 6px #172233,0 0 55px #e8c8792b;
+}
+.magic-divider{height:2px}
+@media(max-width:620px){
+ header{min-height:210px}
+ .panel{border-radius:4px}
+}
+
 </style>
 </head>
 <body>
-<header><div class="kicker">Kouzelnická výprava</div><div class="castle-mark" aria-hidden="true"><svg viewBox="0 0 620 150" role="img"><defs><linearGradient id="stone" x2="0" y2="1"><stop stop-color="#b9b1a0"/><stop offset="1" stop-color="#59677d"/></linearGradient><linearGradient id="moon"><stop stop-color="#fff0bd"/><stop offset="1" stop-color="#d5aa5e"/></linearGradient></defs><circle cx="500" cy="43" r="28" fill="url(#moon)" opacity=".8"/><path d="M0 137Q100 115 190 135T380 130T620 136V150H0Z" fill="#080f1c"/><g fill="url(#stone)" stroke="#d7c18e" stroke-width="1.5"><path d="M110 135V77H142V56L157 35L172 56V135Z"/><path d="M170 135V91H213V67L230 42L247 67V135Z"/><path d="M235 135V62H275V28L294 7L313 28V135Z"/><path d="M310 135V82H350V51L368 27L386 51V135Z"/><path d="M383 135V72H425V45L444 19L463 45V135Z"/><path d="M450 135V91H490V70L507 48L524 70V135Z"/></g><g fill="#e9cf8b"><path d="M151 75h7v13h-7zM224 83h7v13h-7zM288 45h8v15h-8zM362 68h7v13h-7zM438 62h7v13h-7zM501 91h7v12h-7z"/></g><path d="M275 135V100Q275 78 310 78Q345 78 345 100V135Z" fill="#172238" stroke="#e8c879" stroke-width="2"/><path d="M310 80V135" stroke="#e8c879" opacity=".5"/><path d="M0 137H620" stroke="#e8c879" stroke-width="2" opacity=".6"/></svg></div><h1>✦ Záchrana Bradavic ✦</h1><div class="sub">Velká kouzelnická mise začíná…</div></header>
+<header><div class="kicker">Škola čar a kouzel • Bradavice</div><div class="castle-mark" aria-hidden="true"><svg viewBox="0 0 620 150" role="img"><defs><linearGradient id="stone" x2="0" y2="1"><stop stop-color="#b9b1a0"/><stop offset="1" stop-color="#59677d"/></linearGradient><linearGradient id="moon"><stop stop-color="#fff0bd"/><stop offset="1" stop-color="#d5aa5e"/></linearGradient></defs><circle cx="500" cy="43" r="28" fill="url(#moon)" opacity=".8"/><path d="M0 137Q100 115 190 135T380 130T620 136V150H0Z" fill="#080f1c"/><g fill="url(#stone)" stroke="#d7c18e" stroke-width="1.5"><path d="M110 135V77H142V56L157 35L172 56V135Z"/><path d="M170 135V91H213V67L230 42L247 67V135Z"/><path d="M235 135V62H275V28L294 7L313 28V135Z"/><path d="M310 135V82H350V51L368 27L386 51V135Z"/><path d="M383 135V72H425V45L444 19L463 45V135Z"/><path d="M450 135V91H490V70L507 48L524 70V135Z"/></g><g fill="#e9cf8b"><path d="M151 75h7v13h-7zM224 83h7v13h-7zM288 45h8v15h-8zM362 68h7v13h-7zM438 62h7v13h-7zM501 91h7v12h-7z"/></g><path d="M275 135V100Q275 78 310 78Q345 78 345 100V135Z" fill="#172238" stroke="#e8c879" stroke-width="2"/><path d="M310 80V135" stroke="#e8c879" opacity=".5"/><path d="M0 137H620" stroke="#e8c879" stroke-width="2" opacity=".6"/></svg></div><h1>✦ Záchrana Bradavic ✦</h1><div class="sub">Vítejte ve škole čar a kouzel. Vaše dobrodružství právě začíná…</div></header>
 <main>
 <section id="welcome" class="panel intro">
 <div class="scene-caption">Pět artefaktů • Čtyři koleje • Jedna naděje</div><div class="scene-art"><svg viewBox="0 0 800 220" role="img" aria-label="Kouzelný hrad obklopený hvězdami"><defs><radialGradient id="glow"><stop stop-color="#f8dfa0" stop-opacity=".8"/><stop offset="1" stop-color="#f8dfa0" stop-opacity="0"/></radialGradient></defs><circle cx="400" cy="105" r="100" fill="url(#glow)"/><g fill="#d8c8a4" stroke="#f0d99f" stroke-width="2"><path d="M220 185V103H268V74L286 48L304 74V185Z"/><path d="M300 185V81H356V48L378 16L400 48V185Z"/><path d="M396 185V98H450V62L472 30L494 62V185Z"/><path d="M475 185V119H531V88L550 62L570 88V185Z"/></g><path d="M340 185V146Q340 111 400 111Q460 111 460 146V185Z" fill="#18243a" stroke="#e8c879" stroke-width="3"/><g fill="#f3d58c"><circle cx="100" cy="45" r="3"/><circle cx="168" cy="105" r="2"/><circle cx="625" cy="48" r="3"/><circle cx="704" cy="108" r="2"/><path d="M118 140l5-12 5 12 12 5-12 5-5 12-5-12-12-5zM650 145l4-10 4 10 10 4-10 4-4 10-4-10-10-4z"/></g><path d="M0 185Q130 168 250 186T500 184T800 185V220H0Z" fill="#0b1321"/></svg></div><div class="kicker">Tajemství pěti artefaktů</div>
