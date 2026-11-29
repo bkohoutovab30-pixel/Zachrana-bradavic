@@ -2,62 +2,123 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101522">
 <title>Záchrana Bradavic</title>
 <style>
-:root{--gold:#e4c47a;--ink:#f7f0df;--muted:#c9c0ad;--panel:#171d2d;--line:#66563c}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 0,#34415c 0,#171d2d 48%,#0b101b 100%);background-attachment:fixed}
-header{text-align:center;padding:34px 18px 22px;border-bottom:1px solid #8e744b66;background:linear-gradient(#080d18bb,#080d1800)}
-.kicker{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font:12px Arial,sans-serif}
-h1{font-size:clamp(34px,7vw,62px);font-weight:normal;margin:12px 0 8px;text-shadow:0 3px 20px #000}
-.sub{color:var(--muted);font-style:italic;font-size:18px}
-main{max-width:1000px;margin:auto;padding:24px 18px 60px}
-.panel{background:linear-gradient(145deg,#222b40ed,#111827f2);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 18px 50px #0006;margin:18px 0}
-h2{font-weight:normal;color:var(--gold);font-size:28px;margin:0 0 12px}
-p{line-height:1.55}.intro{text-align:center;padding:34px 24px}
-button{border:1px solid var(--gold);border-radius:9px;padding:12px 18px;background:linear-gradient(#80653b,#49371f);color:#fff4d8;font:16px Georgia;cursor:pointer;margin:5px}
-button:hover{filter:brightness(1.2)}button:disabled{opacity:.35;cursor:not-allowed}
-input,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #82704f;background:#0d1422;color:white;font:16px Georgia}
+:root{color-scheme:dark;--gold:#e8c879;--cream:#f6eedb;--muted:#c4b99f;--panel:#1b2232;--line:#76613e;--red:#7d2632;--blue:#263d67;--green:#31583f;--yellow:#8a7130}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% -10%,#43516b 0,#20283a 38%,#0b101a 100%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#e8c879 1px,transparent 1px);background-size:38px 38px}
+header{position:relative;text-align:center;padding:30px 16px 22px;border-bottom:1px solid #a68a5555;background:linear-gradient(#080d18bb,#080d1800)}
+.kicker{letter-spacing:.25em;text-transform:uppercase;color:var(--gold);font:11px Arial,sans-serif}
+h1{font-size:clamp(34px,7vw,62px);font-weight:normal;margin:12px 0 7px;text-shadow:0 4px 24px #000}
+.sub{color:var(--muted);font-style:italic;font-size:clamp(15px,3vw,19px)}
+main{position:relative;max-width:1060px;margin:auto;padding:22px 16px 55px}
+.panel{background:linear-gradient(145deg,#252f43f2,#111827f5);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 18px 48px #0006;margin:16px 0}
+.intro{text-align:center;padding:clamp(25px,6vw,52px) 22px}
+.intro-art{font-size:clamp(44px,9vw,76px);margin:0 0 12px;filter:drop-shadow(0 5px 10px #0008)}
+h2{font-weight:normal;color:var(--gold);font-size:clamp(24px,4vw,31px);margin:0 0 12px}
+h3{font-weight:normal;color:var(--gold);font-size:21px;margin:20px 0 8px}
+p{line-height:1.6}.notice{color:var(--gold);font-style:italic}
+button,.button{border:1px solid var(--gold);border-radius:9px;padding:12px 17px;background:linear-gradient(#80653b,#49371f);color:#fff4d8;font:16px Georgia;cursor:pointer;margin:5px;transition:filter .15s,transform .15s}
+button:hover{filter:brightness(1.2);transform:translateY(-1px)}button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+button.secondary{background:#202a3d;border-color:#85734f}button.ghost{background:transparent;border-color:#786b54;color:var(--muted)}
+input,textarea,select{width:100%;padding:12px;border-radius:8px;border:1px solid #82704f;background:#0d1422;color:white;font:16px Georgia}
 label{display:block;color:var(--muted);margin:12px 0 6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.chapter{border:1px solid #766344;border-radius:12px;padding:15px;background:#ffffff09;text-align:left;min-height:110px}
-.chapter strong{display:block;color:var(--gold);font-size:18px;margin:7px 0}
-.chapter small{color:var(--muted)}.chapter.active{background:#69502a55;border-color:var(--gold)}
-.hidden{display:none!important}.house{font-size:76px;text-align:center;margin:14px}
-.notice{color:var(--gold);font-style:italic}.artifact{display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid #ffffff20}
-.artifact input{width:auto;accent-color:#d6b66f;transform:scale(1.3)}
+.chapter{border:1px solid #766344;border-radius:12px;padding:13px;background:#ffffff09;text-align:left;min-height:115px;margin:0}
+.chapter strong{display:block;color:var(--gold);font-size:17px;margin:7px 0}.chapter small{color:var(--muted)}.chapter.active{background:#69502a55;border-color:var(--gold)}.chapter.locked{opacity:.48}
+.chapter .ch-icon{font-size:25px}.chapter .status{font:10px Arial;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hidden{display:none!important}.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:12px 0}
+.progress-track{height:8px;background:#080d18;border:1px solid #66563c;border-radius:99px;overflow:hidden;margin:12px 0 5px}.progress-fill{height:100%;background:linear-gradient(90deg,#9b7438,#f0d48a);width:0;transition:width .3s}
+.artifact{display:flex;align-items:center;gap:12px;padding:11px 3px;border-bottom:1px solid #ffffff20}.artifact:last-child{border-bottom:0}
+.artifact .art-icon{font-size:25px;width:34px;text-align:center}.artifact .art-name{flex:1}.artifact .art-state{font:11px Arial;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.house-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.house-card{background:#ffffff08;border:1px solid #786b54;border-radius:12px;padding:12px;text-align:center}
+.crest{width:82px;height:96px;margin:0 auto 8px;display:block;filter:drop-shadow(0 4px 5px #0008)}
+.house-card b{display:block;font-size:17px;color:var(--cream)}.house-card small{color:var(--muted)}
+.roster-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,210px) auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #ffffff20}
+.reveal{border:1px solid var(--gold);border-radius:14px;padding:18px;text-align:center;margin:14px 0;background:radial-gradient(ellipse,#4a3a25,#141b29)}
+.reveal .crest{width:112px;height:130px}.reveal h3{margin:6px 0;font-size:25px}
+.task{background:#0d142288;border-left:3px solid var(--gold);padding:13px 16px;margin:12px 0;border-radius:0 9px 9px 0}
+.task label{display:flex;align-items:center;gap:10px;color:var(--cream);margin:8px 0}.task input[type=checkbox]{width:auto;accent-color:#d6b66f;transform:scale(1.15)}
+.task input[type=text]{margin-top:7px}
 footer{text-align:center;color:#8f8b82;font:12px Arial;padding:25px}
-@media(max-width:600px){.panel{padding:18px}.intro{padding:26px 15px}}
-</style></head>
+body.presentation header .kicker,body.presentation footer{display:none}body.presentation main{max-width:1250px}body.presentation .panel{padding:clamp(20px,4vw,42px)}
+@media(max-width:620px){.panel{padding:17px}.roster-row{grid-template-columns:1fr auto}.roster-row select{grid-column:1}.roster-row button{grid-column:2;grid-row:1/3}.house-list{gap:7px}.house-card{padding:8px}.crest{width:66px;height:78px}}
+</style>
+</head>
 <body>
 <header><div class="kicker">Kouzelnická výprava</div><h1>✦ Záchrana Bradavic ✦</h1><div class="sub">Velká kouzelnická mise začíná…</div></header>
 <main>
-<section id="welcome" class="panel intro"><div style="font-size:52px">🪄 🦉 ✨</div><h2>Vítejte v Bradavicích</h2><p>Černokněžník Morvian ukradl pět ochranných artefaktů. Bez nich je hrad v nebezpečí. Čeká vás pět kouzelnických kapitol, pět zkoušek a jediný společný úkol: zachránit Bradavice!</p><p class="notice">Odvaha, důvtip a spolupráce budou vašimi největšími kouzly.</p><button onclick="start()">Začít dobrodružství</button></section>
-<section id="game" class="hidden">
-<div class="panel"><div class="kicker">Průběh mise</div><div class="grid" id="chapters"></div></div>
-<div class="panel" id="stage"></div>
-<div class="panel"><h2>Ochranné artefakty</h2><p>Po splnění každé kapitoly označte získaný artefakt. Na konci je děti společně položí na oltář.</p><div id="artifacts"></div><p id="progress" class="notice"></p></div>
+<section id="welcome" class="panel intro">
+<div class="intro-art">🪄 🦉 ✨</div><div class="kicker">Tajemství pěti artefaktů</div>
+<h2>Vítejte v Bradavicích</h2>
+<p>Černokněžník Morvian ukradl pět ochranných artefaktů. Bez nich je hrad v nebezpečí. Čeká vás pět kouzelnických kapitol, pět zkoušek a jediný společný úkol: zachránit Bradavice!</p>
+<p class="notice">Odvaha, důvtip a spolupráce budou vašimi největšími kouzly.</p>
+<button onclick="start()">Začít dobrodružství</button>
 </section>
-</main><footer>Lokální kouzelnická výprava • Záchrana Bradavic</footer>
+<section id="game" class="hidden">
+<div class="toolbar"><div class="kicker">Průběh mise</div><button class="secondary" onclick="togglePresentation()">⛶ Režim pro televizi</button></div>
+<div class="panel"><div class="grid" id="chapters"></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div id="progressText" class="notice"></div></div>
+<div class="panel" id="stage"></div>
+<div class="panel"><h2>Ochranné artefakty</h2><p>Po splnění každé kapitoly získáte jeden artefakt. Na konci je děti společně položí na oltář.</p><div id="artifacts"></div></div>
+</section>
+</main><footer>Kouzelnická výprava • Záchrana Bradavic</footer>
 <script>
 const chapters=[
-{title:'Moudrý klobouk',icon:'🎩',artifact:'Kámen kolejí',text:'Předstupte před Moudrý klobouk. Organizátor vybere jméno kouzelníka a po skutečném losování klikne na kolej, kterou dítě vylosovalo.'},
-{title:'Kouzelné zkoušky',icon:'✨',artifact:'Hůlka ochránců',text:'Čekají vás tři zkoušky: Wingardium Leviosa – zvedněte lehký předmět, Accio – přivolejte předmět k sobě a Protego – ochraňte tým štítem.'},
-{title:'Hodina lektvarů',icon:'⚗️',artifact:'Lektvar odvahy',text:'V kotlíku čeká bezpečný pokus. Smíchejte jedlou sodu a ocet v nádobě s dostatkem prostoru. Lektvar se začne pěnit! Nic z pokusu nepijte.'},
-{title:'Zakázaný les',icon:'🌲',artifact:'Srdce lesa',text:'Les ukrývá tajemství. Poznávejte předměty v neprůhledném pytli po hmatu, hledejte stopy kouzelných tvorů a vypátrejte zlatonku.'},
-{title:'Poslední tajemství',icon:'🔐',artifact:'Jiskra Bradavic',text:'Poslední šifra vás dovede k závěrečnému artefaktu. Spojte všech pět artefaktů na oltáři a společně vyslovte závěrečné kouzlo.'}
+{title:'Moudrý klobouk',icon:'🎩',artifact:'Kámen kolejí',art:'💎',text:'Moudrý klobouk rozhodne, do které koleje každý kouzelník patří. Každé dítě si nasadí skutečný klobouk a vylosuje si placku s erbem. Poté organizátor odhalí kolej na obrazovce.'},
+{title:'Kouzelné zkoušky',icon:'✨',artifact:'Hůlka ochránců',art:'🪄',text:'Aby se artefakt probudil, musíte zvládnout tři kouzelnické zkoušky. Spolupracujte, povzbuzujte se a ukažte, že umíte držet při sobě.'},
+{title:'Hodina lektvarů',icon:'⚗️',artifact:'Lektvar odvahy',art:'⚗️',text:'Profesor lektvarů připravil pokus, který odhalí skrytou sílu. Připravte si ingredience a pozorně sledujte, co se stane.'},
+{title:'Zakázaný les',icon:'🌲',artifact:'Srdce lesa',art:'🌳',text:'V Zakázaném lese se ukrývají podivné stopy a tajemné předměty. Jen pozorný tým najde cestu k dalšímu artefaktu.'},
+{title:'Poslední tajemství',icon:'🔐',artifact:'Jiskra Bradavic',art:'✨',text:'Poslední zkouška prověří váš důvtip. Rozluštěte tajemství a získejte poslední artefakt. Pak už zbývá jen společné závěrečné kouzlo.'}
 ];
-const houses=[['🦁','Nebelvír'],['🐍','Zmijozel'],['🦅','Havraspár'],['🦡','Mrzimor']];
-let current=0,done=[false,false,false,false,false],names=[];
-function start(){document.getElementById('welcome').classList.add('hidden');document.getElementById('game').classList.remove('hidden');renderChapters();renderArtifacts();showChapter(0)}
-function renderChapters(){document.getElementById('chapters').innerHTML=chapters.map((c,i)=>'<button class="chapter '+(i===current?'active':'')+'" onclick="showChapter('+i+')"><span>'+c.icon+'</span><strong>'+(i+1)+'. '+c.title+'</strong><small>'+(done[i]?'Artefakt získán':'Kapitola')+'</small></button>').join('')}
-function showChapter(i){current=i;renderChapters();let c=chapters[i],html='<div class="kicker">Kapitola '+(i+1)+' z 5</div><h2>'+c.icon+' '+c.title+'</h2><p>'+c.text+'</p>';
-if(i===0){html+='<label>Jména dětí – každé jméno napište na samostatný řádek</label><textarea id="names" rows="4" placeholder="Anička&#10;Matěj&#10;Eliška">'+names.join('\n')+'</textarea><button onclick="saveNames()">Uložit seznam</button><div id="sorting"></div>'}
-else{html+='<p class="notice">Až děti úkol splní, potvrďte získání artefaktu.</p>'}
-html+='<div style="margin-top:20px"><button onclick="complete('+i+')">'+(done[i]?'Artefakt je získán ✓':'Potvrdit splnění kapitoly a získat artefakt')+'</button></div><div id="chapterMessage" class="notice"></div>';
-document.getElementById('stage').innerHTML=html;if(i===0&&names.length)renderSorting()}
-function saveNames(){names=document.getElementById('names').value.split('\n').map(x=>x.trim()).filter(Boolean);renderSorting()}
-function renderSorting(){let el=document.getElementById('sorting');if(!el)return;el.innerHTML='<h2 style="font-size:22px;margin-top:22px">Moudrý klobouk</h2>'+names.map((n,i)=>'<div class="artifact"><div style="flex:1">'+n+'</div><select aria-label="Vybrat kolej pro '+n+'" id="house'+i+'" style="max-width:190px;background:#0d1422;color:white;padding:9px;border:1px solid #82704f;border-radius:7px"><option value="">Vyber kolej…</option>'+houses.map(h=>'<option value="'+h[1]+'">'+h[0]+' '+h[1]+'</option>').join('')+'</select><button onclick="reveal('+i+')">Odhalit</button></div><div id="result'+i+'" class="notice"></div>').join('')}
-function reveal(i){let s=document.getElementById('house'+i),v=s.value;if(!v){alert('Nejprve vyberte kolej podle skutečného losování.');return}let h=houses.find(x=>x[1]===v);document.getElementById('result'+i).innerHTML='<div class="house">'+h[0]+'</div><div style="text-align:center;font-size:25px;color:var(--gold)">'+names[i]+'! Vítej v koleji '+v+'!</div>'}
-function complete(i){done[i]=true;renderArtifacts();renderChapters();document.getElementById('chapterMessage').textContent='Artefakt „'+chapters[i].artifact+'“ je získán!'}
-function renderArtifacts(){document.getElementById('artifacts').innerHTML=chapters.map((c,i)=>'<label class="artifact"><input type="checkbox" '+(done[i]?'checked':'')+' onchange="done['+i+']=this.checked;renderArtifacts();renderChapters()"><span>'+c.icon+' <b>'+c.artifact+'</b> <span style="color:var(--muted)">— '+c.title+'</span></span></label>').join('');document.getElementById('progress').textContent=done.filter(Boolean).length+' z 5 artefaktů získáno'}
+const houses=[
+{id:'gryffindor',name:'Nebelvír',animal:'Lev',color:'#9d2636',dark:'#541522',symbol:'♌'},
+{id:'slytherin',name:'Zmijozel',animal:'Had',color:'#28704d',dark:'#123c30',symbol:'蛇'},
+{id:'ravenclaw',name:'Havraspár',animal:'Orel',color:'#315b91',dark:'#172d50',symbol:'🦅'},
+{id:'hufflepuff',name:'Mrzimor',animal:'Jezevec',color:'#d2a52c',dark:'#574116',symbol:'🦡'}
+];
+const tasks=[
+[],
+[
+['Wingardium Leviosa','Pomocí hůlky zvedněte lehký předmět.'],
+['Accio','Přivolejte k sobě předmět, který leží opodál.'],
+['Protego','Vytvořte společný ochranný štít a ochraňte svůj tým.']
+],
+[
+['Připravte kotlík','Připravte bezpečnou nádobu a ingredience.'],
+['Přidejte ingredience','Pod dohledem dospělého přidejte jedlou sodu a ocet.'],
+['Pozorujte kouzlo','Sledujte pěnění. Pokus nikdy neochutnávejte.']
+],
+[
+['Tajemství lesní mlhy','Poznávejte předměty ukryté v neprůhledném pytli pouze po hmatu.'],
+['Stopy kouzelných tvorů','Najděte a přiřaďte připravené stopy.'],
+['Hledání zlatonky','Najděte ukrytou zlatonku.']
+],
+[
+['Poslední šifra','Rozluštěte tajemství, které vám připravil organizátor.'],
+['Spojte síly','Položte všech pět artefaktů na společný oltář.'],
+['Závěrečné kouzlo','Všichni společně vyslovte kouzlo, které zachrání Bradavice!']
+]
+];
+let current=0,done=[false,false,false,false,false],names=[],revealed={};
+const $=id=>document.getElementById(id);
+function crest(h){return '<svg class="crest" viewBox="0 0 100 118" role="img" aria-label="Erb koleje '+h.name+'"><path d="M8 5H92V66Q90 91 50 112Q10 91 8 66Z" fill="'+h.dark+'" stroke="#e8c879" stroke-width="3"/><path d="M15 12H85V64Q83 85 50 103Q17 85 15 64Z" fill="'+h.color+'" stroke="#f4e3b2" stroke-width="1.5"/><path d="M50 13V100" stroke="#f4e3b2" opacity=".35"/><path d="M15 57H85" stroke="#f4e3b2" opacity=".35"/><text x="50" y="58" text-anchor="middle" font-size="35" fill="#fff1c8" stroke="#261d16" stroke-width=".8" paint-order="stroke">'+({gryffindor:'♌',slytherin:'♜',ravenclaw:'🦅',hufflepuff:'🦡'}[h.id])+'</text><path d="M23 15L77 15" stroke="#f7e6bd" stroke-width="2"/></svg>'}
+function start(){ $('welcome').classList.add('hidden');$('game').classList.remove('hidden');renderChapters();renderArtifacts();showChapter(0)}
+function unlocked(i){return i===0||done.slice(0,i).every(Boolean)}
+function renderChapters(){$('chapters').innerHTML=chapters.map((c,i)=>'<button class="chapter '+(i===current?'active ':'')+(!unlocked(i)?'locked':'')+'" '+(!unlocked(i)?'disabled':'')+' onclick="showChapter('+i+')"><span class="ch-icon">'+c.icon+'</span><strong>'+(i+1)+'. '+c.title+'</strong><small class="status">'+(done[i]?'Artefakt získán ✓':unlocked(i)?'Kapitola odemčena':'Uzamčeno')+'</small></button>').join('');const n=done.filter(Boolean).length;$('progressFill').style.width=(n*20)+'%';$('progressText').textContent=n+' z 5 artefaktů získáno'}
+function showChapter(i){if(!unlocked(i))return;current=i;renderChapters();let c=chapters[i];let html='<div class="kicker">Kapitola '+(i+1)+' z 5</div><h2>'+c.icon+' '+c.title+'</h2><p>'+c.text+'</p>';
+if(i===0){html+='<h3>Seznam mladých kouzelníků</h3><label for="names">Jména dětí – každé jméno napište na samostatný řádek</label><textarea id="names" rows="5" placeholder="Anička&#10;Matěj&#10;Eliška">'+escapeHtml(names.join('\n'))+'</textarea><button class="secondary" onclick="saveNames()">Uložit seznam jmen</button><div id="sorting"></div><div class="house-list">'+houses.map(h=>'<div class="house-card">'+crest(h)+'<b>'+h.name+'</b><small>'+h.animal+'</small></div>').join('')+'</div>'}
+if(i===1){html+='<h3>Tři kouzelnické zkoušky</h3>'+tasks[i].map((t,j)=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Zkouška splněna</label></div>').join('')}
+if(i===2){html+='<h3>Postup přípravy lektvaru</h3><p class="notice">Bezpečnost především: pokus provádí dospělý nebo probíhá pod jeho přímým dohledem. Nic se nepije.</p>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Hotovo</label></div>').join('')}
+if(i===3){html+='<h3>Výprava do lesa</h3>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Splněno</label></div>').join('')}
+if(i===4){html+='<h3>Závěrečná mise</h3>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Splněno</label></div>').join('')}
+html+='<div class="toolbar"><span class="notice">'+(done[i]?'Tento artefakt už máte.':'Po splnění úkolu potvrďte získání artefaktu.')+'</span><button onclick="complete('+i+')" '+(done[i]?'disabled':'')+'>Získat artefakt: '+c.artifact+'</button></div><div id="chapterMessage" class="notice"></div>';$('stage').innerHTML=html;if(i===0&&names.length)renderSorting()}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveNames(){names=$('names').value.split('\n').map(x=>x.trim()).filter(Boolean);revealed={};renderSorting()}
+function renderSorting(){let el=$('sorting');if(!el)return;el.innerHTML='<h3>Moudrý klobouk</h3><p>Po skutečném losování vyberte u každého dítěte kolej podle placky, kterou si vytáhlo.</p>'+names.map((n,i)=>'<div class="roster-row"><div>'+escapeHtml(n)+'</div><select id="house'+i+'" aria-label="Kolej dítěte '+escapeHtml(n)+'"><option value="">Vyber kolej…</option>'+houses.map(h=>'<option value="'+h.id+'" '+(revealed[i]===h.id?'selected':'')+'>'+h.name+'</option>').join('')+'</select><button class="secondary" onclick="reveal('+i+')">Odhalit</button><div id="result'+i+'" style="grid-column:1/-1"></div></div>').join('')}
+function reveal(i){let id=$('house'+i).value;if(!id){alert('Nejprve vyberte kolej podle skutečně vylosované placky.');return}revealed[i]=id;let h=houses.find(x=>x.id===id);$('result'+i).innerHTML='<div class="reveal">'+crest(h)+'<h3>'+escapeHtml(names[i])+'!</h3><p>Vítej v koleji <b>'+h.name+'</b>!</p></div>'}
+function complete(i){if(i>0&&!unlocked(i))return;done[i]=true;renderArtifacts();renderChapters();$('chapterMessage').textContent='Artefakt „'+chapters[i].artifact+'“ je získán! Další kapitola je odemčena.'}
+function renderArtifacts(){$('artifacts').innerHTML=chapters.map((c,i)=>'<div class="artifact"><span class="art-icon">'+c.art+'</span><span class="art-name"><b>'+c.artifact+'</b><br><small style="color:var(--muted)">'+c.title+'</small></span><span class="art-state">'+(done[i]?'Získán ✓':'Čeká na vás')+'</span></div>').join('')}
+function togglePresentation(){document.body.classList.toggle('presentation');if(!document.fullscreenElement){document.documentElement.requestFullscreen?.().catch(()=>{})}else{document.exitFullscreen?.()}}
 </script></body></html>
