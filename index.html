@@ -839,6 +839,15 @@ body.tv-mode #tvScreen.tv-welcome:after{
  pointer-events:none;
 }
 body.tv-mode #tvStage{padding:0;box-sizing:border-box}
+
+/* Moudrý klobouk: průhlednější podklad, aby více vynikl hrad */
+.scene-art.hat-scene{
+ background:rgba(7,19,38,.22)!important;
+ border-color:rgba(194,154,82,.48)!important;
+ box-shadow:inset 0 0 24px rgba(0,0,0,.18),0 8px 22px rgba(0,0,0,.22)!important;
+}
+body.tv-mode #tvStage .scene-art.hat-scene{background:rgba(7,19,38,.22)!important}
+
 </style>
 </head>
 <body>
@@ -959,7 +968,7 @@ function start(){ $('welcome').classList.add('hidden');$('game').classList.remov
 function startAndOpenTv(){start();openTvScreen()}
 function unlocked(i){return i===0||done.slice(0,i).every(Boolean)}
 function renderChapters(){$('chapters').innerHTML=chapters.map((c,i)=>'<button class="chapter '+(i===current?'active ':'')+(!unlocked(i)?'locked':'')+'" '+(!unlocked(i)?'disabled':'')+' onclick="showChapter('+i+')"><span class="ch-icon">'+c.icon+'</span><strong>'+(i+1)+'. '+c.title+'</strong><small class="status">'+(done[i]?'Artefakt získán ✓':unlocked(i)?'Kapitola odemčena':'Uzamčeno')+'</small></button>').join('');const n=done.filter(Boolean).length;$('progressFill').style.width=(n*20)+'%';$('progressText').textContent=n+' z 5 artefaktů získáno'}
-function showChapter(i){if(!unlocked(i))return;current=i;renderChapters();let c=chapters[i];let html='<div class="kicker">Kapitola '+(i+1)+' z 5</div><h2>'+c.icon+' '+c.title+'</h2><p>'+c.text+'</p><div class="scene-art">'+chapterArt(i)+'</div>';
+function showChapter(i){if(!unlocked(i))return;current=i;renderChapters();let c=chapters[i];let html='<div class="kicker">Kapitola '+(i+1)+' z 5</div><h2>'+c.icon+' '+c.title+'</h2><p>'+c.text+'</p><div class="scene-art '+(i===0?'hat-scene':'')+'">'+chapterArt(i)+'</div>';
 if(i===0){html+='<h3>Seznam mladých kouzelníků</h3><label for="names">Jména dětí – každé jméno napište na samostatný řádek</label><textarea id="names" rows="5" placeholder="Anička&#10;Matěj&#10;Eliška">'+escapeHtml(names.join('\n'))+'</textarea><button class="secondary" onclick="saveNames()">Uložit seznam jmen</button><div id="sorting"></div><div class="house-list">'+houses.map(h=>'<div class="house-card">'+crest(h)+'<b>'+h.name+'</b><small>'+h.animal+'</small></div>').join('')+'</div>'}
 if(i===1){html+='<h3>Tři kouzelnické zkoušky</h3>'+tasks[i].map((t,j)=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Zkouška splněna</label></div>').join('')}
 if(i===2){html+='<h3>Postup přípravy lektvaru</h3><p class="notice">Bezpečnost především: pokus provádí dospělý nebo probíhá pod jeho přímým dohledem. Nic se nepije.</p>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Hotovo</label></div>').join('')}
