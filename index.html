@@ -820,7 +820,7 @@ body.tv-mode #tvStage{background:transparent}
 
 /* Ústřední uvítací nápis na filmovém pozadí TV */
 body.tv-mode #tvScreen{position:relative}
-body.tv-mode #tvScreen:before{
+body.tv-mode #tvScreen.tv-welcome:before{
  content:"BRADAVICE ČEKAJÍ NA SVÉ ZACHRÁNCE";
  position:absolute;z-index:2;left:8%;right:8%;top:50%;
  transform:translateY(-50%);
@@ -830,7 +830,7 @@ body.tv-mode #tvScreen:before{
  text-shadow:0 3px 6px #000,0 0 24px #e6bf6acc;
  pointer-events:none;
 }
-body.tv-mode #tvScreen:after{
+body.tv-mode #tvScreen.tv-welcome:after{
  content:"ODVAHA  •  PŘÁTELSTVÍ  •  KOUZLA";
  position:absolute;z-index:2;left:8%;right:8%;top:calc(50% + 66px);
  text-align:center;color:#e8cf9b;
@@ -1019,10 +1019,12 @@ function syncTv(){
 }
 function initTvScreen(){
   document.body.classList.add('tv-mode');
+  $('tvScreen').classList.add('tv-welcome');
   const target=$('tvStage');
   if(tvChannel)tvChannel.onmessage=(event)=>{
     const data=event.data||{};
     if(data.type==='screen'){
+      $('tvScreen').classList.remove('tv-welcome');
       target.innerHTML='<div class="kicker">Kapitola • '+escapeHtml(data.title||'Bradavice')+'</div><div class="progress-track"><div class="progress-fill" style="width:'+Math.max(0,Math.min(100,(data.progress||0)*20))+'%"></div></div><div class="panel">'+data.html+'</div>';
     }
   };
