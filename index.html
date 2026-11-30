@@ -536,6 +536,57 @@ body.tv-mode .panel{color:#382313}
  .panel{border-width:6px}
 }
 
+
+/* ILUSTROVANÝ VZHLED PODLE NAROZENINOVÉ POZVÁNKY */
+:root{--gold:#e8c879;--cream:#f7e7c5;--muted:#d9c6a1;--ink:#351b12}
+html{background:#071225}
+body{color:#f8e9cf;background:radial-gradient(ellipse at 50% 4%,#2b456d 0,#111f39 43%,#060b18 88%);background-attachment:fixed}
+body:before{opacity:.42;background-image:radial-gradient(circle,#fff0c1 1px,transparent 1.8px),radial-gradient(circle,#a9c5e8 .9px,transparent 1.8px);background-size:61px 61px,107px 107px;background-position:4px 8px,33px 21px}
+header{padding:24px 16px 30px;background:linear-gradient(180deg,#050b19f2,#142747d9 75%,#09132600);border-bottom:3px double #d6ad66}
+header .castle-mark{max-width:1080px;margin:auto;filter:drop-shadow(0 10px 24px #000) drop-shadow(0 0 24px #e6bd6c55)}
+header .castle-mark svg{width:100%;height:auto;max-height:330px}
+header h1{color:#fff0c9;text-shadow:0 4px 2px #32180e,0 0 28px #e9c16a99;font-size:clamp(40px,7vw,76px)}
+header .sub{color:#f4dcae;font-size:clamp(16px,2.5vw,22px)}
+main{max-width:1240px}
+.panel{color:#3d2418;background:radial-gradient(ellipse at 12% 0%,#fff8df 0,transparent 48%),repeating-linear-gradient(0deg,#8053230b 0 1px,transparent 1px 5px),linear-gradient(135deg,#f9edce,#e6ce9f 62%,#f3dfb8);border:8px solid transparent;border-image:linear-gradient(135deg,#e9cc83,#95622d,#f6df9f,#93602e) 1;border-radius:3px;box-shadow:0 22px 55px #000b,inset 0 0 0 2px #fff5d8,inset 0 0 38px #86552220;margin:20px 0}
+.panel:before{inset:8px;border:1px solid #a4773e99;border-radius:0}
+.panel>*{position:relative}
+.panel h2,.panel h3{color:#622c1c;text-shadow:0 1px #fff4d8}
+.panel p,.panel label,.panel .notice{color:#50321d}
+.intro{padding:clamp(22px,4vw,48px);text-align:center;background:linear-gradient(180deg,#f9edceee,#e7d0a4f5)}
+.intro h2{font-size:clamp(34px,5vw,54px);color:#692c1c}
+.intro p{max-width:850px;margin:12px auto;color:#50321d;font-size:clamp(16px,2vw,20px)}
+.intro .kicker{color:#87551f;text-shadow:none}
+.scene-art{max-width:1080px;margin:22px auto 28px;border:7px double #d6b46d;border-radius:4px;background:radial-gradient(ellipse at 50% 20%,#2b4972,#09162c 82%);box-shadow:0 16px 36px #20130c77,inset 0 0 30px #f4d18a33;overflow:hidden}
+.scene-art svg{max-height:420px;width:100%;height:auto;display:block}
+#stage{padding:clamp(20px,4vw,42px)}
+#stage>h2{font-size:clamp(30px,5vw,48px)}
+#stage .scene-art svg{max-height:340px}
+#chapters .chapter{min-height:155px;padding:13px 10px;text-align:center;color:#f8e9cb;border:4px double #d5b16b;border-radius:3px;background:linear-gradient(180deg,#2c4569,#101b31 88%);box-shadow:inset 0 0 0 3px #101a2d,0 8px 18px #0007}
+#chapters .chapter .ch-icon{display:grid;place-items:center;margin:0 auto 8px;width:54px;height:54px;font-size:30px;border:2px solid #e6c77e;background:radial-gradient(circle,#795a34,#17233a)}
+#chapters .chapter strong{color:#ffe7b0;font-size:17px}
+#chapters .chapter small{color:#e8d4ad}
+#chapters .chapter.active{background:linear-gradient(145deg,#8b3c30,#351a25);border-color:#ffe1a0;box-shadow:0 0 24px #eac77a66}
+#chapters .chapter.locked{opacity:.58}
+.house-card,.reveal{color:#f9e9c9;border:4px double #d5b16b;border-radius:3px;background:linear-gradient(145deg,#2b456b,#101b31);box-shadow:inset 0 0 25px #0008,0 8px 18px #0006}
+.house-card b,.reveal h3{color:#ffe5a7}.house-card small{color:#e5d1ab}
+.task{color:#3e2518;border-left:6px solid #8e342a;border-radius:2px;background:linear-gradient(110deg,#fff1d2,#e7d0a4);box-shadow:inset 0 0 0 1px #a4764055,0 7px 15px #0003}
+.task p,.task label{color:#51331e}
+input,textarea,select{background:#fff0d0;color:#3a2418;border:2px solid #b98d4e;border-radius:2px}
+.roster-row{border-color:#a47b4777}
+button,.button{border:2px ridge #e9cc83;border-radius:3px;color:#fff0cf;background:linear-gradient(180deg,#a84b37,#6e2928 60%,#351923);box-shadow:inset 0 1px #fff7,inset 0 -3px #0005,0 6px 16px #0007}
+button.secondary{background:linear-gradient(180deg,#45658b,#1d3556);border-color:#e4c47d}
+#game>.panel:first-of-type,#game>.panel:last-child{background:linear-gradient(145deg,#203b61,#0d1930);color:#f9e8c6;border:5px double #d5b16b}
+#game>.panel:first-of-type .notice,#game>.panel:last-child p{color:#f3d89e}
+#game>.panel:last-child h2{color:#ffe5a7}
+#game>.panel:first-of-type .progress-track{background:#081326;border-color:#d6b46d}
+#game>.panel:first-of-type .progress-fill{background:linear-gradient(90deg,#9b2d2c,#f3d78d);box-shadow:0 0 14px #ffe5a3}
+#game>.panel:last-child .artifact{border-color:#d8b97866}
+#game>.panel:last-child .art-icon{border:2px double #d8b978;background:#6c4a2d}
+footer{color:#dfc99e}
+#tvScreen,body.tv-mode{background:radial-gradient(ellipse at 50% 0%,#29466e,#071225 80%)}
+@media(max-width:620px){header{padding:18px 12px 24px}.scene-art svg{max-height:270px}#stage .scene-art svg{max-height:230px}#chapters .chapter{min-height:135px}.panel{border-width:6px}}
+
 </style>
 </head>
 <body>
@@ -580,7 +631,31 @@ body.tv-mode .panel{color:#382313}
 </svg></div><h1>✦ Záchrana Bradavic ✦</h1><div class="sub">Za kamennými branami hradu čeká dávné tajemství…</div></header>
 <main>
 <section id="welcome" class="panel intro">
-<div class="scene-caption">Pět artefaktů • Čtyři koleje • Jedna naděje</div><div class="scene-art"><svg viewBox="0 0 800 220" role="img" aria-label="Kouzelný hrad obklopený hvězdami"><defs><radialGradient id="glow"><stop stop-color="#f8dfa0" stop-opacity=".8"/><stop offset="1" stop-color="#f8dfa0" stop-opacity="0"/></radialGradient></defs><circle cx="400" cy="105" r="100" fill="url(#glow)"/><g fill="#d8c8a4" stroke="#f0d99f" stroke-width="2"><path d="M220 185V103H268V74L286 48L304 74V185Z"/><path d="M300 185V81H356V48L378 16L400 48V185Z"/><path d="M396 185V98H450V62L472 30L494 62V185Z"/><path d="M475 185V119H531V88L550 62L570 88V185Z"/></g><path d="M340 185V146Q340 111 400 111Q460 111 460 146V185Z" fill="#18243a" stroke="#e8c879" stroke-width="3"/><g fill="#f3d58c"><circle cx="100" cy="45" r="3"/><circle cx="168" cy="105" r="2"/><circle cx="625" cy="48" r="3"/><circle cx="704" cy="108" r="2"/><path d="M118 140l5-12 5 12 12 5-12 5-5 12-5-12-12-5zM650 145l4-10 4 10 10 4-10 4-4 10-4-10-10-4z"/></g><path d="M0 185Q130 168 250 186T500 184T800 185V220H0Z" fill="#0b1321"/></svg></div><div class="kicker">Tajemství pěti artefaktů</div>
+<div class="scene-caption">Pět artefaktů • Čtyři koleje • Jedna naděje</div><div class="scene-art"><svg viewBox="0 0 1200 470" role="img" aria-label="Bradavický hrad za úplňku, sova a kouzelný vlak">
+<defs>
+<linearGradient id="heroSky" x2="0" y2="1"><stop stop-color="#08152c"/><stop offset=".62" stop-color="#29466f"/><stop offset="1" stop-color="#101b2c"/></linearGradient>
+<radialGradient id="heroMoon"><stop stop-color="#fff5d8"/><stop offset=".65" stop-color="#f0d99c"/><stop offset="1" stop-color="#e4bd70" stop-opacity="0"/></radialGradient>
+<linearGradient id="heroStone" x2="0" y2="1"><stop stop-color="#c1b394"/><stop offset=".5" stop-color="#777467"/><stop offset="1" stop-color="#33383b"/></linearGradient>
+<filter id="heroGlow"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect width="1200" height="470" fill="url(#heroSky)"/>
+<circle cx="970" cy="112" r="130" fill="url(#heroMoon)"/><circle cx="970" cy="112" r="76" fill="#f8e8c5" opacity=".84"/>
+<g fill="#f9e8bd"><circle cx="90" cy="62" r="3"/><circle cx="210" cy="115" r="2"/><circle cx="355" cy="48" r="3"/><circle cx="540" cy="94" r="2"/><circle cx="710" cy="38" r="3"/><circle cx="1110" cy="55" r="3"/><path d="M170 180l7-18 7 18 18 7-18 7-7 18-7-18-18-7zM790 80l6-15 6 15 15 6-15 6-6 15-6-15-15-6z"/></g>
+<path d="M0 400Q180 350 350 397T700 386T1200 398V470H0Z" fill="#101a26"/>
+<g fill="url(#heroStone)" stroke="#d7c49c" stroke-width="3">
+<path d="M280 390V190H355V145L390 82L425 145V190H480V390Z"/>
+<path d="M430 390V150H515V92L560 20L605 92V150H675V390Z"/>
+<path d="M650 390V184H725V130L760 65L795 130V184H860V390Z"/>
+<path d="M825 390V220H895V170L930 120L965 170V220H1015V390Z"/>
+<path d="M185 390V250H250V205L280 155L310 205V250H350V390Z"/>
+</g>
+<g fill="#f7c96e" filter="url(#heroGlow)" opacity=".85"><circle cx="390" cy="250" r="18"/><circle cx="560" cy="205" r="19"/><circle cx="760" cy="245" r="18"/><circle cx="930" cy="278" r="17"/><circle cx="280" cy="300" r="15"/></g>
+<g fill="#ffdf98"><rect x="382" y="238" width="16" height="34"/><rect x="552" y="194" width="16" height="35"/><rect x="752" y="234" width="16" height="32"/><rect x="922" y="267" width="16" height="29"/><rect x="273" y="291" width="14" height="25"/></g>
+<path d="M0 400Q220 382 400 410T800 402T1200 405" fill="none" stroke="#d7b777" stroke-width="3" opacity=".55"/>
+<g transform="translate(78 78)" fill="#eee2ce" stroke="#9e8d73" stroke-width="3"><path d="M0 55Q-48 5-80 20Q-62 70-12 78Q-40 96-20 112Q10 92 20 70Q55 98 80 82Q73 35 38 20Q18 20 0 55Z"/><ellipse cx="0" cy="65" rx="35" ry="43"/><circle cx="-13" cy="57" r="7" fill="#e5b84f"/><circle cx="13" cy="57" r="7" fill="#e5b84f"/><path d="M-5 72l5 10 5-10z" fill="#bd7939"/></g>
+<path d="M80 355H315l30 25H80z" fill="#171c24" stroke="#d8b978" stroke-width="2"/><g fill="#a83c31" stroke="#d6b36f" stroke-width="2"><rect x="105" y="320" width="150" height="36" rx="8"/><rect x="125" y="304" width="100" height="20" rx="5"/></g><g fill="#ffdc91"><rect x="132" y="328" width="17" height="13"/><rect x="160" y="328" width="17" height="13"/><rect x="188" y="328" width="17" height="13"/><rect x="216" y="328" width="17" height="13"/></g><g fill="#151a20" stroke="#d3b777" stroke-width="4"><circle cx="120" cy="368" r="13"/><circle cx="255" cy="368" r="13"/></g>
+<path d="M160 145Q350 40 490 100T770 145" fill="none" stroke="#f4cf7c" stroke-width="4" opacity=".7"/><path d="M160 145Q350 40 490 100T770 145" fill="none" stroke="#f4cf7c" stroke-width="13" opacity=".22" filter="url(#heroGlow)"/>
+</svg></div><div class="kicker">Tajemství pěti artefaktů</div>
 <h2>Vítejte v Bradavicích</h2>
 <p>Černokněžník Morvian ukradl pět ochranných artefaktů. Bez nich je hrad v nebezpečí. Čeká vás pět kouzelnických kapitol, pět zkoušek a jediný společný úkol: zachránit Bradavice!</p>
 <p class="notice">Odvaha, důvtip a spolupráce budou vašimi největšími kouzly.</p>
