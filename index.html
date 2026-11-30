@@ -402,6 +402,140 @@ button.secondary{background:linear-gradient(180deg,#59614b,#343c30);border-color
 .progress-fill{background:linear-gradient(90deg,#6b4b2b,#d9bd7d,#9c7541)}
 @media(max-width:620px){header{padding:18px 8px 22px}.castle-mark svg{max-height:190px}.panel{border-width:3px}}
 
+
+
+/* POZVÁNKOVÝ VZHLED – půlnoční modř, starý pergamen a nebelvírská vínová */
+:root{
+ --gold:#d8a94e;--cream:#f6e8c8;--muted:#d7c6a5;--line:#b88a45;
+ --panel:#ead4a6;--ink:#21150f;
+}
+body{
+ color:#f8edda;
+ background:
+  radial-gradient(ellipse at 50% 5%,#233d65 0,#101d36 42%,#070d1b 82%),
+  #070d1b;
+}
+body:before{
+ opacity:.25;
+ background-image:
+  radial-gradient(circle,#ffe1a0 1px,transparent 1.8px),
+  radial-gradient(circle,#b8cce8 .8px,transparent 1.5px);
+ background-size:67px 67px,113px 113px;
+ background-position:8px 3px,39px 27px;
+}
+header{
+ min-height:270px;
+ background:
+  radial-gradient(ellipse at 50% 100%,#b77d3650,transparent 55%),
+  linear-gradient(180deg,#050b19f7,#122443dc 70%,#101a2b00);
+ border-bottom:3px double #d7ad62;
+}
+header:after{height:2px;background:linear-gradient(90deg,transparent,#f3d28a,transparent)}
+h1{color:#ffe7b0;text-shadow:0 3px 3px #160c08,0 0 25px #e6b95e88}
+.kicker{color:#f0c66f;text-shadow:0 2px 6px #000;letter-spacing:.25em}
+.sub{color:#ead8b8}
+.panel{
+ color:#382313;
+ border:8px solid transparent;
+ border-image:linear-gradient(135deg,#e7c77f,#9b6b32,#f2d99c,#9b6b32) 1;
+ border-radius:0;
+ background:
+  radial-gradient(ellipse at 12% 8%,#fff8dfaa,transparent 34%),
+  radial-gradient(ellipse at 90% 92%,#b88b4a22,transparent 35%),
+  repeating-linear-gradient(0deg,#805a2910 0 1px,transparent 1px 5px),
+  linear-gradient(135deg,#f8ebca,#e7d0a0 55%,#f3e2bd);
+ box-shadow:0 20px 55px #000b,inset 0 0 0 2px #fff5d8,inset 0 0 35px #8e5c2522;
+}
+.panel:before{
+ inset:7px;border:1px solid #9a6d38aa;border-radius:0;
+}
+.panel h2,.panel h3{color:#5c2a1c;text-shadow:0 1px #fff6d8}
+.panel p,.panel label,.panel .notice{color:#51351f}
+.intro{
+ color:#382313;
+ background:
+  radial-gradient(ellipse at 50% 0%,#fff9e0aa,transparent 52%),
+  linear-gradient(135deg,#f9edce,#e6cd9c);
+}
+.intro h2{color:#642c1d;text-shadow:0 1px #fff4d5}
+.intro .kicker{color:#8b5a24;text-shadow:none}
+.intro .notice{color:#7a3424}
+.scene-art{
+ border:5px double #c49a52;
+ border-radius:2px;
+ background:radial-gradient(ellipse at 50% 55%,#304b70,#0c1830 75%);
+ box-shadow:0 12px 30px #2b1b0e66,inset 0 0 35px #f0c66f22;
+}
+.chapter{
+ color:#f8e9c8;
+ border:2px solid #c69b54;
+ border-radius:3px;
+ background:linear-gradient(145deg,#263e61,#101c33 78%);
+ box-shadow:inset 0 0 0 3px #0e1930,inset 0 0 0 4px #d5b16b55,0 8px 18px #0006;
+}
+.chapter strong{color:#ffe3a2}
+.chapter small{color:#e1d0ae}
+.chapter.active{background:linear-gradient(145deg,#8a3c30,#3d1c24 80%);border-color:#f1d08b}
+.chapter .ch-icon{background:linear-gradient(145deg,#9b6d35,#42291c);border-color:#f1d08b}
+.house-card{
+ color:#f8e9c8;
+ border:4px double #d1aa64;
+ border-radius:3px;
+ background:linear-gradient(145deg,#263e61,#101b30);
+ box-shadow:inset 0 0 22px #0008,0 8px 18px #0006;
+}
+.house-card b{color:#ffe6b4}
+.house-card small{color:#e2d0ad}
+.reveal{
+ color:#f8edda;
+ border:4px double #f0cf87;
+ border-radius:3px;
+ background:radial-gradient(ellipse at 50% 10%,#8d6338,#283c5a 70%,#111b30);
+}
+.task{
+ color:#392414;
+ border-left:5px solid #9b342e;
+ border-radius:1px;
+ background:linear-gradient(100deg,#fff1d2,#e8d2a7);
+ box-shadow:inset 0 0 0 1px #9b713a55,0 5px 14px #0003;
+}
+.task p,.task label{color:#4d321e}
+button,.button{
+ border-radius:3px;
+ border:2px ridge #e4c47d;
+ color:#fff0d0;
+ background:linear-gradient(180deg,#a84b39,#702b2b 55%,#3b1b24);
+ box-shadow:inset 0 1px #fff5,inset 0 -3px #0005,0 5px 14px #0008;
+ font-variant:normal;
+ letter-spacing:.02em;
+}
+button:hover{filter:brightness(1.18);box-shadow:0 0 18px #edc77955,0 7px 18px #0008}
+button.secondary{background:linear-gradient(180deg,#405c7e,#203552);border-color:#d6b36f}
+button.ghost{background:transparent;color:#ffe8b9}
+input,textarea,select{
+ border-radius:2px;color:#382313;background:#fff0d1;
+ border:2px solid #b18a50;box-shadow:inset 0 2px 8px #76502b22;
+}
+label{color:#f0dfc1}
+.roster-row{border-color:#9b713a66}
+.artifact{color:#f8e9c8;border-color:#d0ad6b66}
+.artifact .art-icon{border:3px double #d5b16b;background:linear-gradient(145deg,#8c6034,#182844)}
+.artifact .art-state{color:#e5d2ad}
+.progress-track{border:1px solid #d5b16b;background:#101b30}
+.progress-fill{background:linear-gradient(90deg,#8c302c,#e8c16c,#fff0b6);box-shadow:0 0 12px #f3d18a}
+.finale-stage{
+ color:#f8edda;border:5px double #e6c77e;border-radius:3px;
+ background:radial-gradient(ellipse at 50% 10%,#9a6c3e,#263c5a 55%,#0d172b);
+ box-shadow:inset 0 0 0 7px #182844,0 0 50px #e8c87933;
+}
+footer{color:#d2bd98}
+body.tv-mode{background:radial-gradient(ellipse at 50% 0%,#233d65 0,#101d36 42%,#070d1b 100%)}
+body.tv-mode .panel{color:#382313}
+@media(max-width:620px){
+ header{min-height:220px}
+ .panel{border-width:6px}
+}
+
 </style>
 </head>
 <body>
