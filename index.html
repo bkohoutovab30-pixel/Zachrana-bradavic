@@ -797,6 +797,18 @@ body.tv-mode .tv-wait h2{font-size:clamp(26px,4vh,48px)}
  body.tv-mode #tvStage p{font-size:clamp(13px,2vh,17px);line-height:1.2}
 }
 
+
+/* TV: zobrazovat pouze obsah právě promítané kapitoly */
+body.tv-mode{min-height:100vh;height:100vh;height:100dvh;overflow:hidden!important}
+body.tv-mode:before{display:none!important}
+body.tv-mode header,
+body.tv-mode footer,
+body.tv-mode .tv-wait{display:none!important}
+body.tv-mode main{width:100%;max-width:none;height:100vh;height:100dvh;margin:0;padding:0!important;overflow:hidden;display:flex;align-items:stretch}
+body.tv-mode #tvScreen{display:block;width:100%;height:100%;min-height:0;overflow:hidden}
+body.tv-mode #tvStage{width:100%;height:100%;max-width:none;margin:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+body.tv-mode #tvStage>.panel{width:100%;max-height:100%;margin:0;overflow:hidden}
+
 </style>
 </head>
 <body>
