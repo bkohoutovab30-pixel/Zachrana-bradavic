@@ -817,20 +817,28 @@ body.tv-mode #tvScreen{
 body.tv-mode #tvStage{background:transparent}
 
 
-/* Nenápadný filmový titul nad promítanou scénou */
+
+/* Ústřední uvítací nápis na filmovém pozadí TV */
 body.tv-mode #tvScreen{position:relative}
 body.tv-mode #tvScreen:before{
- content:"ZÁCHRANA BRADAVIC";
- position:absolute;z-index:2;top:18px;left:0;right:0;
- text-align:center;color:#f4dfb1;
- font-family:Georgia,serif;font-size:clamp(18px,2.4vw,30px);
- font-weight:700;letter-spacing:.22em;
- text-shadow:0 2px 5px #000,0 0 18px #e6bf6a99;
+ content:"BRADAVICE ČEKAJÍ NA SVÉ ZACHRÁNCE";
+ position:absolute;z-index:2;left:8%;right:8%;top:50%;
+ transform:translateY(-50%);
+ text-align:center;color:#f5e5c4;
+ font-family:Georgia,serif;font-size:clamp(25px,4.2vw,56px);
+ font-weight:700;letter-spacing:.11em;line-height:1.25;
+ text-shadow:0 3px 6px #000,0 0 24px #e6bf6acc;
  pointer-events:none;
 }
-body.tv-mode #tvStage{padding-top:62px;box-sizing:border-box}
-body.tv-mode #tvStage>.panel{max-height:calc(100% - 4px)}
-
+body.tv-mode #tvScreen:after{
+ content:"ODVAHA  •  PŘÁTELSTVÍ  •  KOUZLA";
+ position:absolute;z-index:2;left:8%;right:8%;top:calc(50% + 66px);
+ text-align:center;color:#e8cf9b;
+ font-family:Georgia,serif;font-size:clamp(13px,1.8vw,22px);
+ letter-spacing:.28em;text-shadow:0 2px 6px #000,0 0 14px #000;
+ pointer-events:none;
+}
+body.tv-mode #tvStage{padding:0;box-sizing:border-box}
 </style>
 </head>
 <body>
