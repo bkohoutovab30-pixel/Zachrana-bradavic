@@ -1060,7 +1060,7 @@ function startAndOpenTv(){start();openTvScreen()}
 function unlocked(i){return i===0||done.slice(0,i).every(Boolean)}
 function renderChapters(){$('chapters').innerHTML=chapters.map((c,i)=>'<button class="chapter '+(i===current?'active ':'')+(!unlocked(i)?'locked':'')+'" '+(!unlocked(i)?'disabled':'')+' onclick="showChapter('+i+')"><span class="ch-icon">'+c.icon+'</span><strong>'+(i+1)+'. '+c.title+'</strong><small class="status">'+(done[i]?'Absolvováno ✓':unlocked(i)?'Hodina odemčena':'Uzamčeno')+'</small></button>').join('');const n=done.filter(Boolean).length;$('progressFill').style.width=(n*20)+'%';$('progressText').textContent=n+' z 5 hodin absolvováno'}
 function showChapter(i){if(!unlocked(i))return;current=i;renderChapters();let c=chapters[i];let html='<div class="kicker">Hodina '+(i+1)+' z 5</div><h2>'+c.title+'</h2><p>'+c.text+'</p><div class="scene-art '+(i===0?'hat-scene':'')+'">'+chapterArt(i)+'</div>';
-if(i===0){html+='<h3>Seznam mladých kouzelníků</h3><label for="names">Jména dětí – každé jméno napište na samostatný řádek</label><textarea id="names" rows="5" placeholder="Anička&#10;Matěj&#10;Eliška">'+escapeHtml(names.join('\n'))+'</textarea><button class="secondary" onclick="saveNames()">Uložit seznam jmen</button><div id="sorting"></div><div class="house-list">'+houses.map(h=>'<div class="house-card">'+crest(h)+'</div>').join('')+'</div>'}
+if(i===0){html+='<h3>Seznam mladých kouzelníků</h3><label for="names">Jména dětí – každé jméno napište na samostatný řádek</label><textarea id="names" rows="5" placeholder="Anička&#10;Matěj&#10;Eliška">'+escapeHtml(names.join('\n'))+'</textarea><button class="secondary" onclick="saveNames()">Uložit seznam jmen</button><div id="sorting"></div><div class="house-list">'+houses.map(h=>'<div class="house-card" data-house-id="'+h.id+'">'+crest(h)+'</div>').join('')+'</div>'}
 if(i===1){html+='<h3>Příprava kouzelných lektvarů</h3><p class="notice">Bezpečnost především: pokus probíhá pod přímým dohledem dospělého. Nic se nepije a lahvičky se neuzavírají.</p>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Hotovo</label></div>').join('')}
 if(i===2){html+='<h3>Naučte se tři kouzla</h3>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Kouzlo zvládnuto</label></div>').join('')}
 if(i===3){html+='<h3>Obrana proti temným silám</h3>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Splněno</label></div>').join('')}
@@ -1069,7 +1069,7 @@ html+='<div class="toolbar"><span class="notice">'+(done[i]?'Tuto hodinu už má
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function saveNames(){names=$('names').value.split('\n').map(x=>x.trim()).filter(Boolean);revealed={};summoned={};renderSorting()}
 function renderSorting(){let el=$('sorting');if(!el)return;el.innerHTML='<h3>Moudrý klobouk</h3><p>Nejprve dítě slavnostně vyvolejte. Klobouk chvíli přemýšlí… a teprve po kliknutí odhalí kolej, kterou dítě skutečně vylosovalo.</p><p class="voice-status">Zvukové nahrávky Moudrého klobouku budou doplněny později. Zatím zůstává připravené místo pro jména, přemýšlení klobouku i slavnostní oznámení koleje.</p>'+names.map((n,i)=>'<div class="roster-row"><div><b>'+escapeHtml(n)+'</b></div><select id="house'+i+'" aria-label="Kolej dítěte '+escapeHtml(n)+'"><option value="">Vyber kolej…</option>'+houses.map(h=>'<option value="'+h.id+'" '+(revealed[i]===h.id?'selected':'')+'>'+h.name+'</option>').join('')+'</select><div><button class="secondary" onclick="summon('+i+')" '+(summoned[i]?'disabled':'')+'>Vyvolat jméno</button><button onclick="reveal('+i+')" '+(!summoned[i]?'disabled':'')+'>Odhalit kolej</button></div><div id="result'+i+'" style="grid-column:1/-1"></div></div>').join('');names.forEach((n,i)=>{if(revealed[i]){let h=houses.find(x=>x.id===revealed[i]);$('result'+i).innerHTML='<div class="reveal">'+crest(h)+'<h3>'+escapeHtml(n)+'!</h3><p>Vítej v koleji <b>'+h.name+'</b>!</p></div>'}})}
-function summon(i){if(!summoned[i]){summoned[i]=true;let b=document.querySelectorAll('.roster-row')[i]?.querySelectorAll('button');if(b){b[0].disabled=true;b[1].disabled=false}let result=$('result'+i);result.innerHTML='<div class="reveal"><p style="font-size:20px">🎩 '+escapeHtml(names[i])+'…</p><p class="notice">Hmmmm… zajímavé… Tolik možností… Kam tě asi zařadím?</p></div>';playAudio(['name:'+i,'sortingHatThinking'])}}function reveal(i){let id=$('house'+i).value;if(!summoned[i]){alert('Nejprve vyvolejte dítě Moudrým kloboukem.');return}if(!id){alert('Vyberte kolej podle skutečně vylosované placky.');return}revealed[i]=id;let h=houses.find(x=>x.id===id);playAudio('house:'+h.id);$('result'+i).innerHTML='<div class="reveal magical-reveal">'+crest(h)+'<h3>'+escapeHtml(names[i])+'!</h3><p>Vítej v koleji <b>'+h.name+'</b>!</p><span class="sparkles" aria-hidden="true">✦ ✧ ✦ ✧ ✦</span></div>';syncTv();syncTvReveal(i,h)}
+function summon(i){if(!summoned[i]){summoned[i]=true;let b=document.querySelectorAll('.roster-row')[i]?.querySelectorAll('button');if(b){b[0].disabled=true;b[1].disabled=false}let result=$('result'+i);result.innerHTML='<div class="reveal"><p style="font-size:20px">🎩 '+escapeHtml(names[i])+'…</p><p class="notice">Hmmmm… zajímavé… Tolik možností… Kam tě asi zařadím?</p></div>';playAudio(['name:'+i,'sortingHatThinking'])}}function reveal(i){let id=$('house'+i).value;if(!summoned[i]){alert('Nejprve vyvolejte dítě Moudrým kloboukem.');return}if(!id){alert('Vyberte kolej podle skutečně vylosované placky.');return}revealed[i]=id;let h=houses.find(x=>x.id===id);playAudio('house:'+h.id);$('result'+i).innerHTML='<div class="reveal magical-reveal">'+crest(h)+'<h3>'+escapeHtml(names[i])+'!</h3><p>Vítej v koleji <b>'+h.name+'</b>!</p><span class="sparkles" aria-hidden="true">✦ ✧ ✦ ✧ ✦</span></div>';syncTv();if(tvChannel)tvChannel.postMessage({type:'highlight',houseId:h.id})}
 function complete(i){if(i>0&&!unlocked(i))return;if(i===0){if(!names.length){alert('Nejprve vložte a uložte jména dětí.');return}if(names.some((n,k)=>!revealed[k])){alert('Nejprve přiřaďte každému dítěti kolej a odhalte její erb u všech dětí.');return}}else{let checks=[...document.querySelectorAll('#stage .task-check')];if(checks.some(x=>!x.checked)){alert('Ještě nejsou splněny všechny části této hodiny.');return}}done[i]=true;renderChapters();if(i<chapters.length-1){showChapter(i+1);$('chapterMessage').textContent='✦ Výborně! Hodina je dokončena. Pokračujeme dál.';}else{showFinale();}}
 
 // Zvuková vrstva: doplní se skutečné MP3 nahrávky. Prázdné cesty znamenají tichý režim.
@@ -1117,22 +1117,26 @@ function syncTv(){
   if(!stage)return;
   tvChannel.postMessage({type:'screen',html:stage.innerHTML,title:chapters[current]?.title||'Záchrana Bradavic',progress:done.filter(Boolean).length});
 }
-function syncTvReveal(i,h){
-  if(!tvChannel)return;
-  const html='<div class="panel" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center"><div class="reveal magical-reveal" style="width:min(90vw,900px);padding:clamp(20px,4vw,48px);margin:auto"><div class="kicker">Moudrý klobouk rozhodl</div>'+crest(h)+'<h2 style="margin:.25em 0">'+escapeHtml(names[i])+'!</h2><p style="font-size:clamp(22px,3vw,38px)">Vítej v koleji <b>'+h.name+'</b>!</p><span class="sparkles" aria-hidden="true">✦ ✧ ✦ ✧ ✦ ✧ ✦</span></div></div>';
-  tvChannel.postMessage({type:'reveal',html:html,title:'Slavnostní zařazení'});
-}
 function initTvScreen(){
   document.body.classList.add('tv-mode');
   $('tvScreen').classList.add('tv-welcome');
   const target=$('tvStage');
   if(tvChannel)tvChannel.onmessage=(event)=>{
     const data=event.data||{};
-    if(data.type==='reveal'){
-      $('tvScreen').classList.remove('tv-welcome');
-      target.innerHTML=data.html||'';
-      document.documentElement.style.overflow='hidden';
-      document.body.style.setProperty('overflow','hidden','important');
+    if(data.type==='highlight'){
+      target.querySelectorAll('.house-card').forEach(card=>{
+        const active=card.getAttribute('data-house-id')===data.houseId;
+        card.classList.toggle('magical-reveal',active);
+        const stars=card.querySelector('.sparkles');
+        if(stars)stars.remove();
+        if(active){
+          const span=document.createElement('span');
+          span.className='sparkles';
+          span.setAttribute('aria-hidden','true');
+          span.textContent='✦ ✧ ✦ ✧ ✦';
+          card.appendChild(span);
+        }
+      });
       return;
     }
     if(data.type==='screen'){
@@ -1143,6 +1147,15 @@ function initTvScreen(){
       tvHtml=tvHtml.replace(/class="house-card"/g,'class="house-card" style="min-width:0!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:clamp(4px,1vw,10px)!important"');
       tvHtml=tvHtml.replace(/class="crest"/g,'class="crest" style="display:block!important;width:min(100%,240px)!important;max-width:240px!important;height:auto!important;aspect-ratio:1/1!important;object-fit:contain!important;margin:0 auto!important"');
       target.innerHTML='<div class="kicker">Kapitola • '+escapeHtml(data.title||'Bradavice')+'</div><div class="progress-track"><div class="progress-fill" style="width:'+Math.max(0,Math.min(100,(data.progress||0)*20))+'%"></div></div><div class="panel">'+tvHtml+'</div>';
+       /* Keep the house crests at their original position; hide operator-only content. */
+       const panel=target.querySelector('.panel');
+       if(panel){
+         panel.querySelectorAll('h3,label,textarea,button,#sorting,.toolbar,#chapterMessage,.roster-row').forEach(el=>el.remove());
+         panel.querySelectorAll('.house-card').forEach(card=>{
+           card.style.position='relative';
+           card.style.flexDirection='column';
+         });
+       }
       /* TV: keep the four house crests in one row without scrolling */
       const houseList=target.querySelector('.house-list');
       if(houseList){
