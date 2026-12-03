@@ -1118,7 +1118,12 @@ function initTvScreen(){
     const data=event.data||{};
     if(data.type==='screen'){
       $('tvScreen').classList.remove('tv-welcome');
-      target.innerHTML='<div class="kicker">Kapitola • '+escapeHtml(data.title||'Bradavice')+'</div><div class="progress-track"><div class="progress-fill" style="width:'+Math.max(0,Math.min(100,(data.progress||0)*20))+'%"></div></div><div class="panel">'+data.html+'</div>';
+      /* TV gets its own inline crest layout; the operator HTML remains unchanged. */
+      let tvHtml=String(data.html||'');
+      tvHtml=tvHtml.replace('class="house-list"','class="house-list" style="display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;width:100%!important;max-width:1120px!important;gap:clamp(8px,1.5vw,20px)!important;margin:12px auto!important"');
+      tvHtml=tvHtml.replace(/class="house-card"/g,'class="house-card" style="min-width:0!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:clamp(4px,1vw,10px)!important"');
+      tvHtml=tvHtml.replace(/class="crest"/g,'class="crest" style="display:block!important;width:min(100%,240px)!important;max-width:240px!important;height:auto!important;aspect-ratio:1/1!important;object-fit:contain!important;margin:0 auto!important"');
+      target.innerHTML='<div class="kicker">Kapitola • '+escapeHtml(data.title||'Bradavice')+'</div><div class="progress-track"><div class="progress-fill" style="width:'+Math.max(0,Math.min(100,(data.progress||0)*20))+'%"></div></div><div class="panel">'+tvHtml+'</div>';
       /* TV: keep the four house crests in one row without scrolling */
       const houseList=target.querySelector('.house-list');
       if(houseList){
