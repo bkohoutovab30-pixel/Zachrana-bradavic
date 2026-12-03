@@ -1150,10 +1150,16 @@ function initTvScreen(){
        /* TV sorting view: show only the four house crests, never the children's list. */
        const panel=target.querySelector('.panel');
        const houseList=panel?.querySelector('.house-list');
+       const hatScene=panel?.querySelector('.hat-scene');
        if(panel&&houseList){
-         panel.replaceChildren(houseList);
+         /* Keep the Sorting Hat picture above the four crests; remove names and controls. */
+         panel.replaceChildren(...(hatScene?[hatScene]:[]),houseList);
          panel.style.setProperty('padding-top','8px','important');
          panel.style.setProperty('padding-bottom','12px','important');
+         if(hatScene){
+           hatScene.style.setProperty('max-width','520px','important');
+           hatScene.style.setProperty('margin','0 auto 8px','important');
+         }
          houseList.style.setProperty('margin','4px auto 8px','important');
          panel.querySelectorAll('.house-card').forEach(card=>{
            card.style.position='relative';
