@@ -1150,10 +1150,28 @@ function initTvScreen(){
        /* TV sorting view: show only the four house crests, never the children's list. */
        const panel=target.querySelector('.panel');
        const houseList=panel?.querySelector('.house-list');
-       const hatScene=panel?.querySelector('.hat-scene');
+       let hatScene=panel?.querySelector('.hat-scene');
        if(panel&&houseList){
+         /* Build the hat image explicitly on TV so it cannot disappear with the operator markup. */
+         if(!hatScene){
+           hatScene=document.createElement('div');
+           hatScene.className='scene-art hat-scene';
+         }
+         let hatImage=hatScene.querySelector('.hat-image');
+         if(!hatImage){
+           hatImage=document.createElement('img');
+           hatImage.className='hat-image';
+           hatImage.alt='Moudrý klobouk ve Velké síni Bradavic';
+           hatScene.prepend(hatImage);
+         }
+         hatImage.src=new URL('./klobouk.png',window.location.href).href;
+         hatImage.style.setProperty('display','block','important');
+         hatImage.style.setProperty('width','100%','important');
+         hatImage.style.setProperty('max-height','36vh','important');
+         hatImage.style.setProperty('height','auto','important');
+         hatImage.style.setProperty('object-fit','contain','important');
          /* Keep the Sorting Hat picture above the four crests; remove names and controls. */
-         panel.replaceChildren(...(hatScene?[hatScene]:[]),houseList);
+         panel.replaceChildren(hatScene,houseList);
          panel.style.setProperty('display','flex','important');
          panel.style.setProperty('flex-direction','column','important');
          panel.style.setProperty('align-items','center','important');
