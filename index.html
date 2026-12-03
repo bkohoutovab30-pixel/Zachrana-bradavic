@@ -1147,10 +1147,14 @@ function initTvScreen(){
       tvHtml=tvHtml.replace(/class="house-card"/g,'class="house-card" style="min-width:0!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:clamp(4px,1vw,10px)!important"');
       tvHtml=tvHtml.replace(/class="crest"/g,'class="crest" style="display:block!important;width:min(100%,240px)!important;max-width:240px!important;height:auto!important;aspect-ratio:1/1!important;object-fit:contain!important;margin:0 auto!important"');
       target.innerHTML='<div class="kicker">Kapitola • '+escapeHtml(data.title||'Bradavice')+'</div><div class="progress-track"><div class="progress-fill" style="width:'+Math.max(0,Math.min(100,(data.progress||0)*20))+'%"></div></div><div class="panel">'+tvHtml+'</div>';
-       /* Keep the house crests at their original position; hide operator-only content. */
+       /* TV sorting view: show only the four house crests, never the children's list. */
        const panel=target.querySelector('.panel');
-       if(panel){
-         panel.querySelectorAll('h3,label,textarea,button,#sorting,.toolbar,#chapterMessage,.roster-row').forEach(el=>el.remove());
+       const houseList=panel?.querySelector('.house-list');
+       if(panel&&houseList){
+         panel.replaceChildren(houseList);
+         panel.style.setProperty('padding-top','8px','important');
+         panel.style.setProperty('padding-bottom','12px','important');
+         houseList.style.setProperty('margin','4px auto 8px','important');
          panel.querySelectorAll('.house-card').forEach(card=>{
            card.style.position='relative';
            card.style.flexDirection='column';
