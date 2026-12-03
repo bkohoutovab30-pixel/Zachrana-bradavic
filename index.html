@@ -878,6 +878,48 @@ body.tv-mode #tvStage .house-card .crest{width:min(190px,100%);height:auto}
 #chapters .chapter strong,#chapters .chapter small{position:relative;z-index:1;text-shadow:0 2px 5px #000,0 1px 2px #000}
 
 /* TV: rozřazení do kolejí – kompaktní zobrazení */
+
+/* Unified four-house crest layout on operator and TV screens */
+#stage .house-list,
+#tvStage .house-list{
+  width:min(100%, 940px);
+  margin:16px auto;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(8px,1.2vw,16px);
+  align-items:stretch;
+}
+#stage .house-card,
+#tvStage .house-card{
+  min-width:0;
+  padding:clamp(6px,1vw,12px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+#stage .house-card .crest,
+#tvStage .house-card .crest{
+  display:block;
+  width:100%;
+  max-width:175px;
+  height:auto;
+  aspect-ratio:1/1;
+  object-fit:contain;
+  margin:0 auto;
+}
+body.tv-mode #tvStage .house-list{
+  width:min(100%, 1120px);
+  gap:clamp(10px,1.2vw,20px);
+  margin:12px auto;
+}
+body.tv-mode #tvStage .house-card{padding:8px}
+body.tv-mode #tvStage .house-card .crest{max-width:220px}
+@media(max-width:620px){
+  #stage .house-list,#tvStage .house-list{gap:5px;width:100%}
+  #stage .house-card,#tvStage .house-card{padding:4px}
+  #stage .house-card .crest,#tvStage .house-card .crest{max-width:100%}
+}
+
 </style>
 </head>
 <body>
