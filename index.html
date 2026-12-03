@@ -1119,6 +1119,33 @@ function initTvScreen(){
     if(data.type==='screen'){
       $('tvScreen').classList.remove('tv-welcome');
       target.innerHTML='<div class="kicker">Kapitola • '+escapeHtml(data.title||'Bradavice')+'</div><div class="progress-track"><div class="progress-fill" style="width:'+Math.max(0,Math.min(100,(data.progress||0)*20))+'%"></div></div><div class="panel">'+data.html+'</div>';
+      /* TV: keep the four house crests in one row without scrolling */
+      const houseList=target.querySelector('.house-list');
+      if(houseList){
+        houseList.style.setProperty('display','grid','important');
+        houseList.style.setProperty('grid-template-columns','repeat(4,minmax(0,1fr))','important');
+        houseList.style.setProperty('width','100%','important');
+        houseList.style.setProperty('max-width','1120px','important');
+        houseList.style.setProperty('margin','12px auto','important');
+        houseList.style.setProperty('gap','clamp(6px,1.5vw,22px)','important');
+        houseList.querySelectorAll('.house-card').forEach(card=>{
+          card.style.setProperty('min-width','0','important');
+          card.style.setProperty('padding','clamp(4px,1vw,10px)','important');
+          card.style.setProperty('display','flex','important');
+          card.style.setProperty('align-items','center','important');
+          card.style.setProperty('justify-content','center','important');
+        });
+        houseList.querySelectorAll('.crest').forEach(crest=>{
+          crest.style.setProperty('width','min(100%,240px)','important');
+          crest.style.setProperty('max-width','240px','important');
+          crest.style.setProperty('height','auto','important');
+          crest.style.setProperty('aspect-ratio','1 / 1','important');
+          crest.style.setProperty('object-fit','contain','important');
+          crest.style.setProperty('margin','0 auto','important');
+        });
+      }
+      document.documentElement.style.overflow='hidden';
+      document.body.style.setProperty('overflow','hidden','important');
     }
   };
 }
