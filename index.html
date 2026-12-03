@@ -848,6 +848,15 @@ body.tv-mode #tvStage{padding:0;box-sizing:border-box}
 }
 body.tv-mode #tvStage .scene-art.hat-scene{background:rgba(7,19,38,.22)!important}
 
+
+/* Fotografie Moudrého klobouku a skutečné erby kolejí – společné pro ovládání i TV */
+.scene-art.hat-scene{padding:10px;background:rgba(7,15,27,.28)!important}
+.scene-art .hat-image{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;margin:0 auto}
+.house-card .crest{width:min(100%,230px);height:auto;aspect-ratio:1/1;object-fit:contain;margin:0 auto 10px}
+.reveal .crest{width:min(220px,70%);height:auto;aspect-ratio:1/1;object-fit:contain}
+body.tv-mode #tvStage .scene-art.hat-scene{max-width:1100px}
+body.tv-mode #tvStage .scene-art .hat-image{max-height:42vh;width:100%;object-fit:contain}
+body.tv-mode #tvStage .house-card .crest{width:min(190px,100%);height:auto}
 </style>
 </head>
 <body>
@@ -923,10 +932,10 @@ const chapters=[
 {title:'Poslední tajemství',icon:'🔐',artifact:'Jiskra Bradavic',art:'✨',text:'Poslední zkouška prověří váš důvtip. Rozluštěte tajemství a získejte poslední artefakt. Pak už zbývá jen společné závěrečné kouzlo.'}
 ];
 const houses=[
-{id:'gryffindor',name:'Nebelvír',animal:'Lev',color:'#9d2636',dark:'#541522',symbol:'♌'},
-{id:'slytherin',name:'Zmijozel',animal:'Had',color:'#28704d',dark:'#123c30',symbol:'蛇'},
-{id:'ravenclaw',name:'Havraspár',animal:'Orel',color:'#315b91',dark:'#172d50',symbol:'🦅'},
-{id:'hufflepuff',name:'Mrzimor',animal:'Jezevec',color:'#d2a52c',dark:'#574116',symbol:'🦡'}
+{id:'gryffindor',name:'Nebelvír',animal:'Lev',color:'#9d2636',dark:'#541522',symbol:'♌',image:'./Nebelv%C3%ADr.png'},
+{id:'slytherin',name:'Zmijozel',animal:'Had',color:'#28704d',dark:'#123c30',symbol:'蛇',image:'./Zmijozel.png'},
+{id:'ravenclaw',name:'Havraspár',animal:'Orel',color:'#315b91',dark:'#172d50',symbol:'🦅',image:'./Havrasp%C3%A1r.png'},
+{id:'hufflepuff',name:'Mrzimor',animal:'Jezevec',color:'#d2a52c',dark:'#574116',symbol:'🦡',image:'./Mrzimor.png'}
 ];
 const tasks=[
 [],
@@ -953,10 +962,11 @@ const tasks=[
 ];
 let current=0,done=[false,false,false,false,false],names=[],revealed={},summoned={};
 const $=id=>document.getElementById(id);
-function crest(h){let mark={gryffindor:'<path d="M50 29L59 38L72 34L69 49L79 59L64 63L59 78L48 68L35 75L36 59L24 50L39 43L40 29L50 37Z" fill="#f3d9a1" stroke="#4b1d20" stroke-width="2"/><path d="M42 47L48 51L55 45M43 58L50 62L59 55" fill="none" stroke="#6b2028" stroke-width="3" stroke-linecap="round"/>',slytherin:'<path d="M65 30C35 24 27 43 43 49C61 56 65 38 47 39C28 40 31 69 55 71C66 72 69 63 61 59" fill="none" stroke="#e7e5c7" stroke-width="7" stroke-linecap="round"/><path d="M60 57L75 53L67 66Z" fill="#e7e5c7"/><circle cx="58" cy="33" r="2.5" fill="#7d2632"/>',ravenclaw:'<path d="M23 63C33 38 49 29 77 28C70 39 61 47 50 53C64 52 73 57 81 67C59 63 44 69 29 83L34 65Z" fill="#e7e5c7" stroke="#182c4b" stroke-width="2"/><path d="M31 65L58 42M39 69L64 49M47 72L69 58" stroke="#315b91" stroke-width="2"/>',hufflepuff:'<path d="M29 43L38 30L48 39L60 30L72 43L69 62Q64 78 50 82Q36 78 31 62Z" fill="#e7e5c7" stroke="#574116" stroke-width="3"/><path d="M37 48L44 51M56 51L63 48M43 65Q50 70 57 65" fill="none" stroke="#574116" stroke-width="3" stroke-linecap="round"/>'}[h.id];return '<svg class="crest" viewBox="0 0 100 118" role="img" aria-label="Erb koleje '+h.name+'"><path d="M8 5H92V66Q90 91 50 112Q10 91 8 66Z" fill="'+h.dark+'" stroke="#e8c879" stroke-width="3"/><path d="M15 12H85V64Q83 85 50 103Q17 85 15 64Z" fill="'+h.color+'" stroke="#f4e3b2" stroke-width="1.5"/><path d="M50 13V100" stroke="#f4e3b2" opacity=".25"/><path d="M15 57H85" stroke="#f4e3b2" opacity=".25"/><g class="crest-symbol">'+mark+'</g><path d="M23 15L77 15" stroke="#f7e6bd" stroke-width="2"/></svg>'}
+function crest(h){return '<img class="crest" src="'+h.image+'" alt="Erb koleje '+escapeHtml(h.name)+'">'}
+
 function chapterArt(i){
 const art=[
-'<svg viewBox="0 0 800 230" role="img" aria-label="Moudrý klobouk a čtyři koleje"><defs><radialGradient id="hatGlow"><stop stop-color="#f1d99f" stop-opacity=".6"/><stop offset="1" stop-color="#f1d99f" stop-opacity="0"/></radialGradient></defs><circle cx="400" cy="115" r="120" fill="url(#hatGlow)"/><path d="M290 174Q300 138 354 125L372 78Q398 38 426 78L452 126Q506 140 514 174Q405 201 290 174Z" fill="#6b4c2b" stroke="#e9cf8b" stroke-width="4"/><path d="M372 78Q400 96 426 78M350 145Q400 160 454 145" fill="none" stroke="#d5b477" stroke-width="4"/><path d="M370 128q15-12 30 0M405 128q15-12 30 0" fill="none" stroke="#241a16" stroke-width="5"/><g fill="#f2d99c"><path d="M110 70l5-12 5 12 12 5-12 5-5 12-5-12-12-5zM660 75l5-12 5 12 12 5-12 5-5 12-5-12-12-5z"/></g><path d="M190 200H610" stroke="#e8c879" stroke-width="2" opacity=".5"/></svg>',
+'<img class="hat-image" src="./moudr%C3%BD%20klobouk.png" alt="Moudrý klobouk ve Velké síni Bradavic">',
 '<svg viewBox="0 0 800 230" role="img" aria-label="Kouzelnické zkoušky: peříčko, provázek a míčky"><g fill="none" stroke="#e8c879" stroke-width="3"><path d="M150 177Q120 105 170 58Q205 115 150 177Z"/><path d="M150 177L170 58"/><path d="M380 48V185M380 48Q460 60 470 135Q430 165 380 145" stroke="#d9c18a"/><path d="M560 170Q610 115 665 170" stroke="#e8c879"/></g><g fill="#e9cf8b"><circle cx="600" cy="70" r="19"/><circle cx="650" cy="102" r="19"/><circle cx="700" cy="67" r="19"/></g><path d="M570 185H730" stroke="#c6a76c" stroke-width="5"/><path d="M100 190H700" stroke="#e8c879" opacity=".3"/></svg>',
 '<svg viewBox="0 0 800 230" role="img" aria-label="Kouzelnické lahvičky s barevnými lektvary"><g stroke="#e9cf8b" stroke-width="3"><path d="M245 60h58v24l18 20v91q0 12-12 12h-70q-12 0-12-12v-91l18-20z" fill="#263e62"/><path d="M371 48h58v30l18 21v96q0 12-12 12h-70q-12 0-12-12V99l18-21z" fill="#5a315e"/><path d="M497 60h58v24l18 20v91q0 12-12 12h-70q-12 0-12-12v-91l18-20z" fill="#315a49"/></g><g fill="#d9e8ff" opacity=".65"><path d="M250 140h48v49h-48z"/><path d="M376 128h48v61h-48z"/><path d="M502 140h48v49h-48z"/></g><g fill="#f5d992"><circle cx="275" cy="130" r="4"/><circle cx="400" cy="116" r="4"/><circle cx="525" cy="130" r="4"/></g><path d="M170 202H630" stroke="#e8c879" opacity=".4" stroke-width="2"/></svg>',
 '<svg viewBox="0 0 800 230" role="img" aria-label="Zakázaný les s tajemnými stromy a zlatonkou"><g stroke="#bca06d" stroke-width="5" fill="#182b2a"><path d="M170 195V65l-35-30 47 17 26-40 5 55 42-16-36 39v105z"/><path d="M340 195V40l-42-25 55 15 26-25 7 47 38-18-32 44v117z"/><path d="M575 195V66l-35-30 47 17 26-40 5 55 42-16-36 39v105z"/></g><g fill="#d8c18a"><circle cx="490" cy="103" r="17"/><path d="M473 101q-25-28-25-8 0 18 25 14M507 101q25-28 25-8 0 18-25 14" fill="none" stroke="#d8c18a" stroke-width="5"/></g><g fill="#f3d68e"><circle cx="105" cy="50" r="3"/><circle cx="670" cy="42" r="3"/><circle cx="720" cy="120" r="2"/></g><path d="M0 197Q200 177 400 200T800 194V230H0Z" fill="#0b1718"/></svg>',
