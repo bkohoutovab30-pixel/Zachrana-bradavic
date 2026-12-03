@@ -920,6 +920,33 @@ body.tv-mode #tvStage .house-card .crest{max-width:220px}
   #stage .house-card .crest,#tvStage .house-card .crest{max-width:100%}
 }
 
+
+/* TV ONLY: force four large house crests in the projected chapter */
+body.tv-mode #tvStage .panel .house-list{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  width:min(100%,1120px)!important;
+  max-width:1120px!important;
+  margin:16px auto!important;
+  gap:clamp(12px,2vw,28px)!important;
+}
+body.tv-mode #tvStage .panel .house-card{
+  min-width:0!important;
+  padding:8px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+body.tv-mode #tvStage .panel .house-card .crest{
+  display:block!important;
+  width:min(100%,240px)!important;
+  max-width:240px!important;
+  height:auto!important;
+  aspect-ratio:1/1!important;
+  object-fit:contain!important;
+  margin:0 auto!important;
+}
+
 </style>
 </head>
 <body>
