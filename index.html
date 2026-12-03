@@ -878,28 +878,6 @@ body.tv-mode #tvStage .house-card .crest{width:min(190px,100%);height:auto}
 #chapters .chapter strong,#chapters .chapter small{position:relative;z-index:1;text-shadow:0 2px 5px #000,0 1px 2px #000}
 
 /* TV: rozřazení do kolejí – kompaktní zobrazení */
-body.tv-mode{overflow-y:auto!important;overflow-x:hidden!important}
-body.tv-mode main{padding-bottom:10px!important}
-body.tv-mode #tvStage{max-height:calc(100vh - 135px);overflow-y:auto;scrollbar-width:none}
-body.tv-mode #tvStage::-webkit-scrollbar{display:none}
-body.tv-mode #tvStage .panel{padding:clamp(12px,1.8vh,22px)!important}
-body.tv-mode #tvStage .panel>p{margin:.35em 0;line-height:1.28}
-body.tv-mode #tvStage .scene-art{display:none!important}
-body.tv-mode #tvStage h2{margin:4px 0 7px;font-size:clamp(28px,4vw,48px)}
-body.tv-mode #tvStage h3{margin:7px 0;font-size:clamp(19px,2.4vw,29px)}
-body.tv-mode #tvStage .house-list{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(7px,1.7vw,18px)!important;margin:10px auto 3px;max-width:1000px}
-body.tv-mode #tvStage .house-card{padding:7px 4px!important;min-width:0}
-body.tv-mode #tvStage .house-card .crest{width:clamp(60px,7.8vw,100px)!important;height:clamp(70px,8.8vw,116px)!important;margin-bottom:3px}
-body.tv-mode #tvStage .house-card b{font-size:clamp(12px,1.7vw,20px)}
-body.tv-mode #tvStage .house-card small{font-size:clamp(10px,1.1vw,13px)}
-body.tv-mode #tvStage #sorting>p,body.tv-mode #tvStage #sorting .voice-status{display:none!important}
-body.tv-mode #tvStage #sorting .roster-row{display:none!important}
-body.tv-mode #tvStage #sorting .roster-row:has(.magical-reveal){display:block!important;border:0;padding:4px 0}
-body.tv-mode #tvStage #sorting .magical-reveal{position:relative;overflow:visible;margin:7px auto 0;padding:8px 16px;max-width:540px;border-color:#f4d27d;box-shadow:0 0 18px #f4d27d66,0 0 42px #f4d27d22}
-body.tv-mode #tvStage .magical-reveal .crest{width:clamp(72px,8.5vw,108px)!important;height:clamp(84px,9.5vw,124px)!important}
-.magical-reveal .sparkles{position:absolute;inset:-15px -24px;display:block;pointer-events:none;color:#ffe9a1;font-size:clamp(20px,3vw,34px);letter-spacing:.3em;text-shadow:0 0 8px #fff2a8,0 0 18px #f7c95b;animation:sparklePulse 1.8s ease-in-out infinite}
-@keyframes sparklePulse{0%,100%{opacity:.35;transform:scale(.94) rotate(-4deg)}50%{opacity:1;transform:scale(1.08) rotate(4deg)}}
-
 </style>
 </head>
 <body>
