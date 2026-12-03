@@ -870,8 +870,8 @@ body.tv-mode #tvStage .house-card .crest{width:min(190px,100%);height:auto}
 /* Chapter image backgrounds */
 #chapters .chapter{position:relative;min-height:155px;padding:18px 12px;background-size:auto 88%!important;background-position:center 10px!important;background-repeat:no-repeat!important;overflow:hidden;text-shadow:0 2px 5px #000,0 1px 2px #000}
 #chapters .chapter:nth-child(1){background-image:linear-gradient(90deg,#081426d9,#08142685),url('./klobouk.png')!important}
-#chapters .chapter:nth-child(2){background-image:linear-gradient(90deg,#081426df,#08142688),url('./kniha.png')!important}
-#chapters .chapter:nth-child(3){background-image:linear-gradient(90deg,#081426df,#08142688),url('./lektvar.png')!important}
+#chapters .chapter:nth-child(2){background-image:linear-gradient(90deg,#081426df,#08142688),url('./lektvar.png')!important}
+#chapters .chapter:nth-child(3){background-image:linear-gradient(90deg,#081426df,#08142688),url('./kniha.png')!important}
 #chapters .chapter:nth-child(4){background-image:linear-gradient(90deg,#081426df,#08142688),url('./les.png')!important}
 #chapters .chapter:nth-child(5){background-image:linear-gradient(90deg,#081426df,#08142688),url('./otazn%C3%ADk.png')!important}
 #chapters .chapter.active{border-color:#f1d08b;box-shadow:inset 0 0 0 2px #f1d08b,0 0 18px #e8c87955}
@@ -923,10 +923,10 @@ body.tv-mode #tvStage .house-card .crest{width:min(190px,100%);height:auto}
 <img class="welcome-image" src="./bradavice-pozadi.png" alt="Kouzelnický hrad za noci"/>
 <div class="welcome-shade"></div>
 <div class="welcome-content">
-<div class="scene-caption">Pět artefaktů • Čtyři koleje • Jedna naděje</div>
-<div class="kicker">Tajemství pěti artefaktů</div>
+<div class="scene-caption">Pět vyučovacích hodin • Čtyři koleje • Jedna škola</div>
+<div class="kicker">Kouzelnická výprava</div>
 <h2>Bradavice jsou v ohrožení</h2>
-<p>Černokněžník Morvian ukradl pět ochranných artefaktů. Jen společnými silami můžete zachránit školu čar a kouzel.</p>
+<p>Černokněžník Morvian ohrožuje školu čar a kouzel. Abyste ji dokázali ochránit, musíte se nejprve stát opravdovými kouzelníky. Čeká vás pět důležitých hodin v Bradavicích.</p>
 <p class="notice">Odvaha, důvtip a přátelství budou vašimi největšími kouzly.</p>
 <div class="welcome-actions">
 <button onclick="start()">Začít dobrodružství</button>
@@ -938,17 +938,17 @@ body.tv-mode #tvStage .house-card .crest{width:min(190px,100%);height:auto}
 <div class="toolbar"><div class="kicker">Průběh mise</div><button class="secondary" onclick="openTvScreen()">⛶ Otevřít obrazovku pro TV</button></div>
 <div class="panel"><div class="grid" id="chapters"></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div id="progressText" class="notice"></div></div>
 <div class="panel" id="stage"></div>
-<div class="panel"><h2>Ochranné artefakty</h2><p>Po splnění každé kapitoly získáte jeden artefakt. Na konci je děti společně položí na oltář.</p><div id="artifacts"></div></div>
+
 </section>
 <section id="tvScreen"><div id="tvStage"><div class="tv-wait"><div class="sigil">🏰</div><div class="kicker">Škola čar a kouzel • Bradavice</div><h2>Čekáme na začátek dobrodružství…</h2><p>Obrazovka pro děti se připravuje.</p></div></div></section>
 </main><footer>Kouzelnická výprava • Záchrana Bradavic</footer>
 <script>
 const chapters=[
-{title:'Moudrý klobouk',icon:'🎩',artifact:'Kámen kolejí',art:'💎',text:'Moudrý klobouk rozhodne, do které koleje každý kouzelník patří. Každé dítě si nasadí skutečný klobouk a vylosuje si placku s erbem. Poté organizátor odhalí kolej na obrazovce.'},
-{title:'Kouzelné zkoušky',icon:'✨',artifact:'Hůlka ochránců',art:'🪄',text:'Aby se artefakt probudil, musíte zvládnout tři kouzelnické zkoušky. Spolupracujte, povzbuzujte se a ukažte, že umíte držet při sobě.'},
-{title:'Hodina lektvarů',icon:'⚗️',artifact:'Lektvar odvahy',art:'⚗️',text:'Profesor lektvarů připravil pokus, který odhalí skrytou sílu. Připravte si ingredience a pozorně sledujte, co se stane.'},
-{title:'Zakázaný les',icon:'🌲',artifact:'Srdce lesa',art:'🌳',text:'V Zakázaném lese se ukrývají podivné stopy a tajemné předměty. Jen pozorný tým najde cestu k dalšímu artefaktu.'},
-{title:'Poslední tajemství',icon:'🔐',artifact:'Jiskra Bradavic',art:'✨',text:'Poslední zkouška prověří váš důvtip. Rozluštěte tajemství a získejte poslední artefakt. Pak už zbývá jen společné závěrečné kouzlo.'}
+{title:'Moudrý klobouk',icon:'🎩',text:'Než začne vyučování, musí Moudrý klobouk každého zařadit do jedné ze čtyř kolejí. Každé dítě si nasadí skutečný klobouk a vylosuje si placku s erbem. Poté organizátor odhalí kolej na obrazovce.'},
+{title:'Hodina lektvarů',icon:'⚗️',text:'V hodině lektvarů se naučíte připravit kouzelný nápoj. Budete pečlivě odměřovat ingredience, míchat a sledovat, jak se váš lektvar promění.'},
+{title:'Hodina kouzel',icon:'📖',text:'Nastal čas naučit se opravdová kouzla. Vyzkoušíte si Wingardium Leviosa, Accio a Protego. Kouzelnická hůlka bude vaším nejdůležitějším pomocníkem.'},
+{title:'Hodina temných věd',icon:'🌲',text:'Poznáte tajemství temných sil, naučíte se rozpoznávat nebezpečí a zjistíte, jak se zachovat při setkání s neznámými kouzelnými tvory.'},
+{title:'Hodina starověkých run',icon:'ᚱ',text:'V poslední hodině rozluštíte starověké runy. Každý najde jednu runu a společně z nich sestavíte zaklínadlo, které ochrání Bradavice.'}
 ];
 const houses=[
 {id:'gryffindor',name:'Nebelvír',animal:'Lev',color:'#9d2636',dark:'#541522',symbol:'♌',image:'./Nebelvír.png?v=2'},
@@ -958,26 +958,10 @@ const houses=[
 ];
 const tasks=[
 [],
-[
-['Wingardium Leviosa','Pomocí hůlky zvedněte lehký předmět.'],
-['Accio','Přivolejte k sobě předmět, který leží opodál.'],
-['Protego','Vytvořte společný ochranný štít a ochraňte svůj tým.']
-],
-[
-['Připravte kotlík','Připravte bezpečnou nádobu a ingredience.'],
-['Přidejte ingredience','Pod dohledem dospělého přidejte jedlou sodu a ocet.'],
-['Pozorujte kouzlo','Sledujte pěnění. Pokus nikdy neochutnávejte.']
-],
-[
-['Tajemství lesní mlhy','Poznávejte předměty ukryté v neprůhledném pytli pouze po hmatu.'],
-['Stopy kouzelných tvorů','Najděte a přiřaďte připravené stopy.'],
-['Hledání zlatonky','Najděte ukrytou zlatonku.']
-],
-[
-['Poslední šifra','Rozluštěte tajemství, které vám připravil organizátor.'],
-['Spojte síly','Položte všech pět artefaktů na společný oltář.'],
-['Závěrečné kouzlo','Všichni společně vyslovte kouzlo, které zachrání Bradavice!']
-]
+[['Připravte lektvar','Každý si připraví vlastní podepsanou lahvičku a nachystá si ingredience.'],['Smíchejte přísady','Pod dohledem dospělého odměřte barevné tekutiny a přidejte jedlou sodu.'],['Pozorujte proměnu','Sledujte, jak se lektvar mění. Ocet přidá dospělý až při závěrečném obřadu. Lektvar nikdy neochutnávejte.']],
+[['Wingardium Leviosa','Pomocí brčka udržte peříčko ve vzduchu.'],['Accio','Namotejte co nejrychleji provázek a přivolejte k sobě předmět.'],['Protego','Trefujte míčky do cíle a vytvořte společný ochranný štít.']],
+[['Tajemství lesní mlhy','Poznávejte předměty ukryté v neprůhledném pytli pouze po hmatu.'],['Stopy kouzelných tvorů','Najděte a přiřaďte připravené stopy.'],['Setkání s temným tvorem','Společně vyslovte ochranné zaklínadlo a zažeňte tajemného tvora.']],
+[['Najděte starověké runy','Každý najde jednu runu s písmenem a číslem.'],['Rozluštěte zaklínadlo','Seřaďte runy podle čísel a složte společně text: SPOJME SÍLY SPOLU.'],['Závěrečné kouzlo','Všichni společně vyslovte zaklínadlo a zachraňte Bradavice!']]
 ];
 let current=0,done=[false,false,false,false,false],names=[],revealed={},summoned={};
 const $=id=>document.getElementById(id);
@@ -996,20 +980,20 @@ return art[i]||art[0];
 function start(){ $('welcome').classList.add('hidden');$('game').classList.remove('hidden');renderChapters();renderArtifacts();showChapter(0)}
 function startAndOpenTv(){start();openTvScreen()}
 function unlocked(i){return i===0||done.slice(0,i).every(Boolean)}
-function renderChapters(){$('chapters').innerHTML=chapters.map((c,i)=>'<button class="chapter '+(i===current?'active ':'')+(!unlocked(i)?'locked':'')+'" '+(!unlocked(i)?'disabled':'')+' onclick="showChapter('+i+')"><span class="ch-icon">'+c.icon+'</span><strong>'+(i+1)+'. '+c.title+'</strong><small class="status">'+(done[i]?'Artefakt získán ✓':unlocked(i)?'Kapitola odemčena':'Uzamčeno')+'</small></button>').join('');const n=done.filter(Boolean).length;$('progressFill').style.width=(n*20)+'%';$('progressText').textContent=n+' z 5 artefaktů získáno'}
-function showChapter(i){if(!unlocked(i))return;current=i;renderChapters();let c=chapters[i];let html='<div class="kicker">Kapitola '+(i+1)+' z 5</div><h2>'+c.title+'</h2><p>'+c.text+'</p><div class="scene-art '+(i===0?'hat-scene':'')+'">'+chapterArt(i)+'</div>';
+function renderChapters(){$('chapters').innerHTML=chapters.map((c,i)=>'<button class="chapter '+(i===current?'active ':'')+(!unlocked(i)?'locked':'')+'" '+(!unlocked(i)?'disabled':'')+' onclick="showChapter('+i+')"><span class="ch-icon">'+c.icon+'</span><strong>'+(i+1)+'. '+c.title+'</strong><small class="status">'+(done[i]?'Absolvováno ✓':unlocked(i)?'Hodina odemčena':'Uzamčeno')+'</small></button>').join('');const n=done.filter(Boolean).length;$('progressFill').style.width=(n*20)+'%';$('progressText').textContent=n+' z 5 hodin absolvováno'}
+function showChapter(i){if(!unlocked(i))return;current=i;renderChapters();let c=chapters[i];let html='<div class="kicker">Hodina '+(i+1)+' z 5</div><h2>'+c.title+'</h2><p>'+c.text+'</p><div class="scene-art '+(i===0?'hat-scene':'')+'">'+chapterArt(i)+'</div>';
 if(i===0){html+='<h3>Seznam mladých kouzelníků</h3><label for="names">Jména dětí – každé jméno napište na samostatný řádek</label><textarea id="names" rows="5" placeholder="Anička&#10;Matěj&#10;Eliška">'+escapeHtml(names.join('\n'))+'</textarea><button class="secondary" onclick="saveNames()">Uložit seznam jmen</button><div id="sorting"></div><div class="house-list">'+houses.map(h=>'<div class="house-card">'+crest(h)+'<b>'+h.name+'</b><small>'+h.animal+'</small></div>').join('')+'</div>'}
-if(i===1){html+='<h3>Tři kouzelnické zkoušky</h3>'+tasks[i].map((t,j)=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Zkouška splněna</label></div>').join('')}
-if(i===2){html+='<h3>Postup přípravy lektvaru</h3><p class="notice">Bezpečnost především: pokus provádí dospělý nebo probíhá pod jeho přímým dohledem. Nic se nepije.</p>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Hotovo</label></div>').join('')}
-if(i===3){html+='<h3>Výprava do lesa</h3>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Splněno</label></div>').join('')}
-if(i===4){html+='<h3>Závěrečná mise</h3>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Splněno</label></div>').join('')}
-html+='<div class="toolbar"><span class="notice">'+(done[i]?'Tento artefakt už máte.':'Po splnění úkolu potvrďte získání artefaktu.')+'</span><button onclick="complete('+i+')" '+(done[i]?'disabled':'')+'>Získat artefakt: '+c.artifact+'</button></div><div id="chapterMessage" class="notice"></div>';$('stage').innerHTML=html;if(i===0&&names.length)renderSorting();syncTv()}
+if(i===1){html+='<h3>Příprava kouzelných lektvarů</h3><p class="notice">Bezpečnost především: pokus probíhá pod přímým dohledem dospělého. Nic se nepije a lahvičky se neuzavírají.</p>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Hotovo</label></div>').join('')}
+if(i===2){html+='<h3>Naučte se tři kouzla</h3>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Kouzlo zvládnuto</label></div>').join('')}
+if(i===3){html+='<h3>Obrana proti temným silám</h3>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Splněno</label></div>').join('')}
+if(i===4){html+='<h3>Runy a závěrečné zaklínadlo</h3>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Splněno</label></div>').join('')}
+html+='<div class="toolbar"><span class="notice">'+(done[i]?'Tuto hodinu už máte absolvovanou.':'Po splnění všech úkolů pokračujte do další hodiny.')+'</span><button onclick="complete('+i+')" '+(done[i]?'disabled':'')+'>'+(i===0?'Dokončit rozřazení':'Dokončit hodinu a pokračovat')+'</button></div><div id="chapterMessage" class="notice"></div>';$('stage').innerHTML=html;if(i===0&&names.length)renderSorting();syncTv()}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function saveNames(){names=$('names').value.split('\n').map(x=>x.trim()).filter(Boolean);revealed={};summoned={};renderSorting()}
 function renderSorting(){let el=$('sorting');if(!el)return;el.innerHTML='<h3>Moudrý klobouk</h3><p>Nejprve dítě slavnostně vyvolejte. Klobouk chvíli přemýšlí… a teprve po kliknutí odhalí kolej, kterou dítě skutečně vylosovalo.</p><p class="voice-status">Zvukové nahrávky Moudrého klobouku budou doplněny později. Zatím zůstává připravené místo pro jména, přemýšlení klobouku i slavnostní oznámení koleje.</p>'+names.map((n,i)=>'<div class="roster-row"><div><b>'+escapeHtml(n)+'</b></div><select id="house'+i+'" aria-label="Kolej dítěte '+escapeHtml(n)+'"><option value="">Vyber kolej…</option>'+houses.map(h=>'<option value="'+h.id+'" '+(revealed[i]===h.id?'selected':'')+'>'+h.name+'</option>').join('')+'</select><div><button class="secondary" onclick="summon('+i+')" '+(summoned[i]?'disabled':'')+'>Vyvolat jméno</button><button onclick="reveal('+i+')" '+(!summoned[i]?'disabled':'')+'>Odhalit kolej</button></div><div id="result'+i+'" style="grid-column:1/-1"></div></div>').join('');names.forEach((n,i)=>{if(revealed[i]){let h=houses.find(x=>x.id===revealed[i]);$('result'+i).innerHTML='<div class="reveal">'+crest(h)+'<h3>'+escapeHtml(n)+'!</h3><p>Vítej v koleji <b>'+h.name+'</b>!</p></div>'}})}
 function summon(i){if(!summoned[i]){summoned[i]=true;let b=document.querySelectorAll('.roster-row')[i]?.querySelectorAll('button');if(b){b[0].disabled=true;b[1].disabled=false}let result=$('result'+i);result.innerHTML='<div class="reveal"><p style="font-size:20px">🎩 '+escapeHtml(names[i])+'…</p><p class="notice">Hmmmm… zajímavé… Tolik možností… Kam tě asi zařadím?</p></div>';playAudio(['name:'+i,'sortingHatThinking'])}}function reveal(i){let id=$('house'+i).value;if(!summoned[i]){alert('Nejprve vyvolejte dítě Moudrým kloboukem.');return}if(!id){alert('Vyberte kolej podle skutečně vylosované placky.');return}revealed[i]=id;let h=houses.find(x=>x.id===id);playAudio('house:'+h.id);$('result'+i).innerHTML='<div class="reveal">'+crest(h)+'<h3>'+escapeHtml(names[i])+'!</h3><p>Vítej v koleji <b>'+h.name+'</b>!</p></div>'}
-function complete(i){if(i>0&&!unlocked(i))return;if(i===0){if(!names.length){alert('Nejprve vložte a uložte jména dětí.');return}if(names.some((n,k)=>!revealed[k])){alert('Nejprve přiřaďte každému dítěti kolej a odhalte její erb u všech dětí.');return}}else{let checks=[...document.querySelectorAll('#stage .task-check')];if(checks.some(x=>!x.checked)){alert('Ještě nejsou splněny všechny části této kapitoly.');return}}done[i]=true;renderArtifacts();renderChapters();if(i<chapters.length-1){showChapter(i+1);$('chapterMessage').textContent='✦ Artefakt „'+chapters[i].artifact+'“ je získán! Vítejte v další kapitole.';}else{showFinale();}}
-function renderArtifacts(){$('artifacts').innerHTML=chapters.map((c,i)=>'<div class="artifact"><span class="art-icon">'+c.art+'</span><span class="art-name"><b>'+c.artifact+'</b><br><small style="color:var(--muted)">'+c.title+'</small></span><span class="art-state">'+(done[i]?'Získán ✓':'Čeká na vás')+'</span></div>').join('')+(done.every(Boolean)?'<div style="text-align:center;padding-top:16px"><button onclick="showFinale()">Otevřít závěrečný obřad</button></div>':'')}
+function complete(i){if(i>0&&!unlocked(i))return;if(i===0){if(!names.length){alert('Nejprve vložte a uložte jména dětí.');return}if(names.some((n,k)=>!revealed[k])){alert('Nejprve přiřaďte každému dítěti kolej a odhalte její erb u všech dětí.');return}}else{let checks=[...document.querySelectorAll('#stage .task-check')];if(checks.some(x=>!x.checked)){alert('Ještě nejsou splněny všechny části této hodiny.');return}}done[i]=true;renderChapters();if(i<chapters.length-1){showChapter(i+1);$('chapterMessage').textContent='✦ Výborně! Hodina je dokončena. Pokračujeme dál.';}else{showFinale();}}
+
 // Zvuková vrstva: doplní se skutečné MP3 nahrávky. Prázdné cesty znamenají tichý režim.
 const AUDIO_FILES={
   sortingHatThinking:'',
@@ -1029,7 +1013,7 @@ function playAudio(keys){
 }
 function showFinale(){
  if(!done.every(Boolean))return;
- $('stage').innerHTML='<div class="intro" style="text-align:center"><div class="intro-art">✨ 🏰 ✨</div><div class="kicker">Poslední kapitola • Společné vítězství</div><h2>Oltář pěti artefaktů</h2><p>Všech pět ochranných artefaktů je zpět. Položte je společně na oltář a spojte síly.</p><div class="grid">'+chapters.map(c=>'<div class="house-card"><div style="font-size:34px">'+c.art+'</div><b>'+c.artifact+'</b></div>').join('')+'</div><div class="task"><h3>Závěrečné zaklínadlo</h3><p>„Odvahou, důvtipem a přátelstvím — ať jsou Bradavice navždy chráněny!“</p></div><button onclick="finishMission()">Pronést závěrečné kouzlo</button><div id="finalMessage" class="notice"></div></div>';
+ $('stage').innerHTML='<div class="intro" style="text-align:center"><div class="intro-art">✨ 🏰 ✨</div><div class="kicker">Poslední hodina • Společné vítězství</div><h2>Zaklínadlo starověkých run</h2><p>Všichni jste prošli výukou v Bradavicích. Spojte nalezené runy, seřaďte písmena a společně vyslovte zaklínadlo, které ochrání školu.</p><div class="grid">'+chapters.map(c=>'<div class="house-card"><div style="font-size:34px">'+c.art+'</div><b>'+c.artifact+'</b></div>').join('')+'</div><div class="task"><h3>Závěrečné zaklínadlo</h3><p>„Odvahou, důvtipem a přátelstvím — ať jsou Bradavice navždy chráněny!“</p></div><button onclick="finishMission()">Pronést závěrečné kouzlo</button><div id="finalMessage" class="notice"></div></div>';
 }
 function finishMission(){
  if(!done.every(Boolean))return;
