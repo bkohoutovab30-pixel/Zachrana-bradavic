@@ -1129,13 +1129,6 @@ function initTvScreen(){
         card.classList.toggle('magical-reveal',active);
         const stars=card.querySelector('.sparkles');
         if(stars)stars.remove();
-        if(active){
-          const span=document.createElement('span');
-          span.className='sparkles';
-          span.setAttribute('aria-hidden','true');
-          span.textContent='✦ ✧ ✦ ✧ ✦';
-          card.appendChild(span);
-        }
       });
       return;
     }
