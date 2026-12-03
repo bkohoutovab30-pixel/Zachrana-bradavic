@@ -900,13 +900,6 @@ body.tv-mode #tvStage .magical-reveal .crest{width:clamp(72px,8.5vw,108px)!impor
 .magical-reveal .sparkles{position:absolute;inset:-15px -24px;display:block;pointer-events:none;color:#ffe9a1;font-size:clamp(20px,3vw,34px);letter-spacing:.3em;text-shadow:0 0 8px #fff2a8,0 0 18px #f7c95b;animation:sparklePulse 1.8s ease-in-out infinite}
 @keyframes sparklePulse{0%,100%{opacity:.35;transform:scale(.94) rotate(-4deg)}50%{opacity:1;transform:scale(1.08) rotate(4deg)}}
 
-
-/* Čtyři erby vedle sebe, bez popisků */
-.house-list{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(5px,1.5vw,16px)!important;width:100%;align-items:start}
-.house-list>.house-card{min-width:0!important;padding:8px 4px!important}
-.house-list>.house-card .crest{width:clamp(48px,7vw,94px)!important;height:clamp(58px,7vw,94px)!important;max-width:100%;object-fit:contain}
-@media(max-width:520px){.house-list{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}.house-list>.house-card .crest{width:48px!important;height:58px!important}}
-
 </style>
 </head>
 <body>
@@ -1013,7 +1006,7 @@ function startAndOpenTv(){start();openTvScreen()}
 function unlocked(i){return i===0||done.slice(0,i).every(Boolean)}
 function renderChapters(){$('chapters').innerHTML=chapters.map((c,i)=>'<button class="chapter '+(i===current?'active ':'')+(!unlocked(i)?'locked':'')+'" '+(!unlocked(i)?'disabled':'')+' onclick="showChapter('+i+')"><span class="ch-icon">'+c.icon+'</span><strong>'+(i+1)+'. '+c.title+'</strong><small class="status">'+(done[i]?'Absolvováno ✓':unlocked(i)?'Hodina odemčena':'Uzamčeno')+'</small></button>').join('');const n=done.filter(Boolean).length;$('progressFill').style.width=(n*20)+'%';$('progressText').textContent=n+' z 5 hodin absolvováno'}
 function showChapter(i){if(!unlocked(i))return;current=i;renderChapters();let c=chapters[i];let html='<div class="kicker">Hodina '+(i+1)+' z 5</div><h2>'+c.title+'</h2><p>'+c.text+'</p><div class="scene-art '+(i===0?'hat-scene':'')+'">'+chapterArt(i)+'</div>';
-if(i===0){html+='<h3>Seznam mladých kouzelníků</h3><label for="names">Jména dětí – každé jméno napište na samostatný řádek</label><textarea id="names" rows="5" placeholder="Anička&#10;Matěj&#10;Eliška">'+escapeHtml(names.join('\\n'))+'</textarea><button class="secondary" onclick="saveNames()">Uložit seznam jmen</button><div id="sorting"></div><div class="house-list" style="display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(5px,1.5vw,16px);width:100%;align-items:start">'+houses.map(h=>'<div class="house-card" style="min-width:0;padding:8px 4px;">'+crest(h)+'</div>').join('')+'</div>'}
+if(i===0){html+='<h3>Seznam mladých kouzelníků</h3><label for="names">Jména dětí – každé jméno napište na samostatný řádek</label><textarea id="names" rows="5" placeholder="Anička&#10;Matěj&#10;Eliška">'+escapeHtml(names.join('\n'))+'</textarea><button class="secondary" onclick="saveNames()">Uložit seznam jmen</button><div id="sorting"></div><div class="house-list">'+houses.map(h=>'<div class="house-card">'+crest(h)+'</div>').join('')+'</div>'}
 if(i===1){html+='<h3>Příprava kouzelných lektvarů</h3><p class="notice">Bezpečnost především: pokus probíhá pod přímým dohledem dospělého. Nic se nepije a lahvičky se neuzavírají.</p>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Hotovo</label></div>').join('')}
 if(i===2){html+='<h3>Naučte se tři kouzla</h3>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Kouzlo zvládnuto</label></div>').join('')}
 if(i===3){html+='<h3>Obrana proti temným silám</h3>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Splněno</label></div>').join('')}
