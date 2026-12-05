@@ -1169,6 +1169,12 @@ function syncTv(){
   if(!stage)return;
   tvChannel.postMessage({type:'screen',html:stage.innerHTML,title:chapters[current]?.title||'Záchrana Bradavic',progress:done.filter(Boolean).length});
 }
+/* Ovládací okno odešle aktuální obsah také tehdy, když se TV připojí později. */
+if(tvChannel && new URLSearchParams(location.search).get('tv')!=='1'){
+  tvChannel.onmessage=(event)=>{
+    if(event.data?.type==='tv-ready')syncTv();
+  };
+}
 function initTvScreen(){
   document.body.classList.add('tv-mode');
   $('tvScreen').classList.add('tv-welcome');
@@ -1259,6 +1265,8 @@ function initTvScreen(){
       document.body.style.setProperty('overflow','hidden','important');
     }
   };
+  /* TV oznámí připravenost až po instalaci posluchače zpráv. */
+  if(tvChannel)tvChannel.postMessage({type:'tv-ready'});
 }
 if(new URLSearchParams(location.search).get('tv')==='1')initTvScreen();
 
