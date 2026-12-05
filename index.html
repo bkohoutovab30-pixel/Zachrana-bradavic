@@ -954,6 +954,58 @@ body.tv-mode #tvStage .panel .house-card .crest{
   margin:0 auto!important;
 }
 
+
+
+/* Automatické přizpůsobení promítací obrazovky různým rozlišením TV */
+body.tv-mode main{min-width:0}
+body.tv-mode #tvStage>.panel{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  min-height:100dvh!important;
+  height:100dvh!important;
+  max-height:100dvh!important;
+  padding:clamp(8px,2.2vmin,26px)!important;
+}
+body.tv-mode #tvStage .hat-scene{
+  width:min(100%,76vw,1100px)!important;
+  max-height:43dvh!important;
+  margin:clamp(2px,1vh,12px) auto!important;
+  padding:clamp(3px,.8vmin,10px)!important;
+  overflow:hidden!important;
+}
+body.tv-mode #tvStage .hat-image{
+  width:100%!important;
+  max-height:min(36dvh,38vw)!important;
+  height:auto!important;
+  object-fit:contain!important;
+}
+body.tv-mode #tvStage .house-list{
+  width:min(100%,94vw,1120px)!important;
+  margin:clamp(2px,1vh,12px) auto!important;
+  gap:clamp(4px,1.3vw,20px)!important;
+}
+body.tv-mode #tvStage .house-card{padding:clamp(3px,.8vmin,10px)!important}
+body.tv-mode #tvStage .house-card .crest{
+  width:min(100%,22vw,24vh,240px)!important;
+  max-width:min(100%,22vw,24vh,240px)!important;
+  height:auto!important;
+}
+body.tv-mode #tvStage .kicker{font-size:clamp(10px,1.4vmin,16px)}
+body.tv-mode #tvStage h2{font-size:clamp(21px,4.2vmin,48px);margin-block:clamp(4px,1vh,12px)}
+body.tv-mode #tvStage h3{font-size:clamp(18px,3vmin,32px)}
+body.tv-mode #tvStage p{font-size:clamp(13px,1.8vmin,20px);line-height:1.3}
+@media (max-aspect-ratio: 4/3){
+  body.tv-mode #tvStage .house-list{gap:4px!important}
+  body.tv-mode #tvStage .house-card .crest{width:min(100%,20vw,20vh,190px)!important;max-width:min(100%,20vw,20vh,190px)!important}
+  body.tv-mode #tvStage .hat-image{max-height:min(32dvh,34vw)!important}
+}
+@media (max-height:600px){
+  body.tv-mode #tvStage>.panel{padding:5px 10px!important}
+  body.tv-mode #tvStage .hat-scene{max-height:38dvh!important;margin:2px auto!important}
+  body.tv-mode #tvStage .hat-image{max-height:min(30dvh,34vw)!important}
+  body.tv-mode #tvStage .house-list{margin:2px auto!important}
+}
+
 </style>
 </head>
 <body>
@@ -1154,7 +1206,10 @@ function initTvScreen(){
          panel.style.setProperty('flex-direction','column','important');
          panel.style.setProperty('align-items','center','important');
          panel.style.setProperty('justify-content','center','important');
-         panel.style.setProperty('min-height','calc(100vh - 190px)','important');
+         panel.style.setProperty('min-height','100dvh','important');
+         panel.style.setProperty('height','100dvh','important');
+         panel.style.setProperty('max-height','100dvh','important');
+         panel.style.setProperty('width','100%','important');
          panel.style.setProperty('padding','8px 18px 14px','important');
          panel.style.setProperty('overflow','visible','important');
          if(hatScene){
@@ -1165,7 +1220,7 @@ function initTvScreen(){
            const hatImage=hatScene.querySelector('.hat-image');
            if(hatImage){
              hatImage.style.setProperty('width','100%','important');
-             hatImage.style.setProperty('max-height','36vh','important');
+             hatImage.style.setProperty('max-height','min(36vh, 38vw)','important');
              hatImage.style.setProperty('height','auto','important');
              hatImage.style.setProperty('object-fit','contain','important');
            }
@@ -1193,7 +1248,7 @@ function initTvScreen(){
         });
         houseList.querySelectorAll('.crest').forEach(crest=>{
           crest.style.setProperty('width','min(100%,240px)','important');
-          crest.style.setProperty('max-width','240px','important');
+          crest.style.setProperty('max-width','min(240px, 24vh, 20vw)','important');
           crest.style.setProperty('height','auto','important');
           crest.style.setProperty('aspect-ratio','1 / 1','important');
           crest.style.setProperty('object-fit','contain','important');
