@@ -1099,7 +1099,7 @@ body.tv-mode #tvStage .potion-safety{font-size:clamp(13px,1.8vh,18px)}
 const chapters=[
 {title:'Moudrý klobouk',icon:'🎩',text:'Než začne vyučování, musí Moudrý klobouk každého zařadit do jedné ze čtyř kolejí. Každé dítě si nasadí skutečný klobouk a vylosuje si placku s erbem. Poté organizátor odhalí kolej na obrazovce.'},
 {title:'Hodina lektvarů',icon:'⚗️',text:'Čeká vás pátrání po ztraceném receptu. Z nalezených pergamenů musíte zjistit, které ingredience patří do lektvaru. Potom podle odhaleného receptu připravíte vlastní kouzelný nápoj.'},
-{title:'Hodina kouzel',icon:'📖',text:'Nastal čas naučit se opravdová kouzla. Vyzkoušíte si Wingardium Leviosa, Accio a Protego. Kouzelnická hůlka bude vaším nejdůležitějším pomocníkem.'},
+{title:'Hodina kouzel',icon:'📖',text:'Procvičíte si tři kouzelnické dovednosti: levitaci pírka, přivolání předmětu a přesnou mušku. Ukažte, že dokážete ovládnout sílu kouzel!'},
 {title:'Hodina temných věd',icon:'🌲',text:'Poznáte tajemství temných sil, naučíte se rozpoznávat nebezpečí a zjistíte, jak se zachovat při setkání s neznámými kouzelnými tvory.'},
 {title:'Hodina starověkých run',icon:'ᚱ',text:'V poslední hodině rozluštíte starověké runy. Každý najde jednu runu a společně z nich sestavíte zaklínadlo, které ochrání Bradavice.'}
 ];
@@ -1116,7 +1116,7 @@ const tasks=[
 [['Tajemství lesní mlhy','Poznávejte předměty ukryté v neprůhledném pytli pouze po hmatu.'],['Stopy kouzelných tvorů','Najděte a přiřaďte připravené stopy.'],['Setkání s temným tvorem','Společně vyslovte ochranné zaklínadlo a zažeňte tajemného tvora.']],
 [['Najděte starověké runy','Každý najde jednu runu s písmenem a číslem.'],['Rozluštěte zaklínadlo','Seřaďte runy podle čísel a složte společně text: SPOJME SÍLY SPOLU.'],['Závěrečné kouzlo','Všichni společně vyslovte zaklínadlo a zachraňte Bradavice!']]
 ];
-let current=0,done=[false,false,false,false,false],names=[],revealed={},summoned={},potionPhase=0;
+let current=0,done=[false,false,false,false,false],names=[],revealed={},summoned={},potionPhase=0,spellPhase=0;
 const $=id=>document.getElementById(id);
 function crest(h){return '<img class="crest" src="'+h.image+'" alt="Erb koleje '+escapeHtml(h.name)+'">'}
 
@@ -1144,7 +1144,14 @@ const potionSteps=[
 ];
 html+='<h3>Výprava za ztraceným receptem</h3><div class="potion-steps">'+potionSteps.map((step,index)=>'<div class="potion-step '+(index===potionPhase?'active':'')+(index<potionPhase?' completed':'')+'"><span class="potion-number">'+(index+1)+'</span><b>'+step.title+'</b></div>').join('')+'</div><div class="task potion-current"><div class="potion-label">Aktuální část zkoušky</div><h3>'+potionSteps[potionPhase].title+'</h3><p>'+potionSteps[potionPhase].text+'</p></div><p class="notice potion-safety">Bezpečnost: lektvar se neochutnává. Míchání probíhá pod dohledem dospělého a závěrečnou reakci připraví dospělý.</p><div class="toolbar potion-controls"><span class="notice">'+(potionPhase===0?'Až děti najdou pergameny a určí ingredience, pokračujte dál.':potionPhase===1?'Až bude odhalen poměr a pořadí, spusťte míchání.':'Lektvar je připraven k závěrečnému pokusu.')+'</span>'+(potionPhase<2?'<button onclick="advancePotionPhase()">'+(potionPhase===0?'Pergameny nalezeny – pokračovat':'Recept odhalen – začít míchat')+'</button>':'<button onclick="complete(1)">Dokončit hodinu a pokračovat</button>')+'</div>';
 }
-if(i===2){html+='<h3>Naučte se tři kouzla</h3>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Kouzlo zvládnuto</label></div>').join('')}
+if(i===2){
+ const spellSteps=[
+  {title:'Wingardium Leviosa – Levitace pírka',text:'Vezměte si brčko a pírko. Foukejte do pírka tak, abyste ho udrželi co nejdéle ve vzduchu. Dokážete ho ovládat jako skuteční kouzelníci? '},
+  {title:'Accio – Přivolání předmětu',text:'Předmět je od vás daleko. Namotávejte provázek a přitáhněte ho k sobě. Kdo ho dokáže přivolat nejrychleji?'},
+  {title:'Přesná muška – Kouzelný zásah',text:'Postavte se na určené místo a házejte míčkem do koše. Společně ukažte, jak přesnou mušku mají bradavičtí kouzelníci!'}
+ ];
+ html+='<h3>Tři zkoušky čar a kouzel</h3><div class="potion-steps spell-steps">'+spellSteps.map((step,index)=>'<div class="potion-step '+(index===spellPhase?'active':'')+(index<spellPhase?' completed':'')+'"><span class="potion-number">'+(index+1)+'</span><b>'+step.title+'</b></div>').join('')+'</div><div class="task potion-current spell-current"><div class="potion-label">Aktuální kouzelnická zkouška</div><h3>'+spellSteps[spellPhase].title+'</h3><p>'+spellSteps[spellPhase].text+'</p></div><div class="toolbar potion-controls"><span class="notice">'+(spellPhase===0?'Až všichni vyzkouší levitaci pírka, pokračujte k dalšímu kouzlu.':spellPhase===1?'Až všichni přivolají svůj předmět, pokračujte k poslední zkoušce.':'Až si všichni vyzkouší hod na koš, můžete hodinu dokončit.')+'</span>'+(spellPhase<2?'<button onclick="advanceSpellPhase()">'+(spellPhase===0?'Levitace zvládnuta – pokračovat':'Předmět přivolán – pokračovat')+'</button>':'<button onclick="complete(2)">Dokončit hodinu a pokračovat</button>')+'</div>';
+ }
 if(i===3){html+='<h3>Obrana proti temným silám</h3>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Splněno</label></div>').join('')}
 if(i===4){html+='<h3>Runy a závěrečné zaklínadlo</h3>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Splněno</label></div>').join('')}
 html+='<div class="toolbar"><span class="notice">'+(done[i]?'Tuto hodinu už máte absolvovanou.':'Po splnění všech úkolů pokračujte do další hodiny.')+'</span><button onclick="complete('+i+')" '+(done[i]?'disabled':'')+'>'+(i===0?'Dokončit rozřazení':'Dokončit hodinu a pokračovat')+'</button></div><div id="chapterMessage" class="notice"></div>';$('stage').innerHTML=html;if(i===0&&names.length)renderSorting();syncTv()}
@@ -1153,7 +1160,8 @@ function saveNames(){names=$('names').value.split('\n').map(x=>x.trim()).filter(
 function renderSorting(){let el=$('sorting');if(!el)return;el.innerHTML='<h3>Moudrý klobouk</h3><p>Nejprve dítě slavnostně vyvolejte. Klobouk chvíli přemýšlí… a teprve po kliknutí odhalí kolej, kterou dítě skutečně vylosovalo.</p><p class="voice-status">Zvukové nahrávky Moudrého klobouku budou doplněny později. Zatím zůstává připravené místo pro jména, přemýšlení klobouku i slavnostní oznámení koleje.</p>'+names.map((n,i)=>'<div class="roster-row"><div><b>'+escapeHtml(n)+'</b></div><select id="house'+i+'" aria-label="Kolej dítěte '+escapeHtml(n)+'"><option value="">Vyber kolej…</option>'+houses.map(h=>'<option value="'+h.id+'" '+(revealed[i]===h.id?'selected':'')+'>'+h.name+'</option>').join('')+'</select><div><button class="secondary" onclick="summon('+i+')" '+(summoned[i]?'disabled':'')+'>Vyvolat jméno</button><button onclick="reveal('+i+')" '+(!summoned[i]?'disabled':'')+'>Odhalit kolej</button></div><div id="result'+i+'" style="grid-column:1/-1"></div></div>').join('');names.forEach((n,i)=>{if(revealed[i]){let h=houses.find(x=>x.id===revealed[i]);$('result'+i).innerHTML='<div class="reveal">'+crest(h)+'<h3>'+escapeHtml(n)+'!</h3><p>Vítej v koleji <b>'+h.name+'</b>!</p></div>'}})}
 function summon(i){if(!summoned[i]){summoned[i]=true;let b=document.querySelectorAll('.roster-row')[i]?.querySelectorAll('button');if(b){b[0].disabled=true;b[1].disabled=false}let result=$('result'+i);result.innerHTML='<div class="reveal"><p style="font-size:20px">🎩 '+escapeHtml(names[i])+'…</p><p class="notice">Hmmmm… zajímavé… Tolik možností… Kam tě asi zařadím?</p></div>';playAudio(['name:'+i,'sortingHatThinking'])}}function reveal(i){let id=$('house'+i).value;if(!summoned[i]){alert('Nejprve vyvolejte dítě Moudrým kloboukem.');return}if(!id){alert('Vyberte kolej podle skutečně vylosované placky.');return}revealed[i]=id;let h=houses.find(x=>x.id===id);playAudio('house:'+h.id);$('result'+i).innerHTML='<div class="reveal"><h3>'+escapeHtml(names[i])+'!</h3><p>Vítej v koleji <b>'+h.name+'</b>!</p></div>';syncTv();if(tvChannel)tvChannel.postMessage({type:'highlight',houseId:h.id})}
 function advancePotionPhase(){if(current!==1||potionPhase>=2)return;potionPhase++;showChapter(1)}
-function complete(i){if(i>0&&!unlocked(i))return;if(i===0){if(!names.length){alert('Nejprve vložte a uložte jména dětí.');return}if(names.some((n,k)=>!revealed[k])){alert('Nejprve přiřaďte každému dítěti kolej a odhalte její erb u všech dětí.');return}}else if(i!==1){let checks=[...document.querySelectorAll('#stage .task-check')];if(checks.some(x=>!x.checked)){alert('Ještě nejsou splněny všechny části této hodiny.');return}}else if(potionPhase!==2){return}done[i]=true;renderChapters();if(i<chapters.length-1){showChapter(i+1);$('chapterMessage').textContent='✦ Výborně! Hodina je dokončena. Pokračujeme dál.';}else{showFinale();}}
+function advanceSpellPhase(){if(current!==2||spellPhase>=2)return;spellPhase++;showChapter(2)}
+function complete(i){if(i>0&&!unlocked(i))return;if(i===0){if(!names.length){alert('Nejprve vložte a uložte jména dětí.');return}if(names.some((n,k)=>!revealed[k])){alert('Nejprve přiřaďte každému dítěti kolej a odhalte její erb u všech dětí.');return}}else if(i===1){if(potionPhase!==2)return}else if(i===2){if(spellPhase!==2)return}else{let checks=[...document.querySelectorAll('#stage .task-check')];if(checks.some(x=>!x.checked)){alert('Ještě nejsou splněny všechny části této hodiny.');return}}done[i]=true;renderChapters();if(i<chapters.length-1){showChapter(i+1);$('chapterMessage').textContent='✦ Výborně! Hodina je dokončena. Pokračujeme dál.';}else{showFinale();}}
 /* Klávesové šipky fungují pouze v ovládacím okně notebooku. */
 if(new URLSearchParams(location.search).get('tv')!=='1'){
  document.addEventListener('keydown',event=>{
@@ -1163,10 +1171,12 @@ if(new URLSearchParams(location.search).get('tv')!=='1'){
   if(event.key==='ArrowLeft'){
    event.preventDefault();
    if(current===1&&potionPhase>0){potionPhase--;showChapter(1);return;}
+   if(current===2&&spellPhase>0){spellPhase--;showChapter(2);return;}
    if(current>0&&unlocked(current-1))showChapter(current-1);
   }else if(event.key==='ArrowRight'){
    event.preventDefault();
    if(current===1&&potionPhase<2){advancePotionPhase();return;}
+   if(current===2&&spellPhase<2){advanceSpellPhase();return;}
    if(current<chapters.length-1&&unlocked(current+1))showChapter(current+1);
   }
  });
