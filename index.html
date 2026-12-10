@@ -1099,7 +1099,7 @@ body.tv-mode #tvStage .potion-safety{font-size:clamp(13px,1.8vh,18px)}
 const chapters=[
 {title:'Moudrý klobouk',icon:'🎩',text:'Než začne vyučování, musí Moudrý klobouk každého zařadit do jedné ze čtyř kolejí. Každé dítě si nasadí skutečný klobouk a vylosuje si placku s erbem. Poté organizátor odhalí kolej na obrazovce.'},
 {title:'Hodina lektvarů',icon:'⚗️',text:'Čeká vás pátrání po ztraceném receptu. Z nalezených pergamenů musíte zjistit, které ingredience patří do lektvaru. Potom podle odhaleného receptu připravíte vlastní kouzelný nápoj.'},
-{title:'Hodina kouzel',icon:'📖',text:'Procvičíte si tři kouzelnické dovednosti: levitaci pírka, přivolání předmětu a přesnou mušku. Ukažte, že dokážete ovládnout sílu kouzel!'},
+{title:'Hodina kouzel',icon:'📖',text:'Čekají vás tři kouzla: Wingardium Leviosa, Accio a Protego. Vyzkoušíte si levitaci pírka, přivolání předmětu a obranný štít.'},
 {title:'Hodina temných věd',icon:'🌲',text:'Poznáte tajemství temných sil, naučíte se rozpoznávat nebezpečí a zjistíte, jak se zachovat při setkání s neznámými kouzelnými tvory.'},
 {title:'Hodina starověkých run',icon:'ᚱ',text:'V poslední hodině rozluštíte starověké runy. Každý najde jednu runu a společně z nich sestavíte zaklínadlo, které ochrání Bradavice.'}
 ];
@@ -1112,7 +1112,7 @@ const houses=[
 const tasks=[
 [],
 [['Připravte lektvar','Každý si připraví vlastní podepsanou lahvičku a nachystá si ingredience.'],['Smíchejte přísady','Pod dohledem dospělého odměřte barevné tekutiny a přidejte jedlou sodu.'],['Pozorujte proměnu','Sledujte, jak se lektvar mění. Ocet přidá dospělý až při závěrečném obřadu. Lektvar nikdy neochutnávejte.']],
-[['Wingardium Leviosa','Pomocí brčka udržte peříčko ve vzduchu.'],['Accio','Namotejte co nejrychleji provázek a přivolejte k sobě předmět.'],['Protego','Trefujte míčky do cíle a vytvořte společný ochranný štít.']],
+[['Wingardium Leviosa','Pomocí brčka udržte pírko ve vzduchu.'],['Accio','Namotáváním provázku přivolejte předmět k sobě.'],['Protego','Házejte míčkem do koše a ukažte, jak pevný je váš ochranný štít.']],
 [['Tajemství lesní mlhy','Poznávejte předměty ukryté v neprůhledném pytli pouze po hmatu.'],['Stopy kouzelných tvorů','Najděte a přiřaďte připravené stopy.'],['Setkání s temným tvorem','Společně vyslovte ochranné zaklínadlo a zažeňte tajemného tvora.']],
 [['Najděte starověké runy','Každý najde jednu runu s písmenem a číslem.'],['Rozluštěte zaklínadlo','Seřaďte runy podle čísel a složte společně text: SPOJME SÍLY SPOLU.'],['Závěrečné kouzlo','Všichni společně vyslovte zaklínadlo a zachraňte Bradavice!']]
 ];
@@ -1148,7 +1148,7 @@ if(i===2){
  const spellSteps=[
   {title:'Wingardium Leviosa – Levitace pírka',text:'Vezměte si brčko a pírko. Foukejte do pírka tak, abyste ho udrželi co nejdéle ve vzduchu. Dokážete ho ovládat jako skuteční kouzelníci? '},
   {title:'Accio – Přivolání předmětu',text:'Předmět je od vás daleko. Namotávejte provázek a přitáhněte ho k sobě. Kdo ho dokáže přivolat nejrychleji?'},
-  {title:'Přesná muška – Kouzelný zásah',text:'Postavte se na určené místo a házejte míčkem do koše. Společně ukažte, jak přesnou mušku mají bradavičtí kouzelníci!'}
+  {title:'Protego – Ochranný štít',text:'Postavte se na určené místo a házejte míčkem do koše. Každý přesný zásah posílí váš společný ochranný štít. Ukažte, že dokážete ochránit Bradavice!'}
  ];
  html+='<h3>Tři zkoušky čar a kouzel</h3><div class="potion-steps spell-steps">'+spellSteps.map((step,index)=>'<div class="potion-step '+(index===spellPhase?'active':'')+(index<spellPhase?' completed':'')+'"><span class="potion-number">'+(index+1)+'</span><b>'+step.title+'</b></div>').join('')+'</div><div class="task potion-current spell-current"><div class="potion-label">Aktuální kouzelnická zkouška</div><h3>'+spellSteps[spellPhase].title+'</h3><p>'+spellSteps[spellPhase].text+'</p></div><div class="toolbar potion-controls"><span class="notice">'+(spellPhase===0?'Až všichni vyzkouší levitaci pírka, pokračujte k dalšímu kouzlu.':spellPhase===1?'Až všichni přivolají svůj předmět, pokračujte k poslední zkoušce.':'Až si všichni vyzkouší hod na koš, můžete hodinu dokončit.')+'</span>'+(spellPhase<2?'<button onclick="advanceSpellPhase()">'+(spellPhase===0?'Levitace zvládnuta – pokračovat':'Předmět přivolán – pokračovat')+'</button>':'<button onclick="complete(2)">Dokončit hodinu a pokračovat</button>')+'</div>';
  }
