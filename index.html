@@ -1030,6 +1030,12 @@ body.tv-mode #tvStage .potion-safety{font-size:clamp(13px,1.8vh,18px)}
 @media(max-width:700px){.potion-steps{grid-template-columns:1fr;gap:7px}.potion-step{min-height:58px}}
 @media(max-height:650px){body.tv-mode #tvStage .potion-steps{margin:6px 0}body.tv-mode #tvStage .potion-current{margin:5px 0;padding:10px 16px}body.tv-mode #tvStage .potion-current p{line-height:1.2}}
 
+/* Ilustrace Hodiny lektvarů – přizpůsobení notebooku i TV. */
+.scene-art .potion-hero{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;margin:0 auto}
+body.tv-mode #tvStage .scene-art:has(.potion-hero){width:min(96vw,1500px);margin:clamp(8px,2vh,22px) auto;padding:0}
+body.tv-mode #tvStage .scene-art .potion-hero{width:100%;max-height:68dvh;object-fit:contain}
+@media(max-height:650px){body.tv-mode #tvStage .scene-art .potion-hero{max-height:62dvh}}
+
 /* Na TV u lektvarů nezobrazujeme instrukce – ty předá dětem Moudrý klobouk. */
 body.tv-mode #tvStage .potion-steps,
 body.tv-mode #tvStage .potion-current,
@@ -1140,7 +1146,7 @@ function start(){ $('welcome').classList.add('hidden');$('game').classList.remov
 function startAndOpenTv(){start();openTvScreen()}
 function unlocked(i){return i===0||done.slice(0,i).every(Boolean)}
 function renderChapters(){$('chapters').innerHTML=chapters.map((c,i)=>'<button class="chapter '+(i===current?'active ':'')+(!unlocked(i)?'locked':'')+'" '+(!unlocked(i)?'disabled':'')+' onclick="showChapter('+i+')"><span class="ch-icon">'+c.icon+'</span><strong>'+(i+1)+'. '+c.title+'</strong><small class="status">'+(done[i]?'Absolvováno ✓':unlocked(i)?'Hodina odemčena':'Uzamčeno')+'</small></button>').join('');const n=done.filter(Boolean).length;$('progressFill').style.width=(n*20)+'%';$('progressText').textContent=n+' z 5 hodin absolvováno'}
-function showChapter(i){if(!unlocked(i))return;current=i;renderChapters();let c=chapters[i];let html='<div class="kicker">Hodina '+(i+1)+' z 5</div><h2>'+c.title+'</h2><p>'+c.text+'</p><div class="scene-art '+(i===0?'hat-scene':'')+'">'+chapterArt(i)+'</div>';
+function showChapter(i){if(!unlocked(i))return;current=i;renderChapters();let c=chapters[i];let html='<div class="kicker">Hodina '+(i+1)+' z 5</div><h2>'+c.title+'</h2><p>'+c.text+'</p><div class="scene-art '+(i===0?'hat-scene':'')+'">'+(i===1?'<img class="potion-hero" src="./hodina-lektvaru.png" alt="Kouzelnická učebna lektvarů">':chapterArt(i))+'</div>';
 if(i===0){html+='<h3>Seznam mladých kouzelníků</h3><label for="names">Jména dětí – každé jméno napište na samostatný řádek</label><textarea id="names" rows="5" placeholder="Anička&#10;Matěj&#10;Eliška">'+escapeHtml(names.join('\n'))+'</textarea><button class="secondary" onclick="saveNames()">Uložit seznam jmen</button><div id="sorting"></div><div class="house-list">'+houses.map(h=>'<div class="house-card" data-house-id="'+h.id+'">'+crest(h)+'</div>').join('')+'</div>'}
 if(i===1){
 const potionSteps=[
