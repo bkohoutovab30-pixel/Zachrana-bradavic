@@ -1089,7 +1089,7 @@ body.tv-mode #tvStage .potion-safety{font-size:clamp(13px,1.8vh,18px)}
 </section>
 <section id="game" class="hidden">
 <div class="toolbar"><div class="kicker">Průběh mise</div><button class="secondary" onclick="openTvScreen()">⛶ Otevřít obrazovku pro TV</button></div>
-<div class="panel"><div class="grid" id="chapters"></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div id="progressText" class="notice"></div></div>
+<div class="panel"><div class="grid" id="chapters"></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div id="progressText" class="notice"></div><div class="notice" style="margin-top:8px;font-size:12px">Ovládání klávesnicí: <b>← zpět</b> · <b>→ vpřed</b></div></div>
 <div class="panel" id="stage"></div>
 
 </section>
@@ -1154,6 +1154,23 @@ function renderSorting(){let el=$('sorting');if(!el)return;el.innerHTML='<h3>Mou
 function summon(i){if(!summoned[i]){summoned[i]=true;let b=document.querySelectorAll('.roster-row')[i]?.querySelectorAll('button');if(b){b[0].disabled=true;b[1].disabled=false}let result=$('result'+i);result.innerHTML='<div class="reveal"><p style="font-size:20px">🎩 '+escapeHtml(names[i])+'…</p><p class="notice">Hmmmm… zajímavé… Tolik možností… Kam tě asi zařadím?</p></div>';playAudio(['name:'+i,'sortingHatThinking'])}}function reveal(i){let id=$('house'+i).value;if(!summoned[i]){alert('Nejprve vyvolejte dítě Moudrým kloboukem.');return}if(!id){alert('Vyberte kolej podle skutečně vylosované placky.');return}revealed[i]=id;let h=houses.find(x=>x.id===id);playAudio('house:'+h.id);$('result'+i).innerHTML='<div class="reveal"><h3>'+escapeHtml(names[i])+'!</h3><p>Vítej v koleji <b>'+h.name+'</b>!</p></div>';syncTv();if(tvChannel)tvChannel.postMessage({type:'highlight',houseId:h.id})}
 function advancePotionPhase(){if(current!==1||potionPhase>=2)return;potionPhase++;showChapter(1)}
 function complete(i){if(i>0&&!unlocked(i))return;if(i===0){if(!names.length){alert('Nejprve vložte a uložte jména dětí.');return}if(names.some((n,k)=>!revealed[k])){alert('Nejprve přiřaďte každému dítěti kolej a odhalte její erb u všech dětí.');return}}else if(i!==1){let checks=[...document.querySelectorAll('#stage .task-check')];if(checks.some(x=>!x.checked)){alert('Ještě nejsou splněny všechny části této hodiny.');return}}else if(potionPhase!==2){return}done[i]=true;renderChapters();if(i<chapters.length-1){showChapter(i+1);$('chapterMessage').textContent='✦ Výborně! Hodina je dokončena. Pokračujeme dál.';}else{showFinale();}}
+/* Klávesové šipky fungují pouze v ovládacím okně notebooku. */
+if(new URLSearchParams(location.search).get('tv')!=='1'){
+ document.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey)return;
+  const target=event.target;
+  if(target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)))return;
+  if(event.key==='ArrowLeft'){
+   event.preventDefault();
+   if(current===1&&potionPhase>0){potionPhase--;showChapter(1);return;}
+   if(current>0&&unlocked(current-1))showChapter(current-1);
+  }else if(event.key==='ArrowRight'){
+   event.preventDefault();
+   if(current===1&&potionPhase<2){advancePotionPhase();return;}
+   if(current<chapters.length-1&&unlocked(current+1))showChapter(current+1);
+  }
+ });
+}
 
 // Zvuková vrstva: doplní se skutečné MP3 nahrávky. Prázdné cesty znamenají tichý režim.
 const AUDIO_FILES={
