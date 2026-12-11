@@ -1058,6 +1058,15 @@ body.tv-mode #tvStage .spell-step{min-height:clamp(90px,16vh,160px);padding:clam
 body.tv-mode #tvStage .spell-step .spell-glyph{font-size:clamp(42px,8vh,78px)}
 body.tv-mode #tvStage .spell-step b{font-size:clamp(14px,2.1vh,22px)}
 body.tv-mode #tvStage .spell-current{display:none!important}
+
+/* Na televizní obrazovce Hodiny kouzel ponecháme jen nadpis, ilustraci a tři symboly. */
+body.tv-mode #tvStage>p,
+body.tv-mode #tvStage>h3,
+body.tv-mode #tvStage .spell-current,
+body.tv-mode #tvStage .potion-controls,
+body.tv-mode #tvStage>.toolbar,
+body.tv-mode #tvStage>#chapterMessage{display:none!important}
+
 @media(max-width:700px){.spell-steps{gap:6px}.spell-step{min-height:88px;padding:8px 4px}}
 @media(max-height:650px){body.tv-mode #tvStage .scene-art .spell-hero{max-height:35vh}body.tv-mode #tvStage .spell-step{min-height:78px}}
 </style>
