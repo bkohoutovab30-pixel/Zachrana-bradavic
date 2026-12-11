@@ -1078,6 +1078,18 @@ body.tv-mode #tvStage>#chapterMessage{display:none!important}
 
 @media(max-width:700px){.spell-steps{gap:6px}.spell-step{min-height:88px;padding:8px 4px}}
 @media(max-height:650px){body.tv-mode #tvStage .scene-art .spell-hero{max-height:35vh}body.tv-mode #tvStage .spell-step{min-height:78px}}
+
+/* Hodina lektvarů na TV – stejná kompozice jako další hodiny: ilustrace a tři čtvercové úkoly. */
+body.tv-mode #tvStage .scene-art:has(.potion-hero){width:min(94vw,1250px);margin:clamp(4px,1vh,14px) auto;padding:0}
+body.tv-mode #tvStage .scene-art .potion-hero{max-height:43vh;width:100%;object-fit:contain}
+body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps))>p,
+body.tv-mode #tvStage .potion-current:not(.spell-current){display:none!important}
+body.tv-mode #tvStage .potion-steps:not(.spell-steps){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px);width:min(94vw,1000px);margin:clamp(8px,1.5vh,18px) auto}
+body.tv-mode #tvStage .potion-step{aspect-ratio:1/1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(8px,1.5vh,16px);padding:clamp(10px,2vw,24px);border:2px solid #806846;border-radius:2px;background:linear-gradient(145deg,#39352d,#171a18);box-shadow:inset 0 0 22px #0009,0 0 18px #c9a45f22;opacity:1}
+body.tv-mode #tvStage .potion-number{width:clamp(38px,6vh,66px);height:clamp(38px,6vh,66px);flex:0 0 auto;border:2px solid #c9a45f;border-radius:50%;font-size:clamp(22px,3.5vh,38px);color:#e3c783}
+body.tv-mode #tvStage .potion-step b{font-size:clamp(16px,2.2vw,27px);line-height:1.25;color:#e3c783;text-align:center}
+@media(max-height:650px){body.tv-mode #tvStage .scene-art .potion-hero{max-height:37vh}body.tv-mode #tvStage .potion-steps:not(.spell-steps){margin:5px auto;gap:8px}body.tv-mode #tvStage .potion-step{padding:7px}}
+
 </style>
 </head>
 <body>
