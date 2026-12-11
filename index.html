@@ -1155,7 +1155,67 @@ function chapterArt(i){
 const art=[
 '<img class="hat-image" src="./moudr%C3%BD%20klobouk.png" alt="Moudrý klobouk ve Velké síni Bradavic">',
 '<svg viewBox="0 0 800 230" role="img" aria-label="Kouzelnické zkoušky: peříčko, provázek a míčky"><g fill="none" stroke="#e8c879" stroke-width="3"><path d="M150 177Q120 105 170 58Q205 115 150 177Z"/><path d="M150 177L170 58"/><path d="M380 48V185M380 48Q460 60 470 135Q430 165 380 145" stroke="#d9c18a"/><path d="M560 170Q610 115 665 170" stroke="#e8c879"/></g><g fill="#e9cf8b"><circle cx="600" cy="70" r="19"/><circle cx="650" cy="102" r="19"/><circle cx="700" cy="67" r="19"/></g><path d="M570 185H730" stroke="#c6a76c" stroke-width="5"/><path d="M100 190H700" stroke="#e8c879" opacity=".3"/></svg>',
-'<svg class="spell-hero" viewBox="0 0 1000 330" role="img" aria-label="Kouzelnická hůlka vysílá zářivou magickou jiskru v tajemné učebně"><defs><radialGradient id="spellGlow"><stop stop-color="#fff5c8" stop-opacity=".95"/><stop offset=".35" stop-color="#d7b8ff" stop-opacity=".55"/><stop offset="1" stop-color="#9a72d8" stop-opacity="0"/></radialGradient><linearGradient id="spellTrail"><stop stop-color="#e7d4ff" stop-opacity="0"/><stop offset=".45" stop-color="#d9b8ff"/><stop offset="1" stop-color="#fff2b5"/></linearGradient></defs><path d="M95 278Q250 205 360 245T590 205T900 235" fill="none" stroke="#a98a5e" stroke-width="3" opacity=".35"/><path d="M180 290L650 70" stroke="#c8a46b" stroke-width="15" stroke-linecap="round"/><path d="M180 290L650 70" stroke="#f0d7a1" stroke-width="4" stroke-linecap="round"/><circle cx="660" cy="65" r="115" fill="url(#spellGlow)"/><path d="M640 64Q520 0 470 115Q560 70 640 64Q735 42 790 120Q742 35 640 64Z" fill="none" stroke="url(#spellTrail)" stroke-width="9"/><path d="M660 5l13 42 43-12-31 31 30 33-43-15-22 41 2-47-45-14 46-9z" fill="#fff1b7"/><g fill="#f4d995"><circle cx="500" cy="65" r="5"/><circle cx="560" cy="170" r="4"/><circle cx="760" cy="38" r="6"/><circle cx="830" cy="155" r="4"/><circle cx="400" cy="100" r="3"/><circle cx="710" cy="220" r="4"/></g><g stroke="#d8c08b" stroke-width="3" fill="none" opacity=".65"><path d="M80 80h75v75H80zM845 65h70v70h-70z"/><path d="M117 92v50m-20-25h40M880 80v40m-20-20h40"/></g></svg>',
+'<svg class="spell-hero" viewBox="0 0 1200 520" role="img" aria-label="Tajemná bradavická učebna, mladý kouzelník čaruje hůlkou a za ní se vine zářivá stopa magie">
+<defs>
+ <linearGradient id="spellRoomWall" x2="0" y2="1"><stop stop-color="#29364a"/><stop offset=".58" stop-color="#172334"/><stop offset="1" stop-color="#0b121d"/></linearGradient>
+ <linearGradient id="spellStone" x2="0" y2="1"><stop stop-color="#9b8969"/><stop offset=".5" stop-color="#554d42"/><stop offset="1" stop-color="#292b2b"/></linearGradient>
+ <linearGradient id="spellWindow" x2="0" y2="1"><stop stop-color="#8294a8"/><stop offset=".48" stop-color="#344b64"/><stop offset="1" stop-color="#172337"/></linearGradient>
+ <radialGradient id="spellLight"><stop stop-color="#fff9d8" stop-opacity="1"/><stop offset=".22" stop-color="#ffe9a1" stop-opacity=".85"/><stop offset=".58" stop-color="#c5a5ff" stop-opacity=".32"/><stop offset="1" stop-color="#9b78dc" stop-opacity="0"/></radialGradient>
+ <linearGradient id="spellRibbon"><stop stop-color="#b99aff" stop-opacity="0"/><stop offset=".35" stop-color="#c8a9ff"/><stop offset=".72" stop-color="#fff0b0"/><stop offset="1" stop-color="#fffbe0"/></linearGradient>
+ <pattern id="spellBooks" width="28" height="48" patternUnits="userSpaceOnUse"><rect x="2" y="5" width="8" height="38" rx="1" fill="#79543b"/><rect x="12" y="1" width="7" height="42" rx="1" fill="#52634f"/><rect x="21" y="8" width="6" height="35" rx="1" fill="#8a6c45"/></pattern>
+ <filter id="spellBlur"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<!-- kamenná učebna a vysoká okna -->
+<rect width="1200" height="520" fill="url(#spellRoomWall)"/>
+<path d="M0 0H1200V65H0Z" fill="#111a28"/>
+<g fill="none" stroke="#766b59" stroke-width="18" opacity=".8">
+ <path d="M60 315V145Q60 35 180 35T300 145V315"/>
+ <path d="M900 315V145Q900 35 1020 35T1140 145V315"/>
+</g>
+<g fill="url(#spellWindow)" stroke="#b19a70" stroke-width="7">
+ <path d="M91 300V148Q91 67 180 67T269 148V300Z"/>
+ <path d="M931 300V148Q931 67 1020 67T1109 148V300Z"/>
+</g>
+<g stroke="#c1aa7a" stroke-width="5" opacity=".8"><path d="M180 68V300M93 185H267M1020 68V300M933 185H1107"/></g>
+<g fill="#e6c77e" opacity=".55"><circle cx="180" cy="135" r="44"/><circle cx="1020" cy="135" r="44"/></g>
+<!-- knihovny, police a svícny -->
+<g>
+ <path d="M0 300H330V410H0Z M870 300H1200V410H870Z" fill="#302b25" stroke="#a18a62" stroke-width="8"/>
+ <path d="M12 315H318V400H12Z M882 315H1188V400H882Z" fill="url(#spellBooks)"/>
+ <path d="M20 350H310M890 350H1180" stroke="#b99a66" stroke-width="8"/>
+ <g fill="#e8c879"><path d="M42 282h12v-35h-12zM113 282h12v-45h-12zM1070 282h12v-42h-12zM1140 282h12v-34h-12z"/></g>
+ <g fill="#ffcf76" filter="url(#spellBlur)" opacity=".55"><circle cx="48" cy="239" r="19"/><circle cx="119" cy="231" r="18"/><circle cx="1076" cy="234" r="18"/><circle cx="1146" cy="244" r="18"/></g>
+</g>
+<!-- podlaha a dlouhé lavice -->
+<path d="M0 410L1200 410V520H0Z" fill="#111821"/>
+<path d="M0 455L1200 455M120 410L45 520M360 410L300 520M840 410L900 520M1080 410L1160 520" stroke="#655642" stroke-width="5" opacity=".55"/>
+<path d="M90 390H430L470 435H55Z M760 390H1110L1150 435H720Z" fill="#4a3929" stroke="#b29463" stroke-width="7"/>
+<!-- čaroděj v plášti -->
+<g>
+ <ellipse cx="604" cy="440" rx="105" ry="18" fill="#05080d" opacity=".7"/>
+ <path d="M548 270Q570 242 610 244Q650 250 669 286L714 431Q610 468 496 431Z" fill="#171c2a" stroke="#b49a6c" stroke-width="5"/>
+ <path d="M558 282Q604 322 658 282L680 418Q608 445 525 418Z" fill="#27344a"/>
+ <path d="M565 272Q600 296 642 270L622 330L586 330Z" fill="#bd9b62"/>
+ <path d="M575 246Q570 203 610 190Q653 199 647 246L631 281H585Z" fill="#c6a47b"/>
+ <path d="M570 222Q568 175 611 165Q659 174 660 223L642 210Q615 192 580 218Z" fill="#151923" stroke="#92764f" stroke-width="5"/>
+ <path d="M585 239Q610 251 638 236" fill="none" stroke="#6b4937" stroke-width="5"/>
+ <path d="M650 285Q691 266 724 225" fill="none" stroke="#c6a47b" stroke-width="22" stroke-linecap="round"/>
+ <path d="M722 228L824 137" stroke="#9a7547" stroke-width="11" stroke-linecap="round"/>
+ <path d="M722 228L824 137" stroke="#f1d8a0" stroke-width="3" stroke-linecap="round"/>
+</g>
+<!-- dramatický tah hůlkou -->
+<circle cx="830" cy="132" r="150" fill="url(#spellLight)"/>
+<path d="M825 137C760 40 690 76 682 145C673 211 772 234 867 186C951 144 1004 66 1090 101" fill="none" stroke="#a987e8" stroke-width="30" opacity=".2" filter="url(#spellBlur)"/>
+<path d="M825 137C760 40 690 76 682 145C673 211 772 234 867 186C951 144 1004 66 1090 101" fill="none" stroke="url(#spellRibbon)" stroke-width="10" stroke-linecap="round"/>
+<path d="M825 137C760 40 690 76 682 145C673 211 772 234 867 186" fill="none" stroke="#fff4c4" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+<g fill="#fff0b5">
+ <path d="M831 91l9 28 29 9-29 9-9 29-9-29-29-9 29-9z"/>
+ <circle cx="710" cy="92" r="7"/><circle cx="762" cy="205" r="5"/><circle cx="905" cy="75" r="6"/><circle cx="971" cy="173" r="7"/><circle cx="1052" cy="91" r="4"/><circle cx="886" cy="244" r="4"/>
+</g>
+<g stroke="#ffe8a6" stroke-width="3" opacity=".85"><path d="M920 38v25m-12-12h25M1060 225v23m-11-11h23M744 30v18m-9-9h18"/></g>
+<!-- kouzelný prach -->
+<g fill="#e9d5ff" opacity=".8"><circle cx="680" cy="278" r="3"/><circle cx="750" cy="55" r="3"/><circle cx="933" cy="248" r="3"/><circle cx="1104" cy="145" r="3"/><circle cx="535" cy="125" r="2"/><circle cx="790" cy="300" r="2"/></g>
+</svg>',
 '<svg viewBox="0 0 800 230" role="img" aria-label="Zakázaný les s tajemnými stromy a zlatonkou"><g stroke="#bca06d" stroke-width="5" fill="#182b2a"><path d="M170 195V65l-35-30 47 17 26-40 5 55 42-16-36 39v105z"/><path d="M340 195V40l-42-25 55 15 26-25 7 47 38-18-32 44v117z"/><path d="M575 195V66l-35-30 47 17 26-40 5 55 42-16-36 39v105z"/></g><g fill="#d8c18a"><circle cx="490" cy="103" r="17"/><path d="M473 101q-25-28-25-8 0 18 25 14M507 101q25-28 25-8 0 18-25 14" fill="none" stroke="#d8c18a" stroke-width="5"/></g><g fill="#f3d68e"><circle cx="105" cy="50" r="3"/><circle cx="670" cy="42" r="3"/><circle cx="720" cy="120" r="2"/></g><path d="M0 197Q200 177 400 200T800 194V230H0Z" fill="#0b1718"/></svg>',
 '<svg viewBox="0 0 800 230" role="img" aria-label="Zářící runy a závěrečné zaklínadlo"><g fill="#24354c" stroke="#e8c879" stroke-width="2"><path d="M145 58l35-20 35 20v42l-35 20-35-20z"/><path d="M270 58l35-20 35 20v42l-35 20-35-20z"/><path d="M395 58l35-20 35 20v42l-35 20-35-20z"/><path d="M520 58l35-20 35 20v42l-35 20-35-20z"/></g><g fill="#f3d995" font-family="Georgia" font-size="35" text-anchor="middle"><text x="180" y="91">ᚱ</text><text x="305" y="91">ᛟ</text><text x="430" y="91">ᚨ</text><text x="555" y="91">ᛞ</text></g><path d="M120 165H680" stroke="#e8c879" stroke-width="2"/><path d="M385 143l15-18 15 18-15 18z" fill="#e8c879"/></svg>'
 ];
