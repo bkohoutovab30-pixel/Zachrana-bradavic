@@ -1457,6 +1457,268 @@ body.tv-mode #tvStage .scene-art:has(> img) > img{
 #stage .dark-step .dark-check input{width:auto;margin:0;accent-color:#c9a45f;transform:scale(1.15)}
 #stage .dark-step.completed{border-color:#b99b62;box-shadow:inset 0 0 22px #b99b6222,0 0 14px #c9a45f33}
 
+
+
+/* JEDNOTNÁ ŠABLONA VŠECH ÚKOLOVÝCH HODIN – ovládání i projekce */
+#stage .potion-steps,
+#stage .spell-steps,
+#stage .dark-steps{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:clamp(10px,1.5vw,18px)!important;
+  width:100%!important;
+  max-width:1000px!important;
+  margin:18px auto 22px!important;
+  align-items:stretch!important;
+}
+#stage .potion-step,
+#stage .spell-step,
+#stage .dark-step{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  min-height:clamp(112px,16vh,170px)!important;
+  aspect-ratio:1.35/1!important;
+  margin:0!important;
+  padding:clamp(12px,1.5vw,20px)!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  text-align:center!important;
+  border:2px solid #a88b5d!important;
+  border-radius:4px!important;
+  background:linear-gradient(145deg,#454236,#20231f)!important;
+  box-shadow:inset 0 0 18px #0008,0 6px 15px #0005!important;
+  color:#f0e5cf!important;
+  opacity:1!important;
+  filter:none!important;
+}
+#stage .potion-step b,
+#stage .spell-step b,
+#stage .dark-step b{
+  color:#ead09a!important;
+  font-size:clamp(15px,1.5vw,20px)!important;
+  line-height:1.3!important;
+  text-align:center!important;
+}
+#stage .potion-number,
+#stage .spell-glyph,
+#stage .dark-number{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 auto!important;
+  width:clamp(38px,5vw,56px)!important;
+  height:clamp(38px,5vw,56px)!important;
+  border:1px solid #c9a45f!important;
+  border-radius:50%!important;
+  color:#f1d99f!important;
+  font-size:clamp(22px,2.4vw,34px)!important;
+  line-height:1!important;
+}
+#stage .spell-step .spell-card-image{
+  display:block!important;
+  width:clamp(54px,7vw,86px)!important;
+  height:clamp(54px,7vw,86px)!important;
+  object-fit:contain!important;
+}
+#stage .potion-step.active,
+#stage .spell-step.completed,
+#stage .dark-step.active,
+#stage .dark-step.completed{
+  border-color:#e2c47e!important;
+  background:linear-gradient(145deg,#665438,#30352e)!important;
+  box-shadow:0 0 18px #d8b87833,inset 0 0 18px #e8c87918!important;
+}
+#stage .task.potion-current,
+#stage .task.spell-current,
+#stage .task.dark-current,
+#stage>.task{
+  margin:18px auto!important;
+  max-width:1000px!important;
+  padding:clamp(18px,2.5vw,30px)!important;
+  border:2px solid #a88b5d!important;
+  border-left:6px solid #c5a367!important;
+  border-radius:4px!important;
+  background:linear-gradient(145deg,#34372f,#20231f)!important;
+  color:#f0e5cf!important;
+  box-shadow:inset 0 0 18px #0005,0 7px 18px #0005!important;
+}
+#stage .potion-current h3,
+#stage .spell-current h3,
+#stage .dark-current h3,
+#stage>.task b{color:#ead09a!important}
+#stage .potion-current p,
+#stage .spell-current p,
+#stage .dark-current p,
+#stage>.task p{color:#f0e5cf!important}
+#stage .dark-check{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  margin:6px 0 0!important;
+  color:#f0e5cf!important;
+}
+#stage .toolbar.potion-controls{
+  max-width:1000px!important;
+  margin:16px auto!important;
+  padding:12px 0!important;
+  align-items:center!important;
+}
+#stage .toolbar.potion-controls .notice{max-width:620px}
+#stage .scene-art:has(.potion-hero),
+#stage .scene-art:has(.spell-hero){
+  width:100%!important;
+  max-width:1000px!important;
+  height:clamp(190px,34vh,340px)!important;
+  aspect-ratio:16/7!important;
+  margin:12px auto 18px!important;
+  padding:0!important;
+  overflow:hidden!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+#stage .scene-art .potion-hero,
+#stage .scene-art .spell-hero{
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+@media(max-width:700px){
+  #stage .potion-steps,#stage .spell-steps,#stage .dark-steps{gap:6px!important}
+  #stage .potion-step,#stage .spell-step,#stage .dark-step{min-height:100px!important;padding:7px 4px!important}
+  #stage .potion-step b,#stage .spell-step b,#stage .dark-step b{font-size:12px!important}
+  #stage .spell-step .spell-card-image{width:42px!important;height:42px!important}
+}
+
+/* TV: stejná hierarchie, rozložení, rámečky a velikosti úkolových karet. */
+body.tv-mode #tvStage .panel{
+  width:100%!important;
+  max-width:1250px!important;
+  margin:0 auto!important;
+  padding:clamp(18px,2.5vw,34px)!important;
+  border:5px ridge #806b49!important;
+  background:linear-gradient(145deg,#3b3931f5,#22241ff7 65%,#151815f9)!important;
+}
+body.tv-mode #tvStage h2{
+  margin:0 0 12px!important;
+  text-align:center!important;
+  font-size:clamp(30px,4vw,48px)!important;
+}
+body.tv-mode #tvStage> .panel > h3{
+  margin:8px auto 12px!important;
+  text-align:center!important;
+  font-size:clamp(22px,2.8vw,32px)!important;
+}
+body.tv-mode #tvStage .scene-art:has(.potion-hero),
+body.tv-mode #tvStage .scene-art:has(.spell-hero){
+  width:min(94%,1050px)!important;
+  height:clamp(180px,34vh,340px)!important;
+  max-height:34vh!important;
+  aspect-ratio:16/7!important;
+  margin:8px auto 14px!important;
+  padding:0!important;
+  overflow:hidden!important;
+}
+body.tv-mode #tvStage .scene-art .potion-hero,
+body.tv-mode #tvStage .scene-art .spell-hero{
+  width:100%!important;height:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important;
+}
+body.tv-mode #tvStage .potion-steps,
+body.tv-mode #tvStage .spell-steps,
+body.tv-mode #tvStage .dark-steps{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:clamp(10px,1.5vw,18px)!important;
+  width:min(94%,1000px)!important;
+  max-width:1000px!important;
+  margin:12px auto 16px!important;
+}
+body.tv-mode #tvStage .potion-step,
+body.tv-mode #tvStage .spell-step,
+body.tv-mode #tvStage .dark-step{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  min-height:clamp(105px,17vh,160px)!important;
+  aspect-ratio:1.25/1!important;
+  margin:0!important;
+  padding:clamp(10px,1.5vw,18px)!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  text-align:center!important;
+  border:2px solid #a88b5d!important;
+  border-radius:4px!important;
+  background:linear-gradient(145deg,#454236,#20231f)!important;
+  box-shadow:inset 0 0 18px #0008,0 6px 15px #0005!important;
+  color:#f0e5cf!important;
+  opacity:1!important;
+  filter:none!important;
+}
+body.tv-mode #tvStage .potion-step b,
+body.tv-mode #tvStage .spell-step b,
+body.tv-mode #tvStage .dark-step b{
+  color:#ead09a!important;
+  font-size:clamp(15px,1.7vw,23px)!important;
+  line-height:1.3!important;
+  text-align:center!important;
+}
+body.tv-mode #tvStage .potion-number,
+body.tv-mode #tvStage .spell-glyph,
+body.tv-mode #tvStage .dark-number{
+  display:grid!important;place-items:center!important;
+  width:clamp(38px,5vh,58px)!important;height:clamp(38px,5vh,58px)!important;
+  flex:0 0 auto!important;border:1px solid #c9a45f!important;
+  border-radius:50%!important;color:#f1d99f!important;
+  font-size:clamp(22px,3vh,36px)!important;line-height:1!important;
+}
+body.tv-mode #tvStage .spell-card-image{
+  display:block!important;width:clamp(52px,7vh,82px)!important;height:clamp(52px,7vh,82px)!important;object-fit:contain!important;
+}
+body.tv-mode #tvStage .potion-current,
+body.tv-mode #tvStage .spell-current,
+body.tv-mode #tvStage .dark-current,
+body.tv-mode #tvStage .potion-controls,
+body.tv-mode #tvStage .dark-controls,
+body.tv-mode #tvStage>.panel>p,
+body.tv-mode #tvStage>.panel>.toolbar,
+body.tv-mode #tvStage>#chapterMessage{display:none!important}
+body.tv-mode #tvStage .panel:has(>.task:not(.potion-current):not(.spell-current):not(.dark-current)){
+  display:block!important;
+}
+body.tv-mode #tvStage .panel>.task:not(.potion-current):not(.spell-current):not(.dark-current){
+  display:block!important;
+  width:calc(33.333% - 12px)!important;
+  min-height:clamp(110px,17vh,165px)!important;
+  float:left!important;
+  margin:8px 6px!important;
+  padding:clamp(12px,1.5vw,20px)!important;
+  border:2px solid #a88b5d!important;
+  border-left:4px solid #c5a367!important;
+  background:linear-gradient(145deg,#454236,#20231f)!important;
+  color:#f0e5cf!important;
+  text-align:center!important;
+}
+body.tv-mode #tvStage .panel>.task:not(.potion-current):not(.spell-current):not(.dark-current) p{
+  display:block!important;color:#f0e5cf!important;font-size:clamp(14px,1.5vw,19px)!important;
+}
+body.tv-mode #tvStage .panel>.task:not(.potion-current):not(.spell-current):not(.dark-current) label{display:none!important}
+@media(max-height:650px){
+ body.tv-mode #tvStage .scene-art:has(.potion-hero),
+ body.tv-mode #tvStage .scene-art:has(.spell-hero){height:27vh!important;max-height:27vh!important}
+ body.tv-mode #tvStage .potion-step,
+ body.tv-mode #tvStage .spell-step,
+ body.tv-mode #tvStage .dark-step{min-height:100px!important}
+}
+
 </style>
 </head>
 <body>
