@@ -1319,6 +1319,22 @@ body.tv-mode #tvStage .panel:has(.spell-steps) .spell-step .spell-card-image{
   body.tv-mode #tvStage .panel:has(.spell-steps) .scene-art:has(.spell-hero){max-height:24vh}
   body.tv-mode #tvStage .panel:has(.spell-steps) .spell-steps{width:min(86vw,760px);gap:6px;margin:2px auto}
 }
+
+/* Hlavní ilustrace: zmenšení výšky o 0,5 cm (cca 19 px), bez ořezu motivu. */
+#stage .scene-art:has(.hat-image) .hat-image{max-height:501px}
+#stage .scene-art:has(.potion-hero),
+#stage .scene-art:has(.spell-hero){max-height:calc(42vh - 19px)}
+#stage .scene-art:has(.spell-hero){max-height:calc(42vh - 19px)}
+body.tv-mode #tvStage .hat-image{max-height:calc(min(36dvh,38vw) - 19px)!important}
+body.tv-mode #tvStage .scene-art:has(.potion-hero),
+body.tv-mode #tvStage .scene-art:has(.spell-hero){max-height:calc(40vh - 19px)!important}
+body.tv-mode #tvStage .panel:has(.spell-steps) .scene-art:has(.spell-hero){max-height:calc(29vh - 19px)!important}
+@media(max-height:650px){
+ body.tv-mode #tvStage .scene-art:has(.potion-hero),
+ body.tv-mode #tvStage .scene-art:has(.spell-hero){max-height:calc(34vh - 19px)!important}
+ body.tv-mode #tvStage .panel:has(.spell-steps) .scene-art:has(.spell-hero){max-height:calc(24vh - 19px)!important}
+}
+
 </style>
 </head>
 <body>
