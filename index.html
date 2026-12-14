@@ -1976,13 +1976,9 @@ if(new URLSearchParams(location.search).get('tv')!=='1'){
   if(target&&(target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)))return;
   if(event.key==='ArrowLeft'){
    event.preventDefault();
-   if(current===1&&potionPhase>0){potionPhase--;showChapter(1);return;}
-   if(current===2&&spellPhase>0){spellPhase--;showChapter(2);return;}
    if(current>0&&unlocked(current-1))showChapter(current-1);
   }else if(event.key==='ArrowRight'){
    event.preventDefault();
-   if(current===1&&potionPhase<2){advancePotionPhase();return;}
-   if(current===2&&spellPhase<2){advanceSpellPhase();return;}
    if(current<chapters.length-1&&unlocked(current+1))showChapter(current+1);
   }
  });
