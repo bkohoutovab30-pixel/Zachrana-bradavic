@@ -1335,6 +1335,15 @@ body.tv-mode #tvStage .panel:has(.spell-steps) .scene-art:has(.spell-hero){max-h
  body.tv-mode #tvStage .panel:has(.spell-steps) .scene-art:has(.spell-hero){max-height:calc(24vh - 19px)!important}
 }
 
+
+/* Zmenšení pouze velkých hlavních ilustrací – malé obrázky v kartách beze změny. */
+#stage .scene-art .hat-image{max-height:501px!important}
+#stage .scene-art .potion-hero,
+#stage .scene-art .spell-hero{height:calc(100% - 19px)!important;max-height:calc(100% - 19px)!important}
+body.tv-mode #tvStage .scene-art .hat-image{max-height:calc(min(36dvh,38vw) - 19px)!important}
+body.tv-mode #tvStage .scene-art .potion-hero,
+body.tv-mode #tvStage .scene-art .spell-hero{height:calc(100% - 19px)!important;max-height:calc(100% - 19px)!important}
+
 </style>
 </head>
 <body>
@@ -1649,7 +1658,7 @@ function initTvScreen(){
            const hatImage=hatScene.querySelector('.hat-image');
            if(hatImage){
              hatImage.style.setProperty('width','100%','important');
-             hatImage.style.setProperty('max-height','min(36vh, 38vw)','important');
+             hatImage.style.setProperty('max-height','calc(min(36vh, 38vw) - 19px)','important');
              hatImage.style.setProperty('height','auto','important');
              hatImage.style.setProperty('object-fit','contain','important');
            }
