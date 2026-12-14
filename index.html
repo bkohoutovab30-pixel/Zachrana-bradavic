@@ -1368,6 +1368,25 @@ body.tv-mode #tvStage .scene-art .spell-hero{height:100%!important;max-height:10
  body.tv-mode #tvStage .scene-art:has(.spell-hero){max-height:calc(24vh - 19px)!important}
 }
 
+
+/* TV: zmenšit přímo samotné hlavní obrázky, ne pouze jejich rámeček. */
+body.tv-mode #tvStage .scene-art .hat-image{
+ height:auto!important;
+ max-height:calc(min(36vh,38vw) - 19px)!important;
+}
+body.tv-mode #tvStage .scene-art .potion-hero{
+ height:auto!important;
+ max-height:calc(40vh - 19px)!important;
+}
+body.tv-mode #tvStage .scene-art .spell-hero{
+ height:auto!important;
+ max-height:calc(29vh - 19px)!important;
+}
+@media(max-height:650px){
+ body.tv-mode #tvStage .scene-art .potion-hero{max-height:calc(34vh - 19px)!important}
+ body.tv-mode #tvStage .scene-art .spell-hero{max-height:calc(24vh - 19px)!important}
+}
+
 </style>
 </head>
 <body>
