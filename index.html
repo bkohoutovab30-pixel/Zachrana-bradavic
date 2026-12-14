@@ -1777,6 +1777,9 @@ body.tv-mode #tvStage .task-check-label{display:none!important}
 /* Erby kolejí jsou pouze na televizní projekci, ne v ovládací verzi. */
 body:not(.tv-mode) #stage .house-list,
 body:not(.tv-mode) #stage .crest{display:none!important}
+
+/* V ovládání nezobrazovat jednotlivé výsledky rozřazení – seznam dětí zůstane kompaktní. */
+#sorting .roster-row > div[id^="result"]{display:none!important}
 </style>
 </head>
 <body>
