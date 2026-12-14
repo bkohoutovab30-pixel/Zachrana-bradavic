@@ -1336,13 +1336,21 @@ body.tv-mode #tvStage .panel:has(.spell-steps) .scene-art:has(.spell-hero){max-h
 }
 
 
-/* Zmenšení pouze velkých hlavních ilustrací – malé obrázky v kartách beze změny. */
+/* Zmenšení pouze velkých hlavních ilustrací o cca 0,5 cm.
+   TV má vlastní rozměry, proto upravujeme i jeho rámečky přímo;
+   výška obrázků zůstává automatická/omezená, ne procentní od auto-rodiče. */
 #stage .scene-art .hat-image{max-height:501px!important}
 #stage .scene-art .potion-hero,
-#stage .scene-art .spell-hero{height:calc(100% - 19px)!important;max-height:calc(100% - 19px)!important}
-body.tv-mode #tvStage .scene-art .hat-image{max-height:calc(min(36dvh,38vw) - 19px)!important}
+#stage .scene-art .spell-hero{height:100%!important;max-height:100%!important}
+body.tv-mode #tvStage .scene-art .hat-image{height:auto!important;max-height:calc(min(36vh,38vw) - 19px)!important}
+body.tv-mode #tvStage .scene-art:has(.potion-hero){max-height:calc(40vh - 19px)!important}
+body.tv-mode #tvStage .scene-art:has(.spell-hero){max-height:calc(29vh - 19px)!important}
 body.tv-mode #tvStage .scene-art .potion-hero,
-body.tv-mode #tvStage .scene-art .spell-hero{height:calc(100% - 19px)!important;max-height:calc(100% - 19px)!important}
+body.tv-mode #tvStage .scene-art .spell-hero{height:100%!important;max-height:100%!important}
+@media(max-height:650px){
+ body.tv-mode #tvStage .scene-art:has(.potion-hero){max-height:calc(34vh - 19px)!important}
+ body.tv-mode #tvStage .scene-art:has(.spell-hero){max-height:calc(24vh - 19px)!important}
+}
 
 </style>
 </head>
