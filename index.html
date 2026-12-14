@@ -1336,6 +1336,22 @@ body.tv-mode #tvStage .panel:has(.spell-steps) .scene-art:has(.spell-hero){max-h
 }
 
 
+
+/* Hodina temných věd – stejné třífázové ovládání jako u lektvarů. */
+.dark-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.5vw,16px);width:min(100%,1000px);margin:clamp(10px,2vh,20px) auto}
+.dark-step{aspect-ratio:1/1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:clamp(8px,1.5vw,18px);box-sizing:border-box;text-align:center;border:2px solid #806846;background:linear-gradient(145deg,#292d29,#111a18);color:#e3c783;opacity:.62}
+.dark-step.active{opacity:1;border-color:#d6b36c;background:linear-gradient(145deg,#4b4935,#172b25);box-shadow:0 0 22px #c9a45f33}
+.dark-step.completed{opacity:.9;border-color:#78916e}
+.dark-number{display:grid;place-items:center;width:clamp(34px,5vh,54px);height:clamp(34px,5vh,54px);border:1px solid #d6b36c;border-radius:50%;font-size:clamp(18px,2.5vh,27px);flex:0 0 auto}
+.dark-step b{font-size:clamp(14px,1.8vw,20px);line-height:1.25}
+body.tv-mode #tvStage .dark-steps{width:min(94vw,1000px);gap:clamp(10px,2vw,24px);margin:clamp(8px,1.5vh,18px) auto}
+body.tv-mode #tvStage .dark-step{aspect-ratio:1/1;min-height:0;padding:clamp(10px,2vw,24px);gap:clamp(8px,1.5vh,16px);opacity:1}
+body.tv-mode #tvStage .dark-step b{font-size:clamp(16px,2.2vw,27px);line-height:1.25}
+body.tv-mode #tvStage .dark-number{width:clamp(38px,6vh,66px);height:clamp(38px,6vh,66px);font-size:clamp(22px,3.5vh,38px)}
+body.tv-mode #tvStage .dark-current{display:block!important}
+body.tv-mode #tvStage .dark-controls{display:none!important}
+@media(max-width:700px){.dark-steps{gap:6px}.dark-step{padding:7px}}
+
 /* Zmenšení pouze velkých hlavních ilustrací o cca 0,5 cm.
    TV má vlastní rozměry, proto upravujeme i jeho rámečky přímo;
    výška obrázků zůstává automatická/omezená, ne procentní od auto-rodiče. */
@@ -1439,7 +1455,7 @@ const tasks=[
 [['Tajemství lesní mlhy','Poznávejte předměty ukryté v neprůhledném pytli pouze po hmatu.'],['Stopy kouzelných tvorů','Najděte a přiřaďte připravené stopy.'],['Setkání s temným tvorem','Společně vyslovte ochranné zaklínadlo a zažeňte tajemného tvora.']],
 [['Najděte starověké runy','Každý najde jednu runu s písmenem a číslem.'],['Rozluštěte zaklínadlo','Seřaďte runy podle čísel a složte společně text: SPOJME SÍLY SPOLU.'],['Závěrečné kouzlo','Všichni společně vyslovte zaklínadlo a zachraňte Bradavice!']]
 ];
-let current=0,done=[false,false,false,false,false],names=[],revealed={},summoned={},potionPhase=0,spellPhase=0;
+let current=0,done=[false,false,false,false,false],names=[],revealed={},summoned={},potionPhase=0,spellPhase=0,darkPhase=0;
 const GAME_SAVE_KEY='zachrana-bradavic-progress-v1';
 let taskChecks={},savedGameExists=false,finalMissionFinished=false;
 const $=id=>document.getElementById(id);
@@ -1447,7 +1463,7 @@ function saveGameState(){
  if(new URLSearchParams(location.search).get('tv')==='1')return;
  try{
   const draft=$('names')?.value;
-  const state={current,done,names,revealed,summoned,assignedHouses,potionPhase,spellPhase,taskChecks,finalMissionFinished,nameDraft:draft!==undefined?draft:names.join('\\n')};
+  const state={current,done,names,revealed,summoned,assignedHouses,potionPhase,spellPhase,darkPhase,taskChecks,finalMissionFinished,nameDraft:draft!==undefined?draft:names.join('\\n')};
   localStorage.setItem(GAME_SAVE_KEY,JSON.stringify(state));
   savedGameExists=true;
  }catch(error){console.warn('Průběh hry se nepodařilo uložit.',error)}
@@ -1465,7 +1481,7 @@ function restoreGameState(){
   summoned=s.summoned&&typeof s.summoned==='object'?s.summoned:{};
   Object.assign(assignedHouses,s.assignedHouses&&typeof s.assignedHouses==='object'?s.assignedHouses:{});
   potionPhase=Math.max(0,Math.min(2,Number(s.potionPhase)||0));
-  spellPhase=Math.max(0,Math.min(3,Number(s.spellPhase)||0));
+  spellPhase=Math.max(0,Math.min(3,Number(s.spellPhase)||0));\n   darkPhase=Math.max(0,Math.min(2,Number(s.darkPhase)||0));
   taskChecks=s.taskChecks&&typeof s.taskChecks==='object'?s.taskChecks:{};
   finalMissionFinished=!!s.finalMissionFinished;
   restoredNameDraft=typeof s.nameDraft==='string'?s.nameDraft:names.join('\\n');
@@ -1528,7 +1544,7 @@ if(i===2){
  ];
  html+='<h3>Tři zkoušky čar a kouzel</h3><div class="spell-steps">'+spellSteps.map((step,index)=>'<div class="spell-step '+(index<spellPhase?'completed':'')+'"><img class="spell-card-image" src="'+['./Wingardium%20Leviosa.png','./Accio.png','./Protego.png'][index]+'" alt="'+['Wingardium Leviosa – vznášející se pírko','Accio – přivolání předmětu','Protego – ochranný štít'][index]+'"><b>'+['Wingardium Leviosa','Accio','Protego'][index]+'</b></div>').join('')+'</div>'+(spellPhase<3?'<div class="task potion-current spell-current"><div class="potion-label">Aktuální kouzelnická zkouška</div><h3>'+spellSteps[spellPhase].title+'</h3><p>'+spellSteps[spellPhase].text+'</p></div><div class="toolbar potion-controls"><span class="notice">'+(spellPhase===0?'Až všichni vyzkouší levitaci pírka, potvrďte dokončení kouzla.':spellPhase===1?'Až všichni přivolají svůj předmět, potvrďte dokončení kouzla.':'Až si všichni vyzkouší ochranný štít, potvrďte dokončení posledního kouzla.')+'</span><button onclick="advanceSpellPhase()">'+(['Potvrdit Wingardium Leviosa','Potvrdit Accio','Potvrdit Protego'][spellPhase])+'</button></div>':'<div class="task spell-current"><h3>Všechna tři kouzla zvládnuta!</h3><p>Wingardium Leviosa, Accio i Protego jsou odemčena. Bradavice jsou o krok blíž k záchraně.</p></div><div class="toolbar"><button onclick="complete(2)">Dokončit hodinu a pokračovat</button></div>');
 }
-if(i===3){html+='<h3>Obrana proti temným silám</h3><div class="dark-steps">'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div>'}
+if(i===3){const darkSteps=tasks[i];html+='<h3>Tři zkoušky v Zapovězeném lese</h3><div class="dark-steps">'+darkSteps.map((step,index)=>'<div class="dark-step '+(index===darkPhase?'active':'')+(index<darkPhase?' completed':'')+'"><span class="dark-number">'+(index+1)+'</span><b>'+step[0]+'</b></div>').join('')+'</div>'+(darkPhase<3?'<div class="task potion-current dark-current"><div class="potion-label">Aktuální zkouška v Zapovězeném lese</div><h3>'+darkSteps[darkPhase][0]+'</h3><p>'+darkSteps[darkPhase][1]+'</p></div><div class="toolbar potion-controls dark-controls"><span class="notice">'+(darkPhase===0?'Až děti poznají všechny předměty pouze po hmatu, pokračujte dál.':darkPhase===1?'Až děti najdou a přiřadí všechny stopy, pokračujte k poslední zkoušce.':'Až děti společně zaženou temného tvora, dokončete hodinu.')+'</span><button onclick="advanceDarkPhase()">'+(darkPhase===0?'Tajemství odhaleno – pokračovat':darkPhase===1?'Stopy nalezeny – pokračovat':'Dokončit obranu proti temným silám')+'</button></div>':'<div class="task dark-current"><h3>Zapovězený les je opět v bezpečí!</h3><p>Tři zkoušky jsou splněny. Temné síly byly zahnány.</p></div><div class="toolbar"><button onclick="complete(3)">Dokončit hodinu a pokračovat</button></div>')}
 if(i===4){html+='<h3>Runy a závěrečné zaklínadlo</h3>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Splněno</label></div>').join('')}
 html+='<div class="toolbar"><span class="notice">'+(done[i]?'Tuto hodinu už máte absolvovanou.':'Po splnění všech úkolů pokračujte do další hodiny.')+'</span><button onclick="complete('+i+')" '+(done[i]?'disabled':'')+'>'+(i===0?'Dokončit rozřazení':'Dokončit hodinu a pokračovat')+'</button></div><div id="chapterMessage" class="notice"></div>';$('stage').innerHTML=html;if(i===0&&names.length)renderSorting();restoreTaskChecks();saveGameState();syncTv()}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -1540,8 +1556,8 @@ function speakHat(text,onEnd){if(!('speechSynthesis' in window)){if(onEnd)setTim
 function summon(i){if(summoned[i])return;const id=$('house'+i).value;if(!id){alert('Nejprve dítěti předem vyberte kolej.');return}assignedHouses[i]=id;summoned[i]=true;$('house'+i).disabled=true;const line=sortingThoughts[Math.floor(Math.random()*sortingThoughts.length)];const result=$('result'+i);result.innerHTML='<div class="reveal"><p style="font-size:20px">🎩 '+escapeHtml(names[i])+'…</p><p class="notice">'+escapeHtml(line)+'</p><p class="voice-status">Moudrý klobouk přemýšlí…</p></div>';speakHat(line,()=>setTimeout(()=>reveal(i),1000));saveGameState();syncTv()}
 function reveal(i){const id=assignedHouses[i]||$('house'+i)?.value;if(!summoned[i]||!id)return;revealed[i]=id;const h=houses.find(x=>x.id===id);$('result'+i).innerHTML='<div class="reveal">'+crest(h)+'<h3>'+escapeHtml(names[i])+'!</h3><p>Vítej v koleji <b>'+h.name+'</b>!</p><span class="sparkles">✦ ✧ ✦</span></div>';speakHat(names[i]+'! Vítej v koleji '+h.name+'!');saveGameState();syncTv();if(tvChannel)tvChannel.postMessage({type:'highlight',houseId:h.id})}
 function advancePotionPhase(){if(current!==1||potionPhase>=2)return;potionPhase++;saveGameState();showChapter(1)}
-function advanceSpellPhase(){if(current!==2||spellPhase>=3)return;spellPhase++;saveGameState();showChapter(2)}
-function complete(i){if(i>0&&!unlocked(i))return;if(i===0){if(!names.length){alert('Nejprve vložte a uložte jména dětí.');return}if(names.some((n,k)=>!revealed[k])){alert('Nejprve přiřaďte každému dítěti kolej a odhalte její erb u všech dětí.');return}}else if(i===1){if(potionPhase!==2)return}else if(i===2){if(spellPhase!==3)return}else{let checks=[...document.querySelectorAll('#stage .task-check')];if(checks.some(x=>!x.checked)){alert('Ještě nejsou splněny všechny části této hodiny.');return}}done[i]=true;saveGameState();renderChapters();if(i<chapters.length-1){showChapter(i+1);$('chapterMessage').textContent='✦ Výborně! Hodina je dokončena. Pokračujeme dál.';}else{showFinale();}}
+function advanceSpellPhase(){if(current!==2||spellPhase>=3)return;spellPhase++;saveGameState();showChapter(2)}\nfunction advanceDarkPhase(){if(current!==3||darkPhase>=3)return;darkPhase++;saveGameState();showChapter(3)}
+function complete(i){if(i>0&&!unlocked(i))return;if(i===0){if(!names.length){alert('Nejprve vložte a uložte jména dětí.');return}if(names.some((n,k)=>!revealed[k])){alert('Nejprve přiřaďte každému dítěti kolej a odhalte její erb u všech dětí.');return}}else if(i===1){if(potionPhase!==2)return}else if(i===2){if(spellPhase!==3)return}else if(i===3){if(darkPhase!==3)return}else{let checks=[...document.querySelectorAll('#stage .task-check')];if(checks.some(x=>!x.checked)){alert('Ještě nejsou splněny všechny části této hodiny.');return}}done[i]=true;saveGameState();renderChapters();if(i<chapters.length-1){showChapter(i+1);$('chapterMessage').textContent='✦ Výborně! Hodina je dokončena. Pokračujeme dál.';}else{showFinale();}}
 /* Klávesové šipky fungují pouze v ovládacím okně notebooku. */
 if(new URLSearchParams(location.search).get('tv')!=='1'){
  document.addEventListener('keydown',event=>{
