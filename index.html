@@ -1719,6 +1719,10 @@ body.tv-mode #tvStage .panel>.task:not(.potion-current):not(.spell-current):not(
  body.tv-mode #tvStage .dark-step{min-height:100px!important}
 }
 
+
+/* Zajistit, aby TV panel správně obalil i plovoucí závěrečné úkolové karty. */
+body.tv-mode #tvStage .panel:has(>.task:not(.potion-current):not(.spell-current):not(.dark-current)){display:flow-root!important}
+
 </style>
 </head>
 <body>
