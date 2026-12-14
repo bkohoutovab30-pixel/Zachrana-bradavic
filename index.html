@@ -1225,6 +1225,100 @@ body.tv-mode #tvStage .spell-step b{
  body.tv-mode #tvStage .spell-steps{margin:5px auto;gap:8px}
  body.tv-mode #tvStage .spell-step{padding:6px}
 }
+
+/* HODINA KOUZEL – pevné pořadí obrázků na ovládací i TV obrazovce. */
+#stage .scene-art:has(.spell-hero){
+  width:100%;
+  max-width:1120px;
+  height:auto;
+  max-height:42vh;
+  aspect-ratio:16 / 7;
+  margin:14px auto 18px;
+  padding:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+#stage .scene-art .spell-hero{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  object-position:center;
+}
+#stage .spell-steps{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  width:min(100%,900px);
+  margin:12px auto 18px;
+  gap:clamp(8px,1.5vw,16px);
+}
+#stage .spell-step{
+  box-sizing:border-box;
+  display:grid;
+  grid-template-rows:minmax(0,1fr) auto;
+  aspect-ratio:1 / 1;
+  min-width:0;
+  min-height:0;
+  overflow:hidden;
+}
+#stage .spell-step .spell-card-image{
+  display:block;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  object-fit:contain;
+  object-position:center;
+}
+body.tv-mode #tvStage .panel>p,
+body.tv-mode #tvStage .panel>h3{
+  display:none!important;
+}
+body.tv-mode #tvStage .panel:has(.spell-steps){
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:clamp(4px,1vh,10px);
+  overflow:hidden!important;
+}
+body.tv-mode #tvStage .panel:has(.spell-steps) .scene-art:has(.spell-hero){
+  width:min(92vw,1200px);
+  max-width:1200px;
+  height:auto;
+  max-height:29vh;
+  aspect-ratio:16 / 7;
+  margin:4px auto;
+  flex:0 1 auto;
+}
+body.tv-mode #tvStage .panel:has(.spell-steps) .spell-steps{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:min(90vw,900px);
+  margin:4px auto;
+  gap:clamp(8px,1.2vw,16px);
+  flex:0 1 auto;
+}
+body.tv-mode #tvStage .panel:has(.spell-steps) .spell-step{
+  aspect-ratio:1 / 1;
+  min-height:0;
+  padding:clamp(6px,1vh,12px);
+}
+body.tv-mode #tvStage .panel:has(.spell-steps) .spell-step .spell-card-image{
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+}
+@media(max-height:650px){
+  body.tv-mode #tvStage .panel:has(.spell-steps) .scene-art:has(.spell-hero){max-height:24vh}
+  body.tv-mode #tvStage .panel:has(.spell-steps) .spell-steps{width:min(86vw,760px);gap:6px;margin:2px auto}
+}
 </style>
 </head>
 <body>
