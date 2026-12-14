@@ -1972,7 +1972,7 @@ const spellSteps=[
 {title:'Accio – Přivolání předmětu',text:'Namotávejte provázek a přitáhněte předmět k sobě. Kdo ho dokáže přivolat nejrychleji?'},
 {title:'Protego – Ochranný štít',text:'Házejte míčkem do koše. Každý přesný zásah posílí váš společný ochranný štít.'}
 ];
-html+='<h3>Tři zkoušky čar a kouzel</h3><div class="spell-steps">'+spellSteps.map((step,index)=>'<div class="spell-step task-card '+((taskChecks[2]||[])[index]?'completed':'')+'"><img class="spell-card-image" src="'+['./Wingardium%20Leviosa.png','./Accio.png','./Protego.png'][index]+'" alt="'+step.title+'"><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><div class="toolbar"><button onclick="complete(2)">Dokončit hodinu a pokračovat</button></div>';
+html+='<h3>Tři zkoušky čar a kouzel</h3><div class="spell-steps">'+spellSteps.map((step,index)=>'<div class="spell-step task-card '+((taskChecks[2]||[])[index]?'completed':'')+'"><img class="spell-card-image" src="'+['./Wingardium%20Leviosa.png','./Accio.png','./Protego.png'][index]+'" alt="'+step.title+'"><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div>';
 }
 if(i===3){
 const darkSteps=tasks[i];
