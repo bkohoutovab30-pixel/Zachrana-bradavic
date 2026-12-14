@@ -1823,8 +1823,8 @@ body.tv-mode #tvStage .rune-reference-table tbody{display:grid;grid-template-col
 body.tv-mode #tvStage .rune-reference-table tr{display:grid;grid-template-columns:.65fr 1fr .8fr;align-items:center;border:1px solid #a88b5d66;border-radius:4px;background:#ffffff08}
 body.tv-mode #tvStage .rune-reference-table td{padding:4px 6px;font-size:clamp(13px,1.5vw,19px);border:0}
 body.tv-mode #tvStage .rune-reference-table .rune-table-symbol{font-size:clamp(20px,2.3vw,30px)}
-body.tv-mode #tvStage .rune-spell{display:none!important}
-body.tv-mode #tvStage .rune-steps{display:none!important}
+body.tv-mode #tvStage.rune-table-open .rune-spell{display:none!important}
+body.tv-mode #tvStage.rune-table-open .rune-steps{display:none!important}
 body.tv-mode #tvStage .rune-reference-table.hidden{display:none!important}
 @media(max-width:520px){.rune-reference-table{padding:10px}.rune-reference-table th,.rune-reference-table td{padding:5px 8px}}
 
@@ -2228,6 +2228,28 @@ function initTvScreen(){
            card.style.flexDirection='column';
          });
        }
+      /* TV runy: přenes skutečný stav otevření tabulky z ovládací obrazovky. */
+      const runeSource=sourceMarkup.querySelector('#runeReferenceTable');
+      const runeTarget=target.querySelector('#runeReferenceTable');
+      const runeControls=target.querySelector('.rune-reference-controls');
+      if(runeSource&&runeTarget&&runeControls){
+        const tableIsOpen=!runeSource.classList.contains('hidden');
+        target.classList.toggle('rune-table-open',tableIsOpen);
+        runeTarget.classList.toggle('hidden',!tableIsOpen);
+        runeTarget.style.setProperty('display',tableIsOpen?'block':'none','important');
+        const runeSteps=target.querySelector('.rune-steps');
+        const runeSpell=target.querySelector('.rune-spell');
+        if(runeSteps)runeSteps.style.setProperty('display',tableIsOpen?'none':'grid','important');
+        if(runeSpell)runeSpell.style.setProperty('display',tableIsOpen?'none':'block','important');
+        if(tableIsOpen){
+          runeTarget.style.setProperty('width','100%','important');
+          runeTarget.style.setProperty('max-width','1180px','important');
+          runeTarget.style.setProperty('margin','6px auto 0','important');
+          runeTarget.style.setProperty('padding','10px 14px','important');
+        }
+      }else{
+        target.classList.remove('rune-table-open');
+      }
       /* TV: keep the four house crests in one row without scrolling */
       if(houseList){
         houseList.style.setProperty('display','grid','important');
