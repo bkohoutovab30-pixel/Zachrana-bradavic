@@ -1964,7 +1964,7 @@ const potionSteps=[
 {title:'Rozluštění receptu',text:'Dejte všechny indicie dohromady. Vyberte správné ingredience a zjistěte správný poměr a pořadí.'},
 {title:'Míchání lektvaru',text:'Podle odhaleného receptu odměřte ingredience a společně připravte kouzelný nápoj.'}
 ];
-html+='<h3>Výprava za ztraceným receptem</h3><div class="potion-steps">'+potionSteps.map((step,index)=>'<div class="potion-step task-card '+((taskChecks[1]||[])[index]?'completed':'')+'"><b>'+step.title+'</b><p>'+step.text+'</p><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><p class="notice potion-safety">Bezpečnost: lektvar se neochutnává. Míchání probíhá pod dohledem dospělého a závěrečnou reakci připraví dospělý.</p><div class="toolbar"><button onclick="complete(1)">Dokončit hodinu a pokračovat</button></div>';
+html+='<h3>Výprava za ztraceným receptem</h3><div class="potion-steps">'+potionSteps.map((step,index)=>'<div class="potion-step task-card '+((taskChecks[1]||[])[index]?'completed':'')+'"><b>'+step.title+'</b><p>'+step.text+'</p><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><p class="notice potion-safety">Bezpečnost: lektvar se neochutnává. Míchání probíhá pod dohledem dospělého a závěrečnou reakci připraví dospělý.</p>';
 }
 if(i===2){
 const spellSteps=[
