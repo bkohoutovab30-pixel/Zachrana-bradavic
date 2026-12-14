@@ -1800,6 +1800,45 @@ body.tv-mode #tvStage .rune-spell{margin:clamp(8px,1.5vh,16px) auto;padding:clam
 @media(max-width:700px){.rune-steps{gap:6px}.rune-step{padding:9px 6px;min-height:190px}.rune-step p{font-size:13px}}
 @media(max-height:650px){body.tv-mode #tvStage .rune-step .rune-symbol{width:38px;height:38px;font-size:28px}}
 
+
+/* Ovládací obrazovka Hodiny temných věd – tři stejné čtverce v jedné řadě. */
+body:not(.tv-mode) #stage .dark-steps{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  justify-items:stretch!important;
+  width:100%!important;
+  max-width:900px!important;
+  margin:20px auto 24px!important;
+  gap:clamp(10px,1.5vw,18px)!important;
+}
+body:not(.tv-mode) #stage .dark-step{
+  box-sizing:border-box!important;
+  width:100%!important;
+  aspect-ratio:1/1!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:0!important;
+  padding:clamp(12px,1.5vw,20px)!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+}
+body:not(.tv-mode) #stage .dark-step p{
+  margin:10px 0!important;
+  line-height:1.4!important;
+}
+body:not(.tv-mode) #stage .dark-step .task-check-label{
+  margin-top:auto!important;
+}
+@media(max-width:700px){
+  body:not(.tv-mode) #stage .dark-steps{gap:6px!important}
+  body:not(.tv-mode) #stage .dark-step{padding:8px 5px!important}
+  body:not(.tv-mode) #stage .dark-step p{font-size:12px!important}
+}
+
 </style>
 </head>
 <body>
