@@ -1723,6 +1723,43 @@ body.tv-mode #tvStage .panel>.task:not(.potion-current):not(.spell-current):not(
 /* Zajistit, aby TV panel správně obalil i plovoucí závěrečné úkolové karty. */
 body.tv-mode #tvStage .panel:has(>.task:not(.potion-current):not(.spell-current):not(.dark-current)){display:flow-root!important}
 
+
+/* HODINA KOUZEL – obrázky vyplňují celé čtvercové karty, bez popisků. */
+#stage .spell-steps,
+body.tv-mode #tvStage .spell-steps{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+}
+#stage .spell-step,
+body.tv-mode #tvStage .spell-step{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  aspect-ratio:1 / 1!important;
+  padding:0!important;
+  gap:0!important;
+  overflow:hidden!important;
+  display:block!important;
+}
+#stage .spell-step .spell-card-image,
+body.tv-mode #tvStage .spell-step .spell-card-image{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:100%!important;
+  min-height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  margin:0!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+#stage .spell-step b,
+body.tv-mode #tvStage .spell-step b{
+  display:none!important;
+}
+
 </style>
 </head>
 <body>
@@ -1898,7 +1935,7 @@ if(i===2){
   {title:'Accio – Přivolání předmětu',text:'Předmět je od vás daleko. Namotávejte provázek a přitáhněte ho k sobě. Kdo ho dokáže přivolat nejrychleji?'},
   {title:'Protego – Ochranný štít',text:'Postavte se na určené místo a házejte míčkem do koše. Každý přesný zásah posílí váš společný ochranný štít. Ukažte, že dokážete ochránit Bradavice!'}
  ];
- html+='<h3>Tři zkoušky čar a kouzel</h3><div class="spell-steps">'+spellSteps.map((step,index)=>'<div class="spell-step '+(index<spellPhase?'completed':'')+'"><img class="spell-card-image" src="'+['./Wingardium%20Leviosa.png','./Accio.png','./Protego.png'][index]+'" alt="'+['Wingardium Leviosa – vznášející se pírko','Accio – přivolání předmětu','Protego – ochranný štít'][index]+'"><b>'+['Wingardium Leviosa','Accio','Protego'][index]+'</b></div>').join('')+'</div>'+(spellPhase<3?'<div class="task potion-current spell-current"><div class="potion-label">Aktuální kouzelnická zkouška</div><h3>'+spellSteps[spellPhase].title+'</h3><p>'+spellSteps[spellPhase].text+'</p></div><div class="toolbar potion-controls"><span class="notice">'+(spellPhase===0?'Až všichni vyzkouší levitaci pírka, potvrďte dokončení kouzla.':spellPhase===1?'Až všichni přivolají svůj předmět, potvrďte dokončení kouzla.':'Až si všichni vyzkouší ochranný štít, potvrďte dokončení posledního kouzla.')+'</span><button onclick="advanceSpellPhase()">'+(['Potvrdit Wingardium Leviosa','Potvrdit Accio','Potvrdit Protego'][spellPhase])+'</button></div>':'<div class="task spell-current"><h3>Všechna tři kouzla zvládnuta!</h3><p>Wingardium Leviosa, Accio i Protego jsou odemčena. Bradavice jsou o krok blíž k záchraně.</p></div><div class="toolbar"><button onclick="complete(2)">Dokončit hodinu a pokračovat</button></div>');
+ html+='<h3>Tři zkoušky čar a kouzel</h3><div class="spell-steps">'+spellSteps.map((step,index)=>'<div class="spell-step '+(index<spellPhase?'completed':'')+'"><img class="spell-card-image" src="'+['./Wingardium%20Leviosa.png','./Accio.png','./Protego.png'][index]+'" alt="'+['Wingardium Leviosa – vznášející se pírko','Accio – přivolání předmětu','Protego – ochranný štít'][index]+'"></div>').join('')+'</div>'+(spellPhase<3?'<div class="task potion-current spell-current"><div class="potion-label">Aktuální kouzelnická zkouška</div><h3>'+spellSteps[spellPhase].title+'</h3><p>'+spellSteps[spellPhase].text+'</p></div><div class="toolbar potion-controls"><span class="notice">'+(spellPhase===0?'Až všichni vyzkouší levitaci pírka, potvrďte dokončení kouzla.':spellPhase===1?'Až všichni přivolají svůj předmět, potvrďte dokončení kouzla.':'Až si všichni vyzkouší ochranný štít, potvrďte dokončení posledního kouzla.')+'</span><button onclick="advanceSpellPhase()">'+(['Potvrdit Wingardium Leviosa','Potvrdit Accio','Potvrdit Protego'][spellPhase])+'</button></div>':'<div class="task spell-current"><h3>Všechna tři kouzla zvládnuta!</h3><p>Wingardium Leviosa, Accio i Protego jsou odemčena. Bradavice jsou o krok blíž k záchraně.</p></div><div class="toolbar"><button onclick="complete(2)">Dokončit hodinu a pokračovat</button></div>');
 }
 if(i===3){const darkSteps=tasks[i];html+='<h3>Tři zkoušky v Zapovězeném lese</h3><div class="dark-steps">'+darkSteps.map((step,index)=>'<div class="dark-step '+(index===darkPhase?'active':'')+(index<darkPhase?' completed':'')+'"><span class="dark-number">'+(index+1)+'</span><b>'+step[0]+'</b><label class="dark-check"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div>'+(darkPhase<3?'<div class="task potion-current dark-current"><div class="potion-label">Aktuální zkouška v Zapovězeném lese</div><h3>'+darkSteps[darkPhase][0]+'</h3><p>'+darkSteps[darkPhase][1]+'</p></div><div class="toolbar potion-controls dark-controls"><span class="notice">'+(darkPhase===0?'Po splnění první zkoušky ji odškrtněte a pokračujte dál.':darkPhase===1?'Po splnění druhé zkoušky ji odškrtněte a pokračujte k poslední.':'Po splnění poslední zkoušky ji odškrtněte a dokončete hodinu.')+'</span><button onclick="advanceDarkPhase()">'+(darkPhase===0?'Tajemství odhaleno – pokračovat':darkPhase===1?'Stopy nalezeny – pokračovat':'Dokončit obranu proti temným silám')+'</button></div>':'<div class="task dark-current"><h3>Zapovězený les je opět v bezpečí!</h3><p>Všechny tři zkoušky jsou odškrtnuté. Temné síly byly zahnány.</p></div><div class="toolbar"><button onclick="complete(3)">Dokončit hodinu a pokračovat</button></div>')}
 if(i===4){html+='<h3>Runy a závěrečné zaklínadlo</h3>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Splněno</label></div>').join('')}
