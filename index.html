@@ -1090,7 +1090,137 @@ body.tv-mode #tvStage .potion-number{width:clamp(38px,6vh,66px);height:clamp(38p
 body.tv-mode #tvStage .potion-step b{font-size:clamp(16px,2.2vw,27px);line-height:1.25;color:#e3c783;text-align:center}
 @media(max-height:650px){body.tv-mode #tvStage .scene-art .potion-hero{max-height:37vh}body.tv-mode #tvStage .potion-steps:not(.spell-steps){margin:5px auto;gap:8px}body.tv-mode #tvStage .potion-step{padding:7px}}
 
-\n/* Hodina kouzel používá nahrané ilustrace: hlavní obraz a tři konkrétní kouzla. */\n.scene-art .spell-hero{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;margin:0 auto}\n.spell-steps{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,1000px)}\n.spell-step{aspect-ratio:1/1;min-height:0;padding:clamp(8px,1.3vw,16px);gap:clamp(6px,1vh,12px);overflow:hidden}\n.spell-card-image{display:block;width:100%;height:78%;min-height:0;object-fit:contain;flex:1 1 auto}\n.spell-step b{flex:0 0 auto;font-size:clamp(12px,1.5vw,18px)}\nbody.tv-mode #tvStage .scene-art:has(.spell-hero){width:min(94vw,1250px);margin:clamp(4px,1vh,14px) auto;padding:0}\nbody.tv-mode #tvStage .scene-art .spell-hero{width:100%;max-height:43vh;object-fit:contain}\nbody.tv-mode #tvStage .spell-steps{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:min(94vw,1000px);gap:clamp(10px,2vw,24px);margin:clamp(8px,1.5vh,18px) auto}\nbody.tv-mode #tvStage .spell-step{aspect-ratio:1/1;min-height:0;padding:clamp(8px,1.5vh,16px)}\nbody.tv-mode #tvStage .spell-card-image{height:80%;width:100%;object-fit:contain}\nbody.tv-mode #tvStage .spell-step b{font-size:clamp(14px,2.1vh,22px)}\n@media(max-height:650px){body.tv-mode #tvStage .scene-art .spell-hero{max-height:37vh}body.tv-mode #tvStage .spell-steps{margin:5px auto;gap:8px}}\n</style>
+
+/* OPRAVA OBRÁZKŮ: pevné rámečky, žádné přetékání ani překrývání. */
+.scene-art:has(.spell-hero),
+.scene-art:has(.potion-hero){
+ width:100%;
+ max-width:1120px;
+ aspect-ratio:16 / 7;
+ height:auto;
+ max-height:46vh;
+ margin:18px auto 26px;
+ padding:0;
+ overflow:hidden;
+ box-sizing:border-box;
+ position:relative;
+}
+.scene-art .spell-hero,
+.scene-art .potion-hero{
+ display:block;
+ width:100%;
+ height:100%;
+ max-height:none;
+ object-fit:cover;
+ object-position:center;
+ margin:0;
+}
+.spell-steps{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ width:min(100%,1000px);
+ gap:clamp(8px,1.5vw,16px);
+ margin:clamp(12px,2vh,22px) auto;
+ align-items:stretch;
+}
+.spell-step{
+ box-sizing:border-box;
+ position:relative;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:space-between;
+ aspect-ratio:1 / 1;
+ width:100%;
+ min-width:0;
+ min-height:0;
+ padding:clamp(8px,1.3vw,16px);
+ gap:8px;
+ overflow:hidden;
+}
+.spell-step .spell-card-image{
+ position:relative;
+ display:block;
+ flex:1 1 auto;
+ width:100%;
+ height:0;
+ min-width:0;
+ min-height:0;
+ max-width:100%;
+ max-height:calc(100% - 30px);
+ object-fit:contain;
+ object-position:center;
+ margin:0;
+}
+.spell-step b{
+ position:relative;
+ display:block;
+ flex:0 0 auto;
+ width:100%;
+ margin:0;
+ text-align:center;
+ line-height:1.2;
+ font-size:clamp(12px,1.5vw,18px);
+}
+body.tv-mode #tvStage .scene-art:has(.spell-hero),
+body.tv-mode #tvStage .scene-art:has(.potion-hero){
+ width:min(94vw,1500px);
+ max-width:1500px;
+ aspect-ratio:16 / 7;
+ height:auto;
+ max-height:40vh;
+ margin:clamp(4px,1vh,14px) auto;
+ padding:0;
+ overflow:hidden;
+}
+body.tv-mode #tvStage .scene-art .spell-hero,
+body.tv-mode #tvStage .scene-art .potion-hero{
+ display:block;
+ width:100%;
+ height:100%;
+ max-height:none;
+ object-fit:cover;
+}
+body.tv-mode #tvStage .spell-steps{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ width:min(94vw,1000px);
+ gap:clamp(10px,2vw,24px);
+ margin:clamp(8px,1.5vh,18px) auto;
+}
+body.tv-mode #tvStage .spell-step{
+ aspect-ratio:1 / 1;
+ width:100%;
+ min-width:0;
+ min-height:0;
+ padding:clamp(8px,1.5vh,16px);
+ overflow:hidden;
+}
+body.tv-mode #tvStage .spell-step .spell-card-image{
+ display:block;
+ flex:1 1 auto;
+ width:100%;
+ height:0;
+ min-width:0;
+ min-height:0;
+ max-width:100%;
+ max-height:calc(100% - 32px);
+ object-fit:contain;
+}
+body.tv-mode #tvStage .spell-step b{
+ display:block;
+ flex:0 0 auto;
+ width:100%;
+ font-size:clamp(14px,2.1vh,22px);
+ text-align:center;
+}
+@media(max-height:650px){
+ body.tv-mode #tvStage .scene-art:has(.spell-hero),
+ body.tv-mode #tvStage .scene-art:has(.potion-hero){max-height:34vh}
+ body.tv-mode #tvStage .spell-steps{margin:5px auto;gap:8px}
+ body.tv-mode #tvStage .spell-step{padding:6px}
+}
+</style>
 </head>
 <body>
 <header><div class="kicker">Starobylá škola čar a kouzel • Bradavice</div><div class="castle-mark" aria-hidden="true"><svg viewBox="0 0 1000 300" role="img" aria-label="Starobylý kamenný hrad s věžemi a hradbami">
