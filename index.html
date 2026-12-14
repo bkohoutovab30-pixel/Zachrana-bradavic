@@ -1481,7 +1481,8 @@ function restoreGameState(){
   summoned=s.summoned&&typeof s.summoned==='object'?s.summoned:{};
   Object.assign(assignedHouses,s.assignedHouses&&typeof s.assignedHouses==='object'?s.assignedHouses:{});
   potionPhase=Math.max(0,Math.min(2,Number(s.potionPhase)||0));
-  spellPhase=Math.max(0,Math.min(3,Number(s.spellPhase)||0));\n   darkPhase=Math.max(0,Math.min(2,Number(s.darkPhase)||0));
+  spellPhase=Math.max(0,Math.min(3,Number(s.spellPhase)||0));
+   darkPhase=Math.max(0,Math.min(3,Number(s.darkPhase)||0));
   taskChecks=s.taskChecks&&typeof s.taskChecks==='object'?s.taskChecks:{};
   finalMissionFinished=!!s.finalMissionFinished;
   restoredNameDraft=typeof s.nameDraft==='string'?s.nameDraft:names.join('\\n');
@@ -1556,7 +1557,8 @@ function speakHat(text,onEnd){if(!('speechSynthesis' in window)){if(onEnd)setTim
 function summon(i){if(summoned[i])return;const id=$('house'+i).value;if(!id){alert('Nejprve dítěti předem vyberte kolej.');return}assignedHouses[i]=id;summoned[i]=true;$('house'+i).disabled=true;const line=sortingThoughts[Math.floor(Math.random()*sortingThoughts.length)];const result=$('result'+i);result.innerHTML='<div class="reveal"><p style="font-size:20px">🎩 '+escapeHtml(names[i])+'…</p><p class="notice">'+escapeHtml(line)+'</p><p class="voice-status">Moudrý klobouk přemýšlí…</p></div>';speakHat(line,()=>setTimeout(()=>reveal(i),1000));saveGameState();syncTv()}
 function reveal(i){const id=assignedHouses[i]||$('house'+i)?.value;if(!summoned[i]||!id)return;revealed[i]=id;const h=houses.find(x=>x.id===id);$('result'+i).innerHTML='<div class="reveal">'+crest(h)+'<h3>'+escapeHtml(names[i])+'!</h3><p>Vítej v koleji <b>'+h.name+'</b>!</p><span class="sparkles">✦ ✧ ✦</span></div>';speakHat(names[i]+'! Vítej v koleji '+h.name+'!');saveGameState();syncTv();if(tvChannel)tvChannel.postMessage({type:'highlight',houseId:h.id})}
 function advancePotionPhase(){if(current!==1||potionPhase>=2)return;potionPhase++;saveGameState();showChapter(1)}
-function advanceSpellPhase(){if(current!==2||spellPhase>=3)return;spellPhase++;saveGameState();showChapter(2)}\nfunction advanceDarkPhase(){if(current!==3||darkPhase>=3)return;darkPhase++;saveGameState();showChapter(3)}
+function advanceSpellPhase(){if(current!==2||spellPhase>=3)return;spellPhase++;saveGameState();showChapter(2)}
+function advanceDarkPhase(){if(current!==3||darkPhase>=3)return;darkPhase++;saveGameState();showChapter(3)}
 function complete(i){if(i>0&&!unlocked(i))return;if(i===0){if(!names.length){alert('Nejprve vložte a uložte jména dětí.');return}if(names.some((n,k)=>!revealed[k])){alert('Nejprve přiřaďte každému dítěti kolej a odhalte její erb u všech dětí.');return}}else if(i===1){if(potionPhase!==2)return}else if(i===2){if(spellPhase!==3)return}else if(i===3){if(darkPhase!==3)return}else{let checks=[...document.querySelectorAll('#stage .task-check')];if(checks.some(x=>!x.checked)){alert('Ještě nejsou splněny všechny části této hodiny.');return}}done[i]=true;saveGameState();renderChapters();if(i<chapters.length-1){showChapter(i+1);$('chapterMessage').textContent='✦ Výborně! Hodina je dokončena. Pokračujeme dál.';}else{showFinale();}}
 /* Klávesové šipky fungují pouze v ovládacím okně notebooku. */
 if(new URLSearchParams(location.search).get('tv')!=='1'){
