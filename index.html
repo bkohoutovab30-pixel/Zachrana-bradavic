@@ -1387,6 +1387,69 @@ body.tv-mode #tvStage .scene-art .spell-hero{
  body.tv-mode #tvStage .scene-art .spell-hero{max-height:calc(24vh - 19px)!important}
 }
 
+
+/* OPRAVA: hlavní ilustrace zůstávají uvnitř pevného rámečku. */
+#stage .scene-art:has(> .hat-image),
+#stage .scene-art:has(> .potion-hero),
+#stage .scene-art:has(> .spell-hero){
+  height:clamp(230px,48vh,500px)!important;
+  min-height:0!important;
+  max-height:48vh!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+#stage .scene-art:has(> img) > img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  margin:0 auto!important;
+}
+body.tv-mode #tvStage .scene-art:has(> .hat-image){
+  height:calc(min(36vh,38vw) - 19px)!important;
+  max-height:calc(min(36vh,38vw) - 19px)!important;
+}
+body.tv-mode #tvStage .scene-art:has(> .potion-hero){
+  height:calc(40vh - 19px)!important;
+  max-height:calc(40vh - 19px)!important;
+}
+body.tv-mode #tvStage .scene-art:has(> .spell-hero){
+  height:calc(29vh - 19px)!important;
+  max-height:calc(29vh - 19px)!important;
+}
+body.tv-mode #tvStage .scene-art:has(> img){
+  min-height:0!important;
+  padding:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+}
+body.tv-mode #tvStage .scene-art:has(> img) > img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+@media(max-height:650px){
+  #stage .scene-art:has(> img){height:42vh!important}
+  body.tv-mode #tvStage .scene-art:has(> .potion-hero){height:calc(34vh - 19px)!important}
+  body.tv-mode #tvStage .scene-art:has(> .spell-hero){height:calc(24vh - 19px)!important}
+}
+
 </style>
 </head>
 <body>
