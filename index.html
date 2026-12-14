@@ -1780,6 +1780,26 @@ body:not(.tv-mode) #stage .crest{display:none!important}
 
 /* V ovládání nezobrazovat jednotlivé výsledky rozřazení – seznam dětí zůstane kompaktní. */
 #sorting .roster-row > div[id^="result"]{display:none!important}
+
+/* PÁTÁ HODINA – starověké runy ve stejném rozvržení jako předchozí zkoušky. */
+.rune-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.5vw,16px);max-width:1000px;margin:clamp(14px,2.5vh,26px) auto;width:100%}
+.rune-step{min-width:0;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:clamp(12px,1.6vw,20px);border:2px solid #806846;border-radius:3px;background:linear-gradient(145deg,#39352d,#171a18);box-shadow:inset 0 0 22px #0009,0 0 18px #c9a45f22}
+.rune-symbol{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 10px;border:2px double #c9a45f;background:radial-gradient(circle,#51432f,#171a18);color:#e8cf91;font-size:34px}
+.rune-step b{color:#e3c783;font-size:clamp(16px,1.7vw,21px);line-height:1.25}
+.rune-step p{flex:1;color:#d4c8b3;font-size:clamp(14px,1.25vw,17px);margin:9px 0}
+.rune-spell{max-width:760px;margin:22px auto 10px;padding:18px;text-align:center;border:3px double #c9a45f;background:radial-gradient(ellipse at 50% 0%,#5b4b34,#20231f 75%);box-shadow:inset 0 0 24px #c9a45f22,0 8px 22px #0007}
+.rune-spell strong{display:block;color:#f0d99f;font-size:clamp(24px,4vw,42px);letter-spacing:.12em;text-shadow:0 0 18px #e8c87955}
+#stage .rune-step .task-check-label{margin-top:auto!important}
+body.tv-mode #tvStage .rune-steps{gap:clamp(8px,1.5vw,16px);max-width:1100px;margin:clamp(12px,2.5vh,24px) auto}
+body.tv-mode #tvStage .rune-step{aspect-ratio:1/1;min-height:0;justify-content:center;padding:clamp(10px,2vw,24px)}
+body.tv-mode #tvStage .rune-step p,
+body.tv-mode #tvStage .rune-step .task-check-label{display:none!important}
+body.tv-mode #tvStage .rune-step .rune-symbol{width:clamp(42px,7vh,76px);height:clamp(42px,7vh,76px);font-size:clamp(28px,5vh,52px)}
+body.tv-mode #tvStage .rune-step b{font-size:clamp(16px,2.2vw,27px);line-height:1.25}
+body.tv-mode #tvStage .rune-spell{margin:clamp(8px,1.5vh,16px) auto;padding:clamp(10px,1.8vh,18px)}
+@media(max-width:700px){.rune-steps{gap:6px}.rune-step{padding:9px 6px;min-height:190px}.rune-step p{font-size:13px}}
+@media(max-height:650px){body.tv-mode #tvStage .rune-step .rune-symbol{width:38px;height:38px;font-size:28px}}
+
 </style>
 </head>
 <body>
@@ -1978,7 +1998,7 @@ if(i===3){
 const darkSteps=tasks[i];
 html+='<h3>Tři zkoušky v Zapovězeném lese</h3><div class="dark-steps">'+darkSteps.map((step,index)=>'<div class="dark-step task-card '+((taskChecks[3]||[])[index]?'completed':'')+'"><b>'+step[0]+'</b><p>'+step[1]+'</p><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><div class="toolbar"><button onclick="complete(3)">Dokončit hodinu a pokračovat</button></div>';
 }
-if(i===4){html+='<h3>Runy a závěrečné zaklínadlo</h3>'+tasks[i].map(t=>'<div class="task"><b>'+t[0]+'</b><p>'+t[1]+'</p><label><input type="checkbox" class="task-check"> Splněno</label></div>').join('')}
+if(i===4){html+='<h3>Tři zkoušky starověkých run</h3><div class="rune-steps">'+tasks[i].map((step,index)=>'<div class="rune-step task-card '+((taskChecks[4]||[])[index]?'completed':'')+'"><div class="rune-symbol">'+['ᚱ','ᛟ','ᚨ'][index]+'</div><b>'+step[0]+'</b><p>'+step[1]+'</p><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><div class="rune-spell"><div class="scene-caption">Zaklínadlo, které zachrání Bradavice</div><strong>SPOJME SÍLY SPOLU</strong></div>'}
 if(i!==3||darkPhase===3){html+='<div class="toolbar"><span class="notice">'+(done[i]?'Tuto hodinu už máte absolvovanou.':'Po splnění všech úkolů pokračujte do další hodiny.')+'</span><button onclick="complete('+i+')" '+(done[i]?'disabled':'')+'>'+(i===0?'Dokončit rozřazení':'Dokončit hodinu a pokračovat')+'</button></div>';}html+='<div class="control-navigation"><button class="secondary" onclick="navigateStep(-1)" '+(i===0?'disabled':'')+'>← Zpět</button><button class="secondary" onclick="navigateStep(1)" '+(i===chapters.length-1?'disabled':'')+'>Vpřed →</button><button class="ghost" onclick="restartGame()">↻ Hrát od začátku</button></div><div id="chapterMessage" class="notice"></div>';$('stage').innerHTML=html;if(i===0&&names.length)renderSorting();restoreTaskChecks();saveGameState();syncTv()}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function saveNames(){const rows=$('names').value.split('\n').map(x=>x.trim()).filter(Boolean);names=[];vocativeNames=[];rows.forEach(row=>{const parts=row.split(/\s*[-–—]\s*/);names.push(parts[0].trim());vocativeNames.push((parts[1]||parts[0]).trim())});revealed={};summoned={};Object.keys(assignedHouses).forEach(k=>delete assignedHouses[k]);renderSorting();saveGameState()}
