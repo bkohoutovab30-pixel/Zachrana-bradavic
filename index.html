@@ -2158,7 +2158,8 @@ function syncTv(){
   if(!tvChannel)return;
   const stage=$('stage');
   if(!stage)return;
-  tvChannel.postMessage({type:'screen',html:stage.innerHTML,title:chapters[current]?.title||'Záchrana Bradavic',progress:done.filter(Boolean).length});
+  const runeTable=stage.querySelector('#runeReferenceTable');
+  tvChannel.postMessage({type:'screen',html:stage.innerHTML,title:chapters[current]?.title||'Záchrana Bradavic',progress:done.filter(Boolean).length,runeTableOpen:!!runeTable&&!runeTable.classList.contains('hidden')});
 }
 /* Ovládací okno odešle aktuální obsah také tehdy, když se TV připojí později. */
 if(tvChannel && new URLSearchParams(location.search).get('tv')!=='1'){
@@ -2233,7 +2234,7 @@ function initTvScreen(){
       const runeTarget=target.querySelector('#runeReferenceTable');
       const runeControls=target.querySelector('.rune-reference-controls');
       if(runeSource&&runeTarget&&runeControls){
-        const tableIsOpen=!runeSource.classList.contains('hidden');
+        const tableIsOpen=data.runeTableOpen===true;
         target.classList.toggle('rune-table-open',tableIsOpen);
         runeTarget.classList.toggle('hidden',!tableIsOpen);
         runeTarget.style.setProperty('display',tableIsOpen?'block':'none','important');
