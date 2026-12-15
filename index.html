@@ -1926,6 +1926,42 @@ body.tv-mode #tvStage .scene-art.chapter-scene{
   #tvStage .scene-art.chapter-scene{height:clamp(105px,20vh,170px);max-height:22vh;margin:6px auto 10px}
 }
 
+
+/* Tři čtvercové obrázkové karty pro hodinu lektvarů – stejné rozvržení jako u kouzel. */
+#stage .potion-steps:not(.spell-steps){
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.5vw,16px);
+ width:min(100%,1000px);margin:clamp(12px,2vh,22px) auto;
+}
+#stage .potion-steps:not(.spell-steps) .potion-step{
+ position:relative!important;display:block!important;aspect-ratio:1/1!important;min-height:0!important;
+ padding:0!important;margin:0!important;overflow:hidden!important;opacity:.72;
+ border:2px solid #806846!important;background:#171a18!important;
+}
+#stage .potion-card-image{
+ display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+ object-fit:cover!important;object-position:center!important;margin:0!important;
+}
+#stage .potion-step b{
+ position:absolute!important;left:0;right:0;bottom:0;padding:clamp(8px,1.2vw,14px) 5px!important;
+ margin:0!important;text-align:center!important;font-size:clamp(13px,1.6vw,19px)!important;
+ line-height:1.2!important;color:#ffe6ae!important;background:linear-gradient(transparent,#090d15ed 35%)!important;
+}
+#stage .potion-step p{display:none!important}
+#stage .potion-step .task-check-label{
+ position:absolute!important;left:0;right:0;bottom:0;margin:0!important;
+ padding:7px 3px!important;background:#090d15dd!important;font-size:13px!important;
+}
+#stage .potion-step:has(.task-check-label) b{bottom:34px!important}
+#stage .potion-step:has(.task-check:checked){opacity:1!important;border-color:#e8c879!important}
+body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step{padding:0!important;opacity:1!important}
+body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step b{bottom:0!important;font-size:clamp(16px,2.2vw,27px)!important}
+body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step p{display:none!important}
+@media(max-width:700px){
+ #stage .potion-steps:not(.spell-steps){gap:6px!important}
+ #stage .potion-steps:not(.spell-steps) .potion-step b{font-size:12px!important;padding:7px 2px!important}
+ #stage .potion-step .task-check-label{font-size:11px!important;padding:5px 1px!important}
+}
+
 </style>
 </head>
 <body>
@@ -2168,7 +2204,7 @@ const potionSteps=[
 {title:'Rozluštění receptu',text:'Dejte všechny indicie dohromady. Vyberte správné ingredience a zjistěte správný poměr a pořadí.'},
 {title:'Míchání lektvaru',text:'Podle odhaleného receptu odměřte ingredience a společně připravte kouzelný nápoj.'}
 ];
-html+='<h3>Výprava za ztraceným receptem</h3><div class="potion-steps">'+potionSteps.map((step,index)=>'<div class="potion-step task-card '+((taskChecks[1]||[])[index]?'completed':'')+'"><b>'+step.title+'</b><p>'+step.text+'</p><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><p class="notice potion-safety">Bezpečnost: lektvar se neochutnává. Míchání probíhá pod dohledem dospělého a závěrečnou reakci připraví dospělý.</p>';
+html+='<h3>Výprava za ztraceným receptem</h3><div class="potion-steps">'+potionSteps.map((step,index)=>'<div class="potion-step task-card '+((taskChecks[1]||[])[index]?'completed':'')+'"><img class="potion-card-image" src="'+['./lektvary/hled%C3%A1n%C3%AD_pergamenu.png','./lektvary/rozlu%C5%A1t%C4%9Bn%C3%AD_receptu.png','./lektvary/m%C3%ADch%C3%A1n%C3%AD_lektvaru.png'][index]+'" alt="'+step.title+'"><b>'+step.title+'</b><p>'+step.text+'</p><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><p class="notice potion-safety">Bezpečnost: lektvar se neochutnává. Míchání probíhá pod dohledem dospělého a závěrečnou reakci připraví dospělý.</p>';
 }
 if(i===2){
 const spellSteps=[
