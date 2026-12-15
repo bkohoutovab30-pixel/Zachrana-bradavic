@@ -1960,6 +1960,50 @@ const runeCipher=[
 {position:11,rune:'ᛁ',letter:'I'},{position:12,rune:'ᛃ',letter:'C'},{position:13,rune:'ᛇ',letter:'H'},{position:14,rune:'ᛈ',letter:'N'},{position:15,rune:'ᛉ',letter:'I'},
 {position:16,rune:'ᛊ',letter:'S'},{position:17,rune:'ᛏ',letter:'P'},{position:18,rune:'ᛒ',letter:'O'},{position:19,rune:'ᛖ',letter:'L'},{position:20,rune:'ᛗ',letter:'U'}
 ];
+const runeAlphabet=[
+{letter:"A",rune:"ᚠ"},
+{letter:"Á",rune:"ᚡ"},
+{letter:"B",rune:"ᚢ"},
+{letter:"C",rune:"ᚣ"},
+{letter:"Č",rune:"ᚤ"},
+{letter:"D",rune:"ᚥ"},
+{letter:"Ď",rune:"ᚦ"},
+{letter:"E",rune:"ᚧ"},
+{letter:"É",rune:"ᚨ"},
+{letter:"Ě",rune:"ᚩ"},
+{letter:"F",rune:"ᚪ"},
+{letter:"G",rune:"ᚫ"},
+{letter:"H",rune:"ᚬ"},
+{letter:"CH",rune:"ᚭ"},
+{letter:"I",rune:"ᚮ"},
+{letter:"Í",rune:"ᚯ"},
+{letter:"J",rune:"ᚰ"},
+{letter:"K",rune:"ᚱ"},
+{letter:"L",rune:"ᚲ"},
+{letter:"M",rune:"ᚳ"},
+{letter:"N",rune:"ᚴ"},
+{letter:"Ň",rune:"ᚵ"},
+{letter:"O",rune:"ᚶ"},
+{letter:"Ó",rune:"ᚷ"},
+{letter:"P",rune:"ᚸ"},
+{letter:"Q",rune:"ᚹ"},
+{letter:"R",rune:"ᚺ"},
+{letter:"Ř",rune:"ᚻ"},
+{letter:"S",rune:"ᚼ"},
+{letter:"Š",rune:"ᚽ"},
+{letter:"T",rune:"ᚾ"},
+{letter:"Ť",rune:"ᚿ"},
+{letter:"U",rune:"ᛀ"},
+{letter:"Ú",rune:"ᛁ"},
+{letter:"Ů",rune:"ᛂ"},
+{letter:"V",rune:"ᛃ"},
+{letter:"W",rune:"ᛄ"},
+{letter:"X",rune:"ᛅ"},
+{letter:"Y",rune:"ᛆ"},
+{letter:"Ý",rune:"ᛇ"},
+{letter:"Z",rune:"ᛈ"},
+{letter:"Ž",rune:"ᛉ"}
+];
 function toggleRuneTable(){
  const table=$('runeReferenceTable');
  if(!table)return;
@@ -2078,7 +2122,7 @@ if(i===3){
 const darkSteps=tasks[i];
 html+='<h3>Tři zkoušky v Zapovězeném lese</h3><div class="dark-steps">'+darkSteps.map((step,index)=>'<div class="dark-step task-card '+((taskChecks[3]||[])[index]?'completed':'')+'"><b>'+step[0]+'</b><p>'+step[1]+'</p><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><div class="toolbar"><button onclick="complete(3)">Dokončit hodinu a pokračovat</button></div>';
 }
-if(i===4){html+='<h3>Tři zkoušky starověkých run</h3><div class="rune-steps">'+tasks[i].map((step,index)=>'<div class="rune-step task-card '+((taskChecks[4]||[])[index]?'completed':'')+'"><div class="rune-symbol">'+['ᚱ','ᛟ','ᚨ'][index]+'</div><b>'+step[0]+'</b><p>'+step[1]+'</p><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><div class="rune-spell"><div class="scene-caption">Zaklínadlo, které zachrání Bradavice</div><strong>SPOJME SE VŠICHNI SPOLU</strong></div><div class="rune-reference-controls"><button class="secondary" onclick="toggleRuneTable()">Zobrazit tabulku starověkých run</button><div id="runeReferenceTable" class="rune-reference-table hidden"><h3>Překladová tabulka starověkých run</h3><p class="notice">Podle čísla určete pořadí runy a přečtěte odpovídající písmeno. Mezery mezi slovy doplňte podle zaklínadla.</p><table><thead><tr><th>Pořadí</th><th>Runa</th><th>Písmeno</th></tr></thead><tbody>'+runeCipher.map(row=>'<tr><td>'+row.position+'</td><td class="rune-table-symbol">'+row.rune+'</td><td><b>'+row.letter+'</b></td></tr>').join('')+'</tbody></table><button class="ghost" onclick="toggleRuneTable()">Skrýt tabulku</button></div></div>'}
+if(i===4){html+='<h3>Tři zkoušky starověkých run</h3><div class="rune-steps">'+tasks[i].map((step,index)=>'<div class="rune-step task-card '+((taskChecks[4]||[])[index]?'completed':'')+'"><div class="rune-symbol">'+['ᚱ','ᛟ','ᚨ'][index]+'</div><b>'+step[0]+'</b><p>'+step[1]+'</p><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><div class="rune-spell"><div class="scene-caption">Zaklínadlo, které zachrání Bradavice</div><strong>SPOJME SE VŠICHNI SPOLU</strong></div><div class="rune-reference-controls"><button class="secondary" onclick="toggleRuneTable()">Zobrazit tabulku starověkých run</button><div id="runeReferenceTable" class="rune-reference-table hidden"><h3>Překladová tabulka starověkých run</h3><p class="notice">Podle čísla určete pořadí runy a přečtěte odpovídající písmeno. Mezery mezi slovy doplňte podle zaklínadla.</p><table><thead><tr><th>Písmeno</th><th>Runa</th></tr></thead><tbody>'+runeAlphabet.map(row=>'<tr><td><b>'+row.letter+'</b></td><td class="rune-table-symbol">'+row.rune+'</td></tr>').join('')+'</tbody></table><button class="ghost" onclick="toggleRuneTable()">Skrýt tabulku</button></div></div>'}
 if(i!==3||darkPhase===3){html+='<div class="toolbar"><span class="notice">'+(done[i]?'Tuto hodinu už máte absolvovanou.':'Po splnění všech úkolů pokračujte do další hodiny.')+'</span><button onclick="complete('+i+')" '+(done[i]?'disabled':'')+'>'+(i===0?'Dokončit rozřazení':'Dokončit hodinu a pokračovat')+'</button></div>';}html+='<div class="control-navigation"><button class="secondary" onclick="navigateStep(-1)" '+(i===0?'disabled':'')+'>← Zpět</button><button class="secondary" onclick="navigateStep(1)" '+(i===chapters.length-1?'disabled':'')+'>Vpřed →</button><button class="ghost" onclick="restartGame()">↻ Hrát od začátku</button></div><div id="chapterMessage" class="notice"></div>';$('stage').innerHTML=html;if(i===0&&names.length)renderSorting();restoreTaskChecks();saveGameState();syncTv()}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function saveNames(){const rows=$('names').value.split('\n').map(x=>x.trim()).filter(Boolean);names=[];vocativeNames=[];rows.forEach(row=>{const parts=row.split(/\s*[-–—]\s*/);names.push(parts[0].trim());vocativeNames.push((parts[1]||parts[0]).trim())});revealed={};summoned={};Object.keys(assignedHouses).forEach(k=>delete assignedHouses[k]);renderSorting();saveGameState()}
