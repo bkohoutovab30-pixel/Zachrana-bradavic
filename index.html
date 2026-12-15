@@ -1814,19 +1814,43 @@ body.tv-mode #tvStage .rune-spell{margin:clamp(8px,1.5vh,16px) auto;padding:clam
 body.tv-mode #tvStage .rune-reference-controls{display:block!important;max-width:1180px;width:100%;margin:8px auto 0}
 body.tv-mode #tvStage .rune-reference-controls > button,
 body.tv-mode #tvStage .rune-reference-table > button{display:none!important}
-body.tv-mode #tvStage .rune-reference-table{display:block!important;box-sizing:border-box;width:100%;max-width:1400px;margin:8px auto 0;padding:14px 18px}
-body.tv-mode #tvStage .rune-reference-table h3{font-size:clamp(22px,2.6vw,34px);margin:0 0 7px}
-body.tv-mode #tvStage .rune-reference-table p{font-size:clamp(14px,1.45vw,19px);margin:5px 0 9px}
-body.tv-mode #tvStage .rune-reference-table table{display:block;width:100%;margin:7px auto}
+body.tv-mode #tvStage .rune-reference-table{display:block!important;box-sizing:border-box;width:100%;max-width:1500px;margin:6px auto 0;padding:12px 16px}
+body.tv-mode #tvStage .rune-reference-table h3{font-size:clamp(23px,2.8vw,38px);margin:0 0 5px}
+body.tv-mode #tvStage .rune-reference-table p{font-size:clamp(13px,1.35vw,18px);margin:3px 0 6px}
+body.tv-mode #tvStage .rune-reference-table table{display:block;width:100%;margin:4px auto}
 body.tv-mode #tvStage .rune-reference-table thead{display:none}
-body.tv-mode #tvStage .rune-reference-table tbody{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 12px}
-body.tv-mode #tvStage .rune-reference-table tr{display:grid;grid-template-columns:.65fr 1fr .8fr;align-items:center;border:1px solid #a88b5d88;border-radius:5px;background:#ffffff0b}
-body.tv-mode #tvStage .rune-reference-table td{padding:10px 11px;font-size:clamp(17px,2vw,25px);border:0}
-body.tv-mode #tvStage .rune-reference-table .rune-table-symbol{font-size:clamp(34px,3.5vw,46px)}
+body.tv-mode #tvStage .rune-reference-table tbody{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 10px}
+body.tv-mode #tvStage .rune-reference-table tr{display:grid;grid-template-columns:.65fr 1fr .8fr;align-items:center;min-height:0;border:1px solid #a88b5d99;border-radius:5px;background:#ffffff0b}
+body.tv-mode #tvStage .rune-reference-table td{padding:8px 9px;font-size:clamp(19px,2.1vw,27px);line-height:1.05;border:0}
+body.tv-mode #tvStage .rune-reference-table .rune-table-symbol{font-size:clamp(38px,4vw,54px);line-height:1.05}
 body.tv-mode #tvStage.rune-table-open .rune-spell{display:none!important}
 body.tv-mode #tvStage.rune-table-open .rune-steps{display:none!important}
 body.tv-mode #tvStage .rune-reference-table.hidden{display:none!important}
 @media(max-width:520px){.rune-reference-table{padding:10px}.rune-reference-table th,.rune-reference-table td{padding:5px 8px}}
+
+
+/* TV rozvržení reaguje na skutečnou výšku i šířku obrazovky. */
+body.tv-mode main{box-sizing:border-box;min-height:0;padding:8px 2vw 12px}
+body.tv-mode #tvStage{width:100%;max-width:1600px;min-width:0}
+body.tv-mode #tvStage>.panel{box-sizing:border-box;max-width:100%;max-height:calc(100dvh - 112px);overflow:auto}
+body.tv-mode #tvStage .rune-reference-controls{max-width:1500px}
+@media(max-height:850px){
+ body.tv-mode #tvStage .rune-reference-table{padding:8px 12px}
+ body.tv-mode #tvStage .rune-reference-table h3{font-size:clamp(21px,2.4vw,32px);margin-bottom:3px}
+ body.tv-mode #tvStage .rune-reference-table p{font-size:clamp(12px,1.2vw,16px);margin:2px 0 4px}
+ body.tv-mode #tvStage .rune-reference-table tbody{gap:4px 8px}
+ body.tv-mode #tvStage .rune-reference-table td{padding:5px 7px}
+ body.tv-mode #tvStage .rune-reference-table .rune-table-symbol{font-size:clamp(34px,3.5vw,47px)}
+}
+@media(max-height:700px){
+ body.tv-mode #tvStage>.panel{max-height:calc(100dvh - 90px);padding:10px!important}
+ body.tv-mode #tvStage .rune-reference-table tbody{gap:3px 6px}
+ body.tv-mode #tvStage .rune-reference-table td{padding:3px 5px;font-size:clamp(16px,1.8vw,22px)}
+ body.tv-mode #tvStage .rune-reference-table .rune-table-symbol{font-size:clamp(30px,3vw,40px)}
+}
+@media(max-width:900px){
+ body.tv-mode #tvStage .rune-reference-table tbody{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 
 /* Ovládací obrazovka Hodiny temných věd – tři stejné čtverce v jedné řadě. */
 body:not(.tv-mode) #stage .dark-steps{
