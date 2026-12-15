@@ -2335,11 +2335,16 @@ function initTvScreen(){
        const houseList=panel?.querySelector('.house-list');
        const sourceMarkup=document.createElement('div');
        sourceMarkup.innerHTML=String(data.html||'');
-       const sourceHatScene=sourceMarkup.querySelector('.hat-scene');
-       const hatScene=sourceHatScene ? sourceHatScene.cloneNode(true) : null;
        if(panel&&houseList){
-         /* Use the exact hat image element and source from the operator screen markup. */
-         panel.replaceChildren(...(hatScene?[hatScene]:[]),houseList);
+         /* The original main illustration (the Sorting Hat) is the background of the entire TV panel, behind all four house crests. */
+         panel.replaceChildren(houseList);
+         if(data.title==='Moudrý klobouk'){
+           panel.style.setProperty('background-image',"linear-gradient(rgba(8,12,18,.48),rgba(8,12,18,.62)),url('./moudr%C3%BD%20klobouk.png')",'important');
+           panel.style.setProperty('background-size','cover','important');
+           panel.style.setProperty('background-position','center 42%','important');
+           panel.style.setProperty('background-repeat','no-repeat','important');
+           panel.style.setProperty('border-color','#d5b879','important');
+         }
          panel.style.setProperty('display','flex','important');
          panel.style.setProperty('flex-direction','column','important');
          panel.style.setProperty('align-items','center','important');
@@ -2350,19 +2355,6 @@ function initTvScreen(){
          panel.style.setProperty('width','100%','important');
          panel.style.setProperty('padding','8px 18px 14px','important');
          panel.style.setProperty('overflow','visible','important');
-         if(hatScene){
-           hatScene.style.setProperty('width','min(100%,760px)','important');
-           hatScene.style.setProperty('max-width','760px','important');
-           hatScene.style.setProperty('margin','0 auto 4px','important');
-           hatScene.style.setProperty('padding','4px','important');
-           const hatImage=hatScene.querySelector('.hat-image');
-           if(hatImage){
-             hatImage.style.setProperty('width','100%','important');
-             hatImage.style.setProperty('max-height','calc(min(36vh, 38vw) - 19px)','important');
-             hatImage.style.setProperty('height','auto','important');
-             hatImage.style.setProperty('object-fit','contain','important');
-           }
-         }
          houseList.style.setProperty('margin','4px auto 8px','important');
          panel.querySelectorAll('.house-card').forEach(card=>{
            card.style.position='relative';
