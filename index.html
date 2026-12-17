@@ -2379,9 +2379,9 @@ function initTvScreen(){
       const isPotionTv=data.title==='Hodina lektvarů';
       if(isPotionTv){
         /* Na TV zůstanou v hnědém panelu pouze tři obrázkové karty. */
-        tvHtml=tvHtml.replace(/<h3>[^<]*<\\/h3>/g,'');
-        tvHtml=tvHtml.replace(/<p class="notice potion-safety">[\\s\\S]*?<\\/p>/g,'');
-        tvHtml=tvHtml.replace(/<hr\\b[^>]*>/gi,'');
+        tvHtml=tvHtml.replace(/<h3>[^<]*<\/h3>/g,'');
+        tvHtml=tvHtml.replace(/<p class="notice potion-safety">[\\s\\S]*?<\/p>/g,'');
+        tvHtml=tvHtml.replace(/<hr\b[^>]*>/gi,'');
       }
       tvHtml=tvHtml.replace('class="house-list"','class="house-list" style="display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;width:100%!important;max-width:1120px!important;gap:clamp(8px,1.5vw,20px)!important;margin:12px auto!important"');
       tvHtml=tvHtml.replace(/class="house-card"/g,'class="house-card" style="min-width:0!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:clamp(4px,1vw,10px)!important"');
