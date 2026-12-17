@@ -2044,6 +2044,19 @@ body.tv-mode #tvStage .potion-tv-panel::after{
 body.tv-mode #tvStage .potion-tv-panel{
  border-image:none!important;outline:0!important;box-shadow:0 22px 55px #000b!important;
 }
+
+/* TV lektvary: odstranit linku přímo pod každou fotografií; rámeček karty zůstává. */
+body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step .potion-card-image{
+ border:0!important;border-bottom:0!important;outline:0!important;box-shadow:none!important;
+}
+body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step,
+body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step b{
+ outline:0!important;
+}
+body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step b::before,
+body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step b::after{
+ content:none!important;display:none!important;border:0!important;box-shadow:none!important;
+}
 </style>
 </head>
 <body>
