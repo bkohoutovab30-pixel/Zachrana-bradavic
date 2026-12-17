@@ -2035,6 +2035,15 @@ body.tv-mode #tvStage .control-navigation,
  background-size:100% 1px!important;
  background-position:center top!important;
 }
+
+/* TV lektvary: odstranit i dekorativní vnitřní rámeček panelu, který vytváří vodorovné linky. */
+body.tv-mode #tvStage .potion-tv-panel::before,
+body.tv-mode #tvStage .potion-tv-panel::after{
+ content:none!important;display:none!important;border:0!important;background:none!important;box-shadow:none!important;
+}
+body.tv-mode #tvStage .potion-tv-panel{
+ border-image:none!important;outline:0!important;box-shadow:0 22px 55px #000b!important;
+}
 </style>
 </head>
 <body>
@@ -2409,7 +2418,7 @@ function initTvScreen(){
       tvHtml=tvHtml.replace('class="house-list"','class="house-list" style="display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;width:100%!important;max-width:1120px!important;gap:clamp(8px,1.5vw,20px)!important;margin:12px auto!important"');
       tvHtml=tvHtml.replace(/class="house-card"/g,'class="house-card" style="min-width:0!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:clamp(4px,1vw,10px)!important"');
       tvHtml=tvHtml.replace(/class="crest"/g,'class="crest" style="display:block!important;width:min(100%,240px)!important;max-width:240px!important;height:auto!important;aspect-ratio:1/1!important;object-fit:contain!important;margin:0 auto!important"');
-      target.innerHTML=(isPotionTv?'':'<div class="kicker">Kapitola • '+escapeHtml(data.title||'Bradavice')+'</div><div class="progress-track"><div class="progress-fill" style="width:'+Math.max(0,Math.min(100,(data.progress||0)*20))+'%"></div></div>')+'<div class="panel">'+tvHtml+'</div>';
+      target.innerHTML=(isPotionTv?'':'<div class="kicker">Kapitola • '+escapeHtml(data.title||'Bradavice')+'</div><div class="progress-track"><div class="progress-fill" style="width:'+Math.max(0,Math.min(100,(data.progress||0)*20))+'%"></div></div>')+'<div class="panel'+(isPotionTv?' potion-tv-panel':'')+'">'+tvHtml+'</div>';
        /* TV sorting view: show only the four house crests, never the children's list. */
        const panel=target.querySelector('.panel');
        /* Běžné TV kapitoly: pevně omezit samotný hnědý rámeček,
