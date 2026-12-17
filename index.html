@@ -1968,6 +1968,25 @@ body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step p{display:non
   scrollbar-color:#9b8055 #211f1a;
  }
 }
+
+/* TV: hnědý rám nesmí zabírat celou obrazovku ani přesahovat její okraje. */
+body.tv-mode #tvStage{
+ width: min(92vw, 1320px) !important;
+ height: auto !important;
+ max-height: 84dvh !important;
+ flex: 0 1 auto !important;
+ margin: auto !important;
+ overflow: visible !important;
+}
+body.tv-mode #tvStage > .panel{
+ box-sizing: border-box !important;
+ width: 100% !important;
+ max-height: 84dvh !important;
+ height: auto !important;
+ margin: 0 auto !important;
+ padding: clamp(14px, 2vh, 22px) clamp(18px, 2.4vw, 34px) !important;
+ overflow-y: auto !important;
+}
 </style>
 </head>
 <body>
