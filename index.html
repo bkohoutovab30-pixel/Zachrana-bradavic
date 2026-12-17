@@ -1954,6 +1954,34 @@ body.tv-mode #tvStage .scene-art.chapter-scene{
 #stage .potion-step:has(.task-check-label) b{bottom:34px!important}
 #stage .potion-step:has(.task-check:checked){opacity:1!important;border-color:#e8c879!important}
 body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step{padding:0!important;opacity:1!important}
+
+/* TV: tři obrázky lektvarů musí zůstat skutečně čtvercové stejně jako na ovládací obrazovce. */
+body.tv-mode #tvStage .potion-steps:not(.spell-steps){
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ width:min(100%,1000px)!important;margin:clamp(10px,2vh,20px) auto!important;
+ gap:clamp(8px,1.5vw,16px)!important;
+}
+body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step{
+ position:relative!important;display:block!important;box-sizing:border-box!important;
+ width:100%!important;min-width:0!important;min-height:0!important;
+ aspect-ratio:1/1!important;height:auto!important;max-height:none!important;
+ padding:0!important;margin:0!important;overflow:hidden!important;
+ border:2px solid #806846!important;background:#171a18!important;
+}
+body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-card-image{
+ display:block!important;position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+ object-fit:cover!important;object-position:center!important;margin:0!important;
+}
+body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step b{
+ position:absolute!important;left:0!important;right:0!important;bottom:0!important;
+ padding:clamp(8px,1.2vw,14px) 5px!important;margin:0!important;
+ text-align:center!important;font-size:clamp(16px,2.2vw,27px)!important;
+ line-height:1.2!important;color:#ffe6ae!important;
+ background:linear-gradient(transparent,#090d15ed 35%)!important;
+}
+body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step .task-check-label{display:none!important}
+
 body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step b{bottom:0!important;font-size:clamp(16px,2.2vw,27px)!important}
 body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step p{display:none!important}
 @media(max-width:700px){
