@@ -1987,6 +1987,20 @@ body.tv-mode #tvStage > .panel{
  padding: clamp(14px, 2vh, 22px) clamp(18px, 2.4vw, 34px) !important;
  overflow-y: auto !important;
 }
+
+/* Dělicí čáry pod třemi úkoly: tři samostatné úseky, ne jedna dlouhá linka. */
+body.tv-mode #tvStage .control-navigation,
+#stage .control-navigation{
+ border-top:0!important;
+ padding-top:16px!important;
+ background-image:linear-gradient(90deg,
+  transparent 0%,transparent 3%,#a88b5d88 3%,#a88b5d88 30%,
+  transparent 30%,transparent 36%,#a88b5d88 36%,#a88b5d88 63%,
+  transparent 63%,transparent 69%,#a88b5d88 69%,#a88b5d88 96%,transparent 96%,transparent 100%);
+ background-repeat:no-repeat!important;
+ background-size:100% 1px!important;
+ background-position:center top!important;
+}
 </style>
 </head>
 <body>
@@ -2393,12 +2407,14 @@ function initTvScreen(){
          panel.style.setProperty('flex-direction','column','important');
          panel.style.setProperty('align-items','center','important');
          panel.style.setProperty('justify-content','center','important');
-         panel.style.setProperty('min-height','100dvh','important');
-         panel.style.setProperty('height','100dvh','important');
-         panel.style.setProperty('max-height','100dvh','important');
-         panel.style.setProperty('width','100%','important');
-         panel.style.setProperty('padding','8px 18px 14px','important');
-         panel.style.setProperty('overflow','visible','important');
+         panel.style.setProperty('box-sizing','border-box','important');
+         panel.style.setProperty('min-height','0','important');
+         panel.style.setProperty('height','auto','important');
+         panel.style.setProperty('max-height','76dvh','important');
+         panel.style.setProperty('width','min(84vw, 1180px)','important');
+         panel.style.setProperty('max-width','84vw','important');
+         panel.style.setProperty('padding','clamp(12px,1.5vh,18px) clamp(16px,2vw,28px)','important');
+         panel.style.setProperty('overflow','hidden','important');
          houseList.style.setProperty('margin','4px auto 8px','important');
          panel.querySelectorAll('.house-card').forEach(card=>{
            card.style.position='relative';
