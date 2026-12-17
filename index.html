@@ -1949,6 +1949,17 @@ body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step .task-check-l
 
 body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step b{bottom:0!important;font-size:clamp(16px,2.2vw,27px)!important}
 body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step p{display:none!important}
+/* TV lektvary: bez titulků a dělicích čar, pouze tři rámečky. */
+body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) h3,
+body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) hr,
+body.tv-mode #tvStage .potion-steps:not(.spell-steps),
+body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step,
+body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step *{
+ border-top:0!important;border-bottom:0!important;
+}
+body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .potion-steps{
+ margin:0 auto!important;padding:0!important;
+}
 @media(max-width:700px){
  #stage .potion-steps:not(.spell-steps){gap:6px!important}
  #stage .potion-steps:not(.spell-steps) .potion-step b{font-size:12px!important;padding:7px 2px!important}
@@ -2365,10 +2376,17 @@ function initTvScreen(){
       $('tvScreen').classList.remove('tv-welcome');
       /* TV gets its own inline crest layout; the operator HTML remains unchanged. */
       let tvHtml=String(data.html||'');
+      const isPotionTv=data.title==='Hodina lektvarů';
+      if(isPotionTv){
+        /* Na TV zůstanou v hnědém panelu pouze tři obrázkové karty. */
+        tvHtml=tvHtml.replace(/<h3>[^<]*<\\/h3>/g,'');
+        tvHtml=tvHtml.replace(/<p class="notice potion-safety">[\\s\\S]*?<\\/p>/g,'');
+        tvHtml=tvHtml.replace(/<hr\\b[^>]*>/gi,'');
+      }
       tvHtml=tvHtml.replace('class="house-list"','class="house-list" style="display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;width:100%!important;max-width:1120px!important;gap:clamp(8px,1.5vw,20px)!important;margin:12px auto!important"');
       tvHtml=tvHtml.replace(/class="house-card"/g,'class="house-card" style="min-width:0!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:clamp(4px,1vw,10px)!important"');
       tvHtml=tvHtml.replace(/class="crest"/g,'class="crest" style="display:block!important;width:min(100%,240px)!important;max-width:240px!important;height:auto!important;aspect-ratio:1/1!important;object-fit:contain!important;margin:0 auto!important"');
-      target.innerHTML='<div class="kicker">Kapitola • '+escapeHtml(data.title||'Bradavice')+'</div><div class="progress-track"><div class="progress-fill" style="width:'+Math.max(0,Math.min(100,(data.progress||0)*20))+'%"></div></div><div class="panel">'+tvHtml+'</div>';
+      target.innerHTML=(isPotionTv?'':'<div class="kicker">Kapitola • '+escapeHtml(data.title||'Bradavice')+'</div><div class="progress-track"><div class="progress-fill" style="width:'+Math.max(0,Math.min(100,(data.progress||0)*20))+'%"></div></div>')+'<div class="panel">'+tvHtml+'</div>';
        /* TV sorting view: show only the four house crests, never the children's list. */
        const panel=target.querySelector('.panel');
        /* Běžné TV kapitoly: pevně omezit samotný hnědý rámeček,
