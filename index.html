@@ -1957,6 +1957,29 @@ body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step,
 body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step *{
  border-top:0!important;border-bottom:0!important;
 }
+/* TV lektvary: definitivně odstranit horizontální oddělovače pod kartami. */
+body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .potion-steps::before,
+body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .potion-steps::after,
+body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .potion-step::before,
+body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .potion-step::after,
+body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .potion-step *::before,
+body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .potion-step *::after{
+ content:none!important;display:none!important;border:0!important;background:none!important;box-shadow:none!important;
+}
+body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .potion-steps{
+ border:0!important;outline:0!important;box-shadow:none!important;background:none!important;
+}
+body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .potion-step{
+ border:2px solid #806846!important;box-shadow:none!important;
+}
+body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .potion-step:not(:has(img)){
+ border:0!important;
+}
+body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) hr,
+body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .divider,
+body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .separator{
+ display:none!important;border:0!important;height:0!important;
+}
 body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .potion-steps{
  margin:0 auto!important;padding:0!important;
 }
