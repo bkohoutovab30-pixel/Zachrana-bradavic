@@ -2357,6 +2357,25 @@ function initTvScreen(){
       target.innerHTML='<div class="kicker">Kapitola • '+escapeHtml(data.title||'Bradavice')+'</div><div class="progress-track"><div class="progress-fill" style="width:'+Math.max(0,Math.min(100,(data.progress||0)*20))+'%"></div></div><div class="panel">'+tvHtml+'</div>';
        /* TV sorting view: show only the four house crests, never the children's list. */
        const panel=target.querySelector('.panel');
+       /* Běžné TV kapitoly: pevně omezit samotný hnědý rámeček,
+          ne jen jeho rodičovský kontejner. */
+       if(panel && data.title!=='Moudrý klobouk'){
+         target.style.setProperty('width','100%','important');
+         target.style.setProperty('height','100%','important');
+         target.style.setProperty('max-height','100%','important');
+         target.style.setProperty('align-items','center','important');
+         target.style.setProperty('justify-content','center','important');
+         panel.style.setProperty('box-sizing','border-box','important');
+         panel.style.setProperty('width','min(88vw, 1280px)','important');
+         panel.style.setProperty('max-width','88vw','important');
+         panel.style.setProperty('height','auto','important');
+         panel.style.setProperty('min-height','0','important');
+         panel.style.setProperty('max-height','78dvh','important');
+         panel.style.setProperty('margin','0 auto','important');
+         panel.style.setProperty('overflow-y','auto','important');
+         panel.style.setProperty('padding','clamp(12px,1.5vh,18px) clamp(16px,2vw,28px)','important');
+       }
+
        const houseList=panel?.querySelector('.house-list');
        const sourceMarkup=document.createElement('div');
        sourceMarkup.innerHTML=String(data.html||'');
