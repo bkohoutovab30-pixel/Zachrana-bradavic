@@ -1955,6 +1955,19 @@ body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step p{display:non
  #stage .potion-step .task-check-label{font-size:11px!important;padding:5px 1px!important}
 }
 
+
+/* Ovládací obrazovka: celý hnědý rám hodiny se vejde do výšky okna.
+   Při delším obsahu se posouvá obsah uvnitř rámu, nikoli celý rám pod obrazovku. */
+@media(min-width:621px){
+ body:not(.tv-mode) #stage{
+  box-sizing:border-box;
+  max-height:calc(100dvh - 90px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#9b8055 #211f1a;
+ }
+}
 </style>
 </head>
 <body>
