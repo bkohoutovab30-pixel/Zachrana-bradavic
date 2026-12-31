@@ -2212,6 +2212,18 @@ body.tv-mode #tvStage .rune-step b{bottom:0!important}
 #tvStage .finale-control .finale-artifact small{
  display:block!important;width:100%!important;text-align:center!important;
 }
+
+/* Sjednocené hradní pozadí všech úkolových karet – poslední přepis stylů. */
+#stage .task-card,
+#tvStage .task-card{
+ background:linear-gradient(rgba(8,13,22,.30),rgba(8,13,22,.62)),url("./bradavice-pozadi.png") center center / cover no-repeat!important;
+ background-color:#101827!important;
+ background-attachment:scroll!important;
+}
+#stage .task-card.completed,
+#tvStage .task-card.completed{
+ background:linear-gradient(rgba(8,13,22,.30),rgba(8,13,22,.62)),url("./bradavice-pozadi.png") center center / cover no-repeat!important;
+}
 </style>
 </head>
 <body>
