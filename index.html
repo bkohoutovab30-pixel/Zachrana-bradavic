@@ -2167,7 +2167,7 @@ body.tv-mode #tvStage .rune-step b{bottom:0!important}
 #stage .finale-control .finale-spell p{margin:10px 0 0;color:#fff0c9;font-size:clamp(17px,2vw,21px);font-style:italic}
 #stage .finale-control .control-navigation{justify-content:flex-start}
 @media(max-width:650px){#stage .finale-control{min-height:620px;margin:12px 0 24px}#stage .finale-control .finale-content{align-self:end;padding:26px 20px 34px}#stage .finale-control .finale-artifacts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
+\n/* Závěrečné karty dostanou skutečné obrázky z jednotlivých hodin. */\n#stage .finale-control .finale-artifact,#tvStage .finale-control .finale-artifact{overflow:hidden;min-height:150px;padding:8px;background:linear-gradient(145deg,#24231fef,#111923ed)}\n#stage .finale-control .finale-artifact img,#tvStage .finale-control .finale-artifact img{display:block;width:100%;height:105px;object-fit:cover;border:1px solid #a88b5d;margin:0 0 7px;filter:sepia(.12) contrast(1.05)}\n#stage .finale-control .finale-artifact b,#tvStage .finale-control .finale-artifact b{font-size:14px;line-height:1.25}\n@media(max-width:620px){#stage .finale-control .finale-artifact img,#tvStage .finale-control .finale-artifact img{height:88px}}\n</style>
 </head>
 <body>
 <header><div class="kicker">Starobylá škola čar a kouzel • Bradavice</div><div class="castle-mark" aria-hidden="true"><svg viewBox="0 0 1000 300" role="img" aria-label="Starobylý kamenný hrad s věžemi a hradbami">
@@ -2478,13 +2478,13 @@ function playAudio(keys){
 function showFinale(){
  if(!done.every(Boolean))return;
  saveGameState();
- $('stage').innerHTML='<div class="intro finale-control"><div class="finale-shade"></div><div class="finale-content"><div class="kicker">Poslední hodina • Společné vítězství</div><h2>Záchrana Bradavic</h2><p class="finale-lead">Všechny zkoušky jsou splněny. Nyní spojte získané artefakty a společně vyslovte zaklínadlo, které ochrání školu.</p><div class="finale-artifacts">'+chapters.map(c=>'<div class="finale-artifact"><b>'+c.artifact+'</b><small>Úkol splněn</small></div>').join('')+'</div><div class="welcome-audio"><button class="secondary intro-audio-btn" data-file="09 - konec hry.mp3" onclick="playIntroAudio(this.dataset.file,this)">▶ Přehrát závěrečné vítězství</button></div><div class="finale-spell"><div class="kicker">Společné závěrečné zaklínadlo</div><p>„Odvahou, důvtipem a přátelstvím — ať jsou Bradavice navždy chráněny!“</p></div><button class="finale-action" onclick="finishMission()">Pronést závěrečné kouzlo</button><div id="finalMessage" class="notice"></div><div class="control-navigation"><button class="secondary" onclick="showChapter(4)">← Zpět k runám</button><button class="ghost" onclick="restartGame()">↻ Hrát od začátku</button></div></div></div>';
+ $('stage').innerHTML='<div class="intro finale-control"><div class="finale-shade"></div><div class="finale-content"><div class="kicker">Poslední hodina • Společné vítězství</div><h2>Záchrana Bradavic</h2><p class="finale-lead">Všechny zkoušky jsou splněny. Nyní spojte získané artefakty a společně vyslovte zaklínadlo, které ochrání školu.</p><div class="finale-artifacts">'+chapters.map((c,i)=>'<div class="finale-artifact"><img src="'+['./moudr%C3%BD%20klobouk.png','./lektvary/hled%C3%A1n%C3%AD_pergamenu.png','./Wingardium%20Leviosa.png','./hodina%20temn%C3%BDch%20v%C4%9Bd/Tajemstvi%20lesn%C3%AD%20mlhy.png','./hodina%20starov%C4%9Bk%C3%BDch%20run/hled%C3%A1n%C3%AD.png'][i]+'" alt=""><b>'+c.artifact+'</b><small>Úkol splněn</small></div>').join('')+'</div><div class="welcome-audio"><button class="secondary intro-audio-btn" data-file="09 - konec hry.mp3" onclick="playIntroAudio(this.dataset.file,this)">▶ Přehrát závěrečné vítězství</button></div><div class="finale-spell"><div class="kicker">Společné závěrečné zaklínadlo</div><p>„Odvahou, důvtipem a přátelstvím — ať jsou Bradavice navždy chráněny!“</p></div><button class="finale-action" onclick="finishMission()">Pronést závěrečné kouzlo</button><div id="finalMessage" class="notice"></div><div class="control-navigation"><button class="secondary" onclick="showChapter(4)">← Zpět k runám</button><button class="ghost" onclick="restartGame()">↻ Hrát od začátku</button></div></div></div>';
 }
 function finishMission(){
  if(!done.every(Boolean))return;
  playAudio('finale');
  finalMissionFinished=true;
- $('finalMessage').innerHTML='<h2>Bradavice jsou zachráněny!</h2><p>Morvianova kletba byla zlomena. Díky vám je hrad opět v bezpečí.</p><div style="font-size:42px">🏰 ✨ 🪄</div>';
+ $('finalMessage').innerHTML='<h2>Bradavice jsou zachráněny!</h2><p>Morvianova kletba byla zlomena. Díky vám je hrad opět v bezpečí.</p>';
  saveGameState();syncTv();
 }
 function togglePresentation(){document.body.classList.toggle('presentation');if(!document.fullscreenElement){document.documentElement.requestFullscreen?.().catch(()=>{})}else{document.exitFullscreen?.()}}
