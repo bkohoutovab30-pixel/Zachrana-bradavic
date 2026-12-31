@@ -2152,6 +2152,21 @@ body.tv-mode #tvStage .rune-step b{bottom:0!important}
 #stage #finalMessage{margin:18px auto 0;padding:16px;border:1px solid #d5b879;border-radius:4px;background:radial-gradient(ellipse,#4a3a25,#141b29);font-size:18px}
 #stage #finalMessage h2{margin-bottom:8px}
 @media(max-width:620px){#stage .finale-artifacts{grid-template-columns:repeat(2,minmax(0,1fr))}#stage .finale-artifact{min-height:105px;padding:10px 6px}}
+
+/* Závěr používá stejné hradní pozadí jako úvodní obrazovka. */
+#stage .finale-control{position:relative;isolation:isolate;overflow:hidden;max-width:1200px;min-height:clamp(480px,65vw,720px);margin:22px auto 36px;padding:0;border:5px ridge #a88b5d;border-radius:4px;background:#10141a url("./bradavice-pozadi.png") center/cover no-repeat;box-shadow:0 24px 70px #000d,inset 0 0 0 5px #171817;text-align:left;}
+#stage .finale-control .finale-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090b0df0 0%,#101317d9 48%,#11151b77 100%),linear-gradient(0deg,#090b0ddd 0%,transparent 65%)}
+#stage .finale-control .finale-content{position:relative;z-index:1;max-width:850px;padding:clamp(28px,6vw,76px)}
+#stage .finale-control h2{font-size:clamp(36px,6vw,62px);line-height:1.04;color:#f5e5c4;text-shadow:0 4px 20px #000;margin:14px 0}
+#stage .finale-control .finale-lead{max-width:720px;margin:0 0 22px;color:#f0e5d1;text-shadow:0 2px 8px #000}
+#stage .finale-control .finale-artifacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:22px 0;max-width:850px}
+#stage .finale-control .finale-artifact{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:92px;padding:14px 10px;border:1px solid #a88b5d;border-radius:3px;background:#111923d9;box-shadow:inset 0 0 18px #0008;text-align:center}
+#stage .finale-control .finale-artifact b{color:#f0d99f;font-size:15px}
+#stage .finale-control .finale-artifact small{color:#d5c7a8;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+#stage .finale-control .finale-spell{max-width:720px;margin:18px 0 22px;padding:18px 20px;border:1px solid #a88b5d;border-left:3px solid #e8c879;background:#0b1424dd;box-shadow:inset 0 1px #fff1}
+#stage .finale-control .finale-spell p{margin:10px 0 0;color:#fff0c9;font-size:clamp(17px,2vw,21px);font-style:italic}
+#stage .finale-control .control-navigation{justify-content:flex-start}
+@media(max-width:650px){#stage .finale-control{min-height:620px;margin:12px 0 24px}#stage .finale-control .finale-content{align-self:end;padding:26px 20px 34px}#stage .finale-control .finale-artifacts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -2463,7 +2478,7 @@ function playAudio(keys){
 function showFinale(){
  if(!done.every(Boolean))return;
  saveGameState();
- $('stage').innerHTML='<div class="intro finale-control"><div class="intro-art">🏰 ✨ 🪄</div><div class="kicker">Poslední hodina • Společné vítězství</div><h2>Záchrana Bradavic</h2><p class="finale-lead">Všechny zkoušky jsou splněny. Nyní spojte získané artefakty a společně vyslovte zaklínadlo, které ochrání školu.</p><div class="finale-artifacts">'+chapters.map(c=>'<div class="finale-artifact"><span>'+c.art+'</span><b>'+c.artifact+'</b><small>Úkol splněn</small></div>').join('')+'</div><div class="welcome-audio"><button class="secondary intro-audio-btn" data-file="09 - konec hry.mp3" onclick="playIntroAudio(this.dataset.file,this)">▶ Přehrát závěrečné vítězství</button></div><div class="finale-spell"><div class="kicker">Společné závěrečné zaklínadlo</div><p>„Odvahou, důvtipem a přátelstvím — ať jsou Bradavice navždy chráněny!“</p></div><button class="finale-action" onclick="finishMission()">✦ Pronést závěrečné kouzlo ✦</button><div id="finalMessage" class="notice"></div><div class="control-navigation"><button class="secondary" onclick="showChapter(4)">← Zpět k runám</button><button class="ghost" onclick="restartGame()">↻ Hrát od začátku</button></div></div>';
+ $('stage').innerHTML='<div class="intro finale-control"><div class="finale-shade"></div><div class="finale-content"><div class="kicker">Poslední hodina • Společné vítězství</div><h2>Záchrana Bradavic</h2><p class="finale-lead">Všechny zkoušky jsou splněny. Nyní spojte získané artefakty a společně vyslovte zaklínadlo, které ochrání školu.</p><div class="finale-artifacts">'+chapters.map(c=>'<div class="finale-artifact"><b>'+c.artifact+'</b><small>Úkol splněn</small></div>').join('')+'</div><div class="welcome-audio"><button class="secondary intro-audio-btn" data-file="09 - konec hry.mp3" onclick="playIntroAudio(this.dataset.file,this)">▶ Přehrát závěrečné vítězství</button></div><div class="finale-spell"><div class="kicker">Společné závěrečné zaklínadlo</div><p>„Odvahou, důvtipem a přátelstvím — ať jsou Bradavice navždy chráněny!“</p></div><button class="finale-action" onclick="finishMission()">Pronést závěrečné kouzlo</button><div id="finalMessage" class="notice"></div><div class="control-navigation"><button class="secondary" onclick="showChapter(4)">← Zpět k runám</button><button class="ghost" onclick="restartGame()">↻ Hrát od začátku</button></div></div></div>';
 }
 function finishMission(){
  if(!done.every(Boolean))return;
