@@ -2341,6 +2341,51 @@ body.tv-mode #tvStage .dark-step .task-check-label,body.tv-mode #tvStage .rune-s
  body.tv-mode #tvStage .dark-steps,body.tv-mode #tvStage .rune-steps{gap:7px!important}
 }
 
+
+/* Checkbox je pod obrázkovým rámečkem; rámeček i obrázek mají shodný čtvercový formát. */
+#stage .potion-step,#stage .spell-step,#stage .dark-step,#stage .rune-step,
+body.tv-mode #tvStage .potion-step,body.tv-mode #tvStage .spell-step,
+body.tv-mode #tvStage .dark-step,body.tv-mode #tvStage .rune-step{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ aspect-ratio:auto!important;height:auto!important;overflow:visible!important;
+ padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;
+}
+#stage .potion-step img,#stage .spell-step img,#stage .dark-step img,#stage .rune-step img,
+body.tv-mode #tvStage .potion-step img,body.tv-mode #tvStage .spell-step img,
+body.tv-mode #tvStage .dark-step img,body.tv-mode #tvStage .rune-step img{
+ position:relative!important;inset:auto!important;display:block!important;
+ box-sizing:border-box!important;width:100%!important;height:auto!important;
+ aspect-ratio:1/1!important;min-width:0!important;min-height:0!important;
+ max-width:100%!important;max-height:none!important;object-fit:cover!important;
+ border:3px double #c9a45f!important;border-radius:4px!important;
+ box-shadow:0 6px 18px #0009!important;
+}
+#stage .potion-step b,#stage .spell-step b,#stage .dark-step b,#stage .rune-step b,
+body.tv-mode #tvStage .potion-step b,body.tv-mode #tvStage .spell-step b,
+body.tv-mode #tvStage .dark-step b,body.tv-mode #tvStage .rune-step b{
+ display:block!important;position:absolute!important;z-index:2!important;
+ left:3px!important;right:3px!important;top:auto!important;bottom:42px!important;
+ box-sizing:border-box!important;margin:0!important;padding:clamp(24px,4vh,42px) 8px 10px!important;
+ color:#f2d99f!important;text-align:center!important;line-height:1.2!important;
+ font-size:clamp(13px,1.5vw,19px)!important;text-shadow:0 2px 5px #000!important;
+ background:linear-gradient(transparent,rgba(8,10,9,.94))!important;
+}
+#stage .potion-step .task-check-label,#stage .spell-step .task-check-label,
+#stage .dark-step .task-check-label,#stage .rune-step .task-check-label{
+ position:relative!important;inset:auto!important;z-index:3!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ box-sizing:border-box!important;width:100%!important;max-width:none!important;
+ min-height:34px!important;margin:7px 0 0!important;padding:5px 9px!important;
+ border:1px solid #c9a45f!important;border-radius:4px!important;
+ background:rgba(10,12,10,.88)!important;color:#f2e4c8!important;font-size:12px!important;
+}
+#stage .task-card.completed img,body.tv-mode #tvStage .task-card.completed img{
+ border-color:#f0d99f!important;box-shadow:0 0 0 2px #c9a45f88,0 0 20px #c9a45f55!important;
+}
+body.tv-mode #tvStage .potion-step .task-check-label,body.tv-mode #tvStage .spell-step .task-check-label,
+body.tv-mode #tvStage .dark-step .task-check-label,body.tv-mode #tvStage .rune-step .task-check-label{display:none!important}
+
 </style>
 </head>
 <body>
@@ -2591,7 +2636,7 @@ const spellSteps=[
 {title:'Accio – Přivolání předmětu',text:'Namotávejte provázek a přitáhněte předmět k sobě. Kdo ho dokáže přivolat nejrychleji?'},
 {title:'Protego – Ochranný štít',text:'Házejte míčkem do koše. Každý přesný zásah posílí váš společný ochranný štít.'}
 ];
-html+='<h3>Tři zkoušky čar a kouzel</h3><div class="spell-steps">'+spellSteps.map((step,index)=>'<div class="spell-step task-card '+((taskChecks[2]||[])[index]?'completed':'')+'"><img class="spell-card-image" src="'+['./Wingardium%20Leviosa.png','./Accio.png','./Protego.png'][index]+'" alt="'+step.title+'"><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div>';
+html+='<h3>Tři zkoušky čar a kouzel</h3><div class="spell-steps">'+spellSteps.map((step,index)=>'<div class="spell-step task-card '+((taskChecks[2]||[])[index]?'completed':'')+'"><img class="spell-card-image" src="'+['./Wingardium%20Leviosa.png','./Accio.png','./Protego.png'][index]+'" alt="'+step.title+'"><b>'+step.title+'</b><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div>';
 }
 if(i===3){
 const darkSteps=tasks[i];
