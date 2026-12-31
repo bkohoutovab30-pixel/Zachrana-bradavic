@@ -2250,6 +2250,24 @@ body.tv-mode #tvStage .panel:has(.rune-steps){
  background-repeat:no-repeat!important;
  background-color:#10141a!important;
 }
+
+/* Hradní fotografie patří jako pozadí celé plochy hodiny, ne do obrázkových karet úkolů. */
+#stage > .panel:has(.potion-steps),
+#stage > .panel:has(.house-list),
+#stage > .panel:has(.spell-steps),
+#stage > .panel:has(.dark-steps),
+#stage > .panel:has(.rune-steps),
+body.tv-mode #tvStage > .panel:has(.potion-steps),
+body.tv-mode #tvStage > .panel:has(.house-list),
+body.tv-mode #tvStage > .panel:has(.spell-steps),
+body.tv-mode #tvStage > .panel:has(.dark-steps),
+body.tv-mode #tvStage > .panel:has(.rune-steps){
+ background-image:linear-gradient(rgba(7,10,16,.48),rgba(7,10,16,.68)),url("./bradavice-pozadi.png")!important;
+ background-position:center center!important;
+ background-size:cover!important;
+ background-repeat:no-repeat!important;
+ background-color:#10141a!important;
+}
 </style>
 </head>
 <body>
