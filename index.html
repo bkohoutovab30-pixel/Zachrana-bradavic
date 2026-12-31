@@ -2268,6 +2268,20 @@ body.tv-mode #tvStage > .panel:has(.rune-steps){
  background-repeat:no-repeat!important;
  background-color:#10141a!important;
 }
+
+/* Obrázkové karty: odstranit vlastní tmavé podkladové plochy, ponechat pouze skutečný obrázek. */
+#stage .potion-step,
+#stage .spell-step,
+#stage .dark-step,
+#stage .rune-step,
+body.tv-mode #tvStage .potion-step,
+body.tv-mode #tvStage .spell-step,
+body.tv-mode #tvStage .dark-step,
+body.tv-mode #tvStage .rune-step{
+ background:transparent!important;
+ box-shadow:none!important;
+ border-color:transparent!important;
+}
 </style>
 </head>
 <body>
