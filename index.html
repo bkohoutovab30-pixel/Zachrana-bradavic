@@ -2192,6 +2192,26 @@ body.tv-mode #tvStage .rune-step b{bottom:0!important}
 #tvStage .rune-step .rune-card-image{
  opacity:.82;
 }
+
+/* Obrázky na závěrečné obrazovce přesně vyplní šířku svých karet. */
+#stage .finale-control .finale-artifact,
+#tvStage .finale-control .finale-artifact{
+ box-sizing:border-box!important;min-width:0!important;min-height:0!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+}
+#stage .finale-control .finale-artifact img,
+#tvStage .finale-control .finale-artifact img{
+ box-sizing:border-box!important;display:block!important;
+ width:100%!important;height:auto!important;aspect-ratio:4/3!important;
+ min-width:0!important;max-width:100%!important;object-fit:cover!important;
+ object-position:center!important;margin:0 0 8px!important;
+}
+#stage .finale-control .finale-artifact b,
+#tvStage .finale-control .finale-artifact b,
+#stage .finale-control .finale-artifact small,
+#tvStage .finale-control .finale-artifact small{
+ display:block!important;width:100%!important;text-align:center!important;
+}
 </style>
 </head>
 <body>
