@@ -2234,6 +2234,22 @@ body.tv-mode #tvStage .potion-tv-panel{
  background-repeat:no-repeat!important;
  background-color:#10141a!important;
 }
+
+/* Stejné hradní pozadí jako na úvodní obrazovce pro všechny zbývající hodiny. */
+#stage:has(.house-list),
+#stage:has(.spell-steps),
+#stage:has(.dark-steps),
+#stage:has(.rune-steps),
+body.tv-mode #tvStage .panel:has(.house-list),
+body.tv-mode #tvStage .panel:has(.spell-steps),
+body.tv-mode #tvStage .panel:has(.dark-steps),
+body.tv-mode #tvStage .panel:has(.rune-steps){
+ background-image:linear-gradient(rgba(7,10,16,.48),rgba(7,10,16,.68)),url("./bradavice-pozadi.png")!important;
+ background-position:center center!important;
+ background-size:cover!important;
+ background-repeat:no-repeat!important;
+ background-color:#10141a!important;
+}
 </style>
 </head>
 <body>
