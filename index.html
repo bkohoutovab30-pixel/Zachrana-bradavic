@@ -2817,7 +2817,7 @@ const potionSteps=[
 {title:'Rozluštění receptu',text:'Dejte všechny indicie dohromady. Vyberte správné ingredience a zjistěte správný poměr a pořadí.'},
 {title:'Míchání lektvaru',text:'Podle odhaleného receptu odměřte ingredience a společně připravte kouzelný nápoj.'}
 ];
-html+='<div class="potion-steps">'+potionSteps.map((step,index)=>'<div class="potion-step task-card '+((taskChecks[1]||[])[index]?'completed':'')+'"><img class="potion-card-image" src="'+['./lektvary/hled%C3%A1n%C3%AD_pergamenu.png','./lektvary/rozlu%C5%A1t%C4%9Bn%C3%AD_receptu.png','./lektvary/m%C3%ADch%C3%A1n%C3%AD_lektvaru.png'][index]+'" alt="'+step.title+'"><b>'+step.title+'</b><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div>';
+html+='<div class="potion-steps">'+potionSteps.map((step,index)=>'<div class="potion-step task-card '+((taskChecks[1]||[])[index]?'completed':'')+'"><img class="potion-card-image" src="'+['./lektvary/hled%C3%A1n%C3%AD_pergamenu.png','./lektvary/rozlu%C5%A1t%C4%9Bn%C3%AD_receptu.png','./lektvary/m%C3%ADch%C3%A1n%C3%AD_lektvaru.png'][index]+'" alt="'+step.title+'"><b>'+step.title+'</b><label class="task-check-label potion-task-control"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div>';
 }
 if(i===2){
 const spellSteps=[
