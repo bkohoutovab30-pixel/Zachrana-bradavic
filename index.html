@@ -2282,6 +2282,65 @@ body.tv-mode #tvStage .rune-step{
  box-shadow:none!important;
  border-color:transparent!important;
 }
+
+/* Jednotný vzhled obrázkových karet ve všech hodinách – pevný rámeček, stejný čtverec a popisek. */
+#stage .potion-steps,#stage .spell-steps,#stage .dark-steps,#stage .rune-steps,
+body.tv-mode #tvStage .potion-steps,body.tv-mode #tvStage .spell-steps,
+body.tv-mode #tvStage .dark-steps,body.tv-mode #tvStage .rune-steps{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:clamp(10px,2vw,22px)!important;align-items:stretch!important;
+}
+#stage .potion-step,#stage .spell-step,#stage .dark-step,#stage .rune-step,
+body.tv-mode #tvStage .potion-step,body.tv-mode #tvStage .spell-step,
+body.tv-mode #tvStage .dark-step,body.tv-mode #tvStage .rune-step{
+ position:relative!important;display:block!important;box-sizing:border-box!important;
+ width:100%!important;min-width:0!important;height:auto!important;aspect-ratio:1/1!important;
+ padding:0!important;margin:0!important;overflow:hidden!important;isolation:isolate!important;
+ border:3px double #c9a45f!important;border-radius:4px!important;
+ background:linear-gradient(145deg,#292a25,#111514)!important;
+ box-shadow:0 6px 18px #0009,inset 0 0 0 3px #171817!important;
+}
+#stage .potion-step img,#stage .spell-step img,#stage .dark-step img,#stage .rune-step img,
+body.tv-mode #tvStage .potion-step img,body.tv-mode #tvStage .spell-step img,
+body.tv-mode #tvStage .dark-step img,body.tv-mode #tvStage .rune-step img{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;
+ max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;
+ object-fit:cover!important;object-position:center!important;opacity:1!important;
+ border:0!important;outline:0!important;box-shadow:none!important;
+}
+#stage .potion-step b,#stage .spell-step b,#stage .dark-step b,#stage .rune-step b,
+body.tv-mode #tvStage .potion-step b,body.tv-mode #tvStage .spell-step b,
+body.tv-mode #tvStage .dark-step b,body.tv-mode #tvStage .rune-step b{
+ display:block!important;position:absolute!important;z-index:2!important;
+ left:0!important;right:0!important;bottom:0!important;top:auto!important;
+ box-sizing:border-box!important;margin:0!important;padding:clamp(24px,4vh,42px) 8px 10px!important;
+ color:#f2d99f!important;text-align:center!important;line-height:1.2!important;
+ font-size:clamp(13px,1.5vw,19px)!important;text-shadow:0 2px 5px #000!important;
+ background:linear-gradient(transparent,rgba(8,10,9,.94))!important;
+}
+#stage .potion-step p,#stage .spell-step p,#stage .dark-step p,#stage .rune-step p,
+body.tv-mode #tvStage .potion-step p,body.tv-mode #tvStage .spell-step p,
+body.tv-mode #tvStage .dark-step p,body.tv-mode #tvStage .rune-step p{display:none!important}
+#stage .potion-step .task-check-label,#stage .spell-step .task-check-label,
+#stage .dark-step .task-check-label,#stage .rune-step .task-check-label{
+ position:absolute!important;z-index:3!important;left:0!important;right:0!important;
+ top:auto!important;bottom:0!important;display:flex!important;align-items:center!important;
+ width:max-content!important;max-width:100%!important;margin:0!important;padding:5px 9px!important;
+ border:1px solid #c9a45f!important;border-radius:0 4px 0 0!important;
+ background:rgba(10,12,10,.88)!important;color:#f2e4c8!important;font-size:12px!important;
+}
+body.tv-mode #tvStage .potion-step .task-check-label,body.tv-mode #tvStage .spell-step .task-check-label,
+body.tv-mode #tvStage .dark-step .task-check-label,body.tv-mode #tvStage .rune-step .task-check-label{display:none!important}
+#stage .task-card.completed,body.tv-mode #tvStage .task-card.completed{
+ border-color:#f0d99f!important;box-shadow:0 0 0 2px #c9a45f88,0 0 20px #c9a45f55!important;
+}
+@media(max-width:620px){
+ #stage .potion-steps,#stage .spell-steps,#stage .dark-steps,#stage .rune-steps,
+ body.tv-mode #tvStage .potion-steps,body.tv-mode #tvStage .spell-steps,
+ body.tv-mode #tvStage .dark-steps,body.tv-mode #tvStage .rune-steps{gap:7px!important}
+}
+
 </style>
 </head>
 <body>
@@ -2524,7 +2583,7 @@ const potionSteps=[
 {title:'Rozluštění receptu',text:'Dejte všechny indicie dohromady. Vyberte správné ingredience a zjistěte správný poměr a pořadí.'},
 {title:'Míchání lektvaru',text:'Podle odhaleného receptu odměřte ingredience a společně připravte kouzelný nápoj.'}
 ];
-html+='<h3>Výprava za ztraceným receptem</h3><div class="potion-steps">'+potionSteps.map((step,index)=>'<div class="potion-step task-card '+((taskChecks[1]||[])[index]?'completed':'')+'"><img class="potion-card-image" src="'+['./lektvary/hled%C3%A1n%C3%AD_pergamenu.png','./lektvary/rozlu%C5%A1t%C4%9Bn%C3%AD_receptu.png','./lektvary/m%C3%ADch%C3%A1n%C3%AD_lektvaru.png'][index]+'" alt="'+step.title+'"><b>'+step.title+'</b><p>'+step.text+'</p><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><p class="notice potion-safety">Bezpečnost: lektvar se neochutnává. Míchání probíhá pod dohledem dospělého a závěrečnou reakci připraví dospělý.</p>';
+html+='<h3>Výprava za ztraceným receptem</h3><div class="potion-steps">'+potionSteps.map((step,index)=>'<div class="potion-step task-card '+((taskChecks[1]||[])[index]?'completed':'')+'"><img class="potion-card-image" src="'+['./lektvary/hled%C3%A1n%C3%AD_pergamenu.png','./lektvary/rozlu%C5%A1t%C4%9Bn%C3%AD_receptu.png','./lektvary/m%C3%ADch%C3%A1n%C3%AD_lektvaru.png'][index]+'" alt="'+step.title+'"><b>'+step.title+'</b><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><p class="notice potion-safety">Bezpečnost: lektvar se neochutnává. Míchání probíhá pod dohledem dospělého a závěrečnou reakci připraví dospělý.</p>';
 }
 if(i===2){
 const spellSteps=[
@@ -2536,9 +2595,9 @@ html+='<h3>Tři zkoušky čar a kouzel</h3><div class="spell-steps">'+spellSteps
 }
 if(i===3){
 const darkSteps=tasks[i];
-html+='<h3>Tři zkoušky v Zapovězeném lese</h3><div class="dark-steps">'+darkSteps.map((step,index)=>'<div class="dark-step task-card '+((taskChecks[3]||[])[index]?'completed':'')+'"><img class="dark-card-image" src="./hodina%20temn%C3%BDch%20v%C4%9Bd/'+['Tajemstvi%20lesn%C3%AD%20mlhy.png','Stopy%20kouzeln%C3%BDch%20tvor%C5%AF.png','Setk%C3%A1n%C3%AD%20s%20temn%C3%BDm%20tvorem.png'][index]+'" alt="'+step[0]+'"><b>'+step[0]+'</b><p>'+step[1]+'</p><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><div class="toolbar"><button onclick="complete(3)">Dokončit hodinu a pokračovat</button></div>';
+html+='<h3>Tři zkoušky v Zapovězeném lese</h3><div class="dark-steps">'+darkSteps.map((step,index)=>'<div class="dark-step task-card '+((taskChecks[3]||[])[index]?'completed':'')+'"><img class="dark-card-image" src="./hodina%20temn%C3%BDch%20v%C4%9Bd/'+['Tajemstvi%20lesn%C3%AD%20mlhy.png','Stopy%20kouzeln%C3%BDch%20tvor%C5%AF.png','Setk%C3%A1n%C3%AD%20s%20temn%C3%BDm%20tvorem.png'][index]+'" alt="'+step[0]+'"><b>'+step[0]+'</b><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><div class="toolbar"><button onclick="complete(3)">Dokončit hodinu a pokračovat</button></div>';
 }
-if(i===4){html+='<h3>Tři zkoušky starověkých run</h3><div class="rune-steps">'+tasks[i].map((step,index)=>'<div class="rune-step task-card '+((taskChecks[4]||[])[index]?'completed':'')+'"><img class="rune-card-image" src="./hodina%20starov%C4%9Bk%C3%BDch%20run/'+['hled%C3%A1n%C3%AD.png','rozlu%C5%A1t%C4%9Bn%C3%AD.png','kouzlo.png'][index]+'" alt="'+step[0]+'"><b>'+step[0]+'</b><p>'+step[1]+'</p><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><div class="rune-spell"><div class="scene-caption">Zaklínadlo, které zachrání Bradavice</div><strong>SPOJME SE VŠICHNI SPOLU</strong></div><div class="rune-reference-controls"><button class="secondary" onclick="toggleRuneTable()">Zobrazit tabulku starověkých run</button><div id="runeReferenceTable" class="rune-reference-table hidden"><h3>Překladová tabulka starověkých run</h3><p class="notice">Podle čísla určete pořadí runy a přečtěte odpovídající písmeno. Mezery mezi slovy doplňte podle zaklínadla.</p><table><thead><tr><th>Písmeno</th><th>Runa</th></tr></thead><tbody>'+runeAlphabet.map(row=>'<tr><td><b>'+row.letter+'</b></td><td class="rune-table-symbol">'+row.rune+'</td></tr>').join('')+'</tbody></table><button class="ghost" onclick="toggleRuneTable()">Skrýt tabulku</button></div></div>'}
+if(i===4){html+='<h3>Tři zkoušky starověkých run</h3><div class="rune-steps">'+tasks[i].map((step,index)=>'<div class="rune-step task-card '+((taskChecks[4]||[])[index]?'completed':'')+'"><img class="rune-card-image" src="./hodina%20starov%C4%9Bk%C3%BDch%20run/'+['hled%C3%A1n%C3%AD.png','rozlu%C5%A1t%C4%9Bn%C3%AD.png','kouzlo.png'][index]+'" alt="'+step[0]+'"><b>'+step[0]+'</b><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><div class="rune-spell"><div class="scene-caption">Zaklínadlo, které zachrání Bradavice</div><strong>SPOJME SE VŠICHNI SPOLU</strong></div><div class="rune-reference-controls"><button class="secondary" onclick="toggleRuneTable()">Zobrazit tabulku starověkých run</button><div id="runeReferenceTable" class="rune-reference-table hidden"><h3>Překladová tabulka starověkých run</h3><p class="notice">Podle čísla určete pořadí runy a přečtěte odpovídající písmeno. Mezery mezi slovy doplňte podle zaklínadla.</p><table><thead><tr><th>Písmeno</th><th>Runa</th></tr></thead><tbody>'+runeAlphabet.map(row=>'<tr><td><b>'+row.letter+'</b></td><td class="rune-table-symbol">'+row.rune+'</td></tr>').join('')+'</tbody></table><button class="ghost" onclick="toggleRuneTable()">Skrýt tabulku</button></div></div>'}
 if(i!==3||darkPhase===3){html+='<div class="toolbar"><span class="notice">'+(done[i]?'Tuto hodinu už máte absolvovanou.':'Po splnění všech úkolů pokračujte do další hodiny.')+'</span><button onclick="complete('+i+')" '+(done[i]?'disabled':'')+'>'+(i===0?'Dokončit rozřazení':'Dokončit hodinu a pokračovat')+'</button></div>';}html+='<div class="control-navigation"><button class="secondary" onclick="navigateStep(-1)" '+(i===0?'disabled':'')+'>← Zpět</button><button class="secondary" onclick="navigateStep(1)" '+(i===chapters.length-1?'disabled':'')+'>Vpřed →</button><button class="ghost" onclick="restartGame()">↻ Hrát od začátku</button></div><div id="chapterMessage" class="notice"></div>';$('stage').innerHTML=html;if(i===0&&names.length)renderSorting();restoreTaskChecks();saveGameState();syncTv()}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function saveNames(){const rows=$('names').value.split('\n').map(x=>x.trim()).filter(Boolean);names=[];vocativeNames=[];rows.forEach(row=>{const parts=row.split(/\s*[-–—]\s*/);names.push(parts[0].trim());vocativeNames.push((parts[1]||parts[0]).trim())});revealed={};summoned={};Object.keys(assignedHouses).forEach(k=>delete assignedHouses[k]);renderSorting();saveGameState()}
