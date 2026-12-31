@@ -2541,6 +2541,41 @@ body.tv-mode #tvStage .dark-step>b{
 }
 body.tv-mode #tvStage .dark-step .task-check-label{display:none!important}
 
+
+/* Hodina kouzel: stejné rozměry obrázkových rámečků jako u lektvarů, temných věd a run. */
+#stage .spell-step .spell-card-image,
+body.tv-mode #tvStage .spell-step .spell-card-image{
+ position:relative!important;inset:auto!important;display:block!important;box-sizing:border-box!important;
+ flex:0 0 auto!important;width:100%!important;height:auto!important;aspect-ratio:1/1!important;
+ min-width:0!important;min-height:0!important;max-width:100%!important;max-height:none!important;
+ object-fit:cover!important;object-position:center!important;margin:0!important;padding:0!important;
+ border:3px double #c9a45f!important;border-radius:4px!important;box-shadow:0 6px 18px #0009!important;
+ opacity:1!important;filter:none!important;z-index:1!important;
+}
+#stage .spell-step,
+body.tv-mode #tvStage .spell-step{
+ display:flex!important;position:relative!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-start!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;
+ height:auto!important;min-height:0!important;aspect-ratio:auto!important;overflow:visible!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;opacity:1!important;filter:none!important;
+}
+#stage .spell-step>b,
+body.tv-mode #tvStage .spell-step>b{
+ display:block!important;position:absolute!important;z-index:2!important;left:3px!important;right:3px!important;
+ bottom:42px!important;top:auto!important;box-sizing:border-box!important;margin:0!important;
+ padding:25px 8px 8px!important;color:#f2d99f!important;text-align:center!important;line-height:1.2!important;
+ text-shadow:0 2px 5px #000!important;background:linear-gradient(transparent,rgba(8,10,9,.94))!important;
+}
+#stage .spell-step .task-check-label{
+ display:flex!important;position:relative!important;inset:auto!important;z-index:3!important;
+ align-items:center!important;justify-content:center!important;box-sizing:border-box!important;
+ width:100%!important;min-height:38px!important;margin:7px 0 0!important;padding:6px 9px!important;
+ border:1px solid #c9a45f!important;border-radius:4px!important;background:rgba(10,12,10,.9)!important;
+ color:#f2e4c8!important;font-size:13px!important;
+}
+body.tv-mode #tvStage .spell-step .task-check-label{display:none!important}
+
 </style>
 </head>
 <body>
