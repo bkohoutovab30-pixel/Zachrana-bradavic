@@ -2068,6 +2068,40 @@ body.tv-mode #tvStage .dark-step{position:relative!important;overflow:hidden!imp
 body.tv-mode #tvStage .dark-step .dark-card-image{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;z-index:0!important;}
 body.tv-mode #tvStage .dark-step b{z-index:1!important;position:absolute!important;left:0!important;right:0!important;bottom:0!important;padding:clamp(30px,5vh,58px) 10px 14px!important;background:linear-gradient(transparent,rgba(8,10,9,.95))!important;color:#f2d99f!important;text-shadow:0 2px 5px #000!important;}
 body.tv-mode #tvStage .dark-step p,body.tv-mode #tvStage .dark-step .task-check-label{display:none!important;}
+
+
+/* Starověké runy – tři čtvercové obrázkové karty sjednocené s ostatními hodinami. */
+#stage .rune-steps,
+body.tv-mode #tvStage .rune-steps{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:clamp(8px,1.5vw,16px)!important;width:min(100%,1000px)!important;
+ margin:clamp(12px,2vh,22px) auto!important;
+}
+#stage .rune-step,
+body.tv-mode #tvStage .rune-step{
+ position:relative!important;display:block!important;box-sizing:border-box!important;
+ width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;
+ aspect-ratio:1/1!important;padding:0!important;margin:0!important;overflow:hidden!important;
+}
+#stage .rune-step .rune-card-image,
+body.tv-mode #tvStage .rune-step .rune-card-image{
+ display:block!important;position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;
+ max-width:none!important;max-height:none!important;margin:0!important;
+ object-fit:cover!important;object-position:center!important;z-index:0!important;
+}
+#stage .rune-step b,
+body.tv-mode #tvStage .rune-step b{
+ position:absolute!important;z-index:1!important;left:0!important;right:0!important;bottom:0!important;
+ display:block!important;padding:clamp(28px,5vh,54px) 9px 12px!important;
+ margin:0!important;color:#f0d99f!important;text-shadow:0 2px 5px #000!important;
+ background:linear-gradient(transparent,rgba(8,10,9,.94))!important;
+ font-size:clamp(13px,1.5vw,19px)!important;line-height:1.25!important;
+}
+#stage .rune-step p{display:none!important}
+#stage .rune-step .task-check-label{position:absolute!important;z-index:2!important;top:8px!important;right:8px!important;left:auto!important;bottom:auto!important;margin:0!important;padding:5px 8px!important;border-radius:4px!important;background:rgba(10,12,10,.78)!important;text-shadow:0 1px 3px #000!important;}
+body.tv-mode #tvStage .rune-step p,
+body.tv-mode #tvStage .rune-step .task-check-label{display:none!important}
 </style>
 </head>
 <body>
@@ -2324,7 +2358,7 @@ if(i===3){
 const darkSteps=tasks[i];
 html+='<h3>Tři zkoušky v Zapovězeném lese</h3><div class="dark-steps">'+darkSteps.map((step,index)=>'<div class="dark-step task-card '+((taskChecks[3]||[])[index]?'completed':'')+'"><img class="dark-card-image" src="./hodina%20temn%C3%BDch%20v%C4%9Bd/'+['Tajemstvi%20lesn%C3%AD%20mlhy.png','Stopy%20kouzeln%C3%BDch%20tvor%C5%AF.png','Setk%C3%A1n%C3%AD%20s%20temn%C3%BDm%20tvorem.png'][index]+'" alt="'+step[0]+'"><b>'+step[0]+'</b><p>'+step[1]+'</p><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><div class="toolbar"><button onclick="complete(3)">Dokončit hodinu a pokračovat</button></div>';
 }
-if(i===4){html+='<h3>Tři zkoušky starověkých run</h3><div class="rune-steps">'+tasks[i].map((step,index)=>'<div class="rune-step task-card '+((taskChecks[4]||[])[index]?'completed':'')+'"><div class="rune-symbol">'+['ᚱ','ᛟ','ᚨ'][index]+'</div><b>'+step[0]+'</b><p>'+step[1]+'</p><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><div class="rune-spell"><div class="scene-caption">Zaklínadlo, které zachrání Bradavice</div><strong>SPOJME SE VŠICHNI SPOLU</strong></div><div class="rune-reference-controls"><button class="secondary" onclick="toggleRuneTable()">Zobrazit tabulku starověkých run</button><div id="runeReferenceTable" class="rune-reference-table hidden"><h3>Překladová tabulka starověkých run</h3><p class="notice">Podle čísla určete pořadí runy a přečtěte odpovídající písmeno. Mezery mezi slovy doplňte podle zaklínadla.</p><table><thead><tr><th>Písmeno</th><th>Runa</th></tr></thead><tbody>'+runeAlphabet.map(row=>'<tr><td><b>'+row.letter+'</b></td><td class="rune-table-symbol">'+row.rune+'</td></tr>').join('')+'</tbody></table><button class="ghost" onclick="toggleRuneTable()">Skrýt tabulku</button></div></div>'}
+if(i===4){html+='<h3>Tři zkoušky starověkých run</h3><div class="rune-steps">'+tasks[i].map((step,index)=>'<div class="rune-step task-card '+((taskChecks[4]||[])[index]?'completed':'')+'"><img class="rune-card-image" src="./hodina%20starov%C4%9Bk%C3%BDch%20run/'+['hled%C3%A1n%C3%AD.png','rozlu%C5%A1t%C4%9Bn%C3%AD.png','kouzlo.png'][index]+'" alt="'+step[0]+'"><b>'+step[0]+'</b><p>'+step[1]+'</p><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><div class="rune-spell"><div class="scene-caption">Zaklínadlo, které zachrání Bradavice</div><strong>SPOJME SE VŠICHNI SPOLU</strong></div><div class="rune-reference-controls"><button class="secondary" onclick="toggleRuneTable()">Zobrazit tabulku starověkých run</button><div id="runeReferenceTable" class="rune-reference-table hidden"><h3>Překladová tabulka starověkých run</h3><p class="notice">Podle čísla určete pořadí runy a přečtěte odpovídající písmeno. Mezery mezi slovy doplňte podle zaklínadla.</p><table><thead><tr><th>Písmeno</th><th>Runa</th></tr></thead><tbody>'+runeAlphabet.map(row=>'<tr><td><b>'+row.letter+'</b></td><td class="rune-table-symbol">'+row.rune+'</td></tr>').join('')+'</tbody></table><button class="ghost" onclick="toggleRuneTable()">Skrýt tabulku</button></div></div>'}
 if(i!==3||darkPhase===3){html+='<div class="toolbar"><span class="notice">'+(done[i]?'Tuto hodinu už máte absolvovanou.':'Po splnění všech úkolů pokračujte do další hodiny.')+'</span><button onclick="complete('+i+')" '+(done[i]?'disabled':'')+'>'+(i===0?'Dokončit rozřazení':'Dokončit hodinu a pokračovat')+'</button></div>';}html+='<div class="control-navigation"><button class="secondary" onclick="navigateStep(-1)" '+(i===0?'disabled':'')+'>← Zpět</button><button class="secondary" onclick="navigateStep(1)" '+(i===chapters.length-1?'disabled':'')+'>Vpřed →</button><button class="ghost" onclick="restartGame()">↻ Hrát od začátku</button></div><div id="chapterMessage" class="notice"></div>';$('stage').innerHTML=html;if(i===0&&names.length)renderSorting();restoreTaskChecks();saveGameState();syncTv()}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function saveNames(){const rows=$('names').value.split('\n').map(x=>x.trim()).filter(Boolean);names=[];vocativeNames=[];rows.forEach(row=>{const parts=row.split(/\s*[-–—]\s*/);names.push(parts[0].trim());vocativeNames.push((parts[1]||parts[0]).trim())});revealed={};summoned={};Object.keys(assignedHouses).forEach(k=>delete assignedHouses[k]);renderSorting();saveGameState()}
