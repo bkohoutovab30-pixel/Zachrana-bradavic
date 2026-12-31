@@ -2576,6 +2576,84 @@ body.tv-mode #tvStage .spell-step>b{
 }
 body.tv-mode #tvStage .spell-step .task-check-label{display:none!important}
 
+
+/* JEDNOTNÝ VZHLED KARET VŠECH VYUČOVACÍCH HODIN – podle vzoru starověkých run. */
+#stage .potion-steps,#stage .spell-steps,#stage .dark-steps,#stage .rune-steps{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:8px!important;width:min(100%,1000px)!important;margin:18px auto 22px!important;align-items:stretch!important;
+}
+#stage .potion-step,#stage .spell-step,#stage .dark-step,#stage .rune-step{
+ display:flex!important;position:relative!important;flex-direction:column!important;align-items:stretch!important;
+ min-width:0!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;
+ overflow:hidden!important;margin:0!important;padding:2px!important;
+ border:3px double #c9a45f!important;border-radius:2px!important;
+ background:linear-gradient(145deg,#28251f,#101827)!important;
+ box-shadow:0 4px 12px #0009!important;opacity:1!important;filter:none!important;
+}
+#stage .potion-step img,#stage .spell-step img,#stage .dark-step img,#stage .rune-step img{
+ display:block!important;position:relative!important;inset:auto!important;box-sizing:border-box!important;
+ width:100%!important;height:auto!important;aspect-ratio:4/3!important;min-width:0!important;min-height:0!important;
+ max-width:100%!important;max-height:none!important;object-fit:cover!important;object-position:center!important;
+ flex:0 0 auto!important;margin:0!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;opacity:1!important;filter:none!important;
+}
+#stage .potion-step b,#stage .spell-step b,#stage .dark-step b,#stage .rune-step b{
+ display:flex!important;position:static!important;z-index:auto!important;left:auto!important;right:auto!important;
+ top:auto!important;bottom:auto!important;box-sizing:border-box!important;flex:1 0 auto!important;
+ min-height:27px!important;align-items:center!important;justify-content:center!important;
+ margin:0!important;padding:5px 4px!important;
+ border-top:1px solid #c9a45f!important;border-bottom:1px solid #c9a45f!important;
+ color:#f2d99f!important;text-align:center!important;line-height:1.15!important;
+ font-size:clamp(11px,1.25vw,15px)!important;text-shadow:0 1px 3px #000!important;
+ background:linear-gradient(90deg,#28251f,#493b28,#28251f)!important;
+}
+#stage .potion-step .task-check-label,#stage .spell-step .task-check-label,
+#stage .dark-step .task-check-label,#stage .rune-step .task-check-label{
+ display:flex!important;position:static!important;inset:auto!important;z-index:3!important;
+ flex:0 0 auto!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;
+ width:100%!important;min-height:23px!important;margin:0!important;padding:3px 4px!important;
+ border:0!important;border-radius:0!important;background:#101827!important;
+ color:#f2e4c8!important;font-size:11px!important;line-height:1!important;cursor:pointer!important;
+}
+#stage .potion-step .task-check-label input[type=checkbox],#stage .spell-step .task-check-label input[type=checkbox],
+#stage .dark-step .task-check-label input[type=checkbox],#stage .rune-step .task-check-label input[type=checkbox]{
+ display:inline-block!important;visibility:visible!important;opacity:1!important;position:static!important;
+ width:13px!important;min-width:13px!important;height:13px!important;margin:0 4px 0 0!important;
+ padding:0!important;accent-color:#c9a45f!important;pointer-events:auto!important;
+}
+#stage .potion-step.completed,#stage .spell-step.completed,#stage .dark-step.completed,#stage .rune-step.completed{
+ border-color:#f0d99f!important;box-shadow:0 0 0 1px #c9a45f88,0 0 16px #c9a45f55!important;
+}
+body.tv-mode #tvStage .potion-steps,body.tv-mode #tvStage .spell-steps,
+body.tv-mode #tvStage .dark-steps,body.tv-mode #tvStage .rune-steps{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;
+ width:min(94vw,1000px)!important;margin:18px auto!important;align-items:stretch!important;
+}
+body.tv-mode #tvStage .potion-step,body.tv-mode #tvStage .spell-step,
+body.tv-mode #tvStage .dark-step,body.tv-mode #tvStage .rune-step{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;overflow:hidden!important;
+ min-width:0!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;
+ margin:0!important;padding:2px!important;border:3px double #c9a45f!important;border-radius:2px!important;
+ background:linear-gradient(145deg,#28251f,#101827)!important;box-shadow:0 4px 12px #0009!important;
+}
+body.tv-mode #tvStage .potion-step img,body.tv-mode #tvStage .spell-step img,
+body.tv-mode #tvStage .dark-step img,body.tv-mode #tvStage .rune-step img{
+ display:block!important;position:relative!important;width:100%!important;height:auto!important;aspect-ratio:4/3!important;
+ object-fit:cover!important;margin:0!important;border:0!important;box-shadow:none!important;
+}
+body.tv-mode #tvStage .potion-step b,body.tv-mode #tvStage .spell-step b,
+body.tv-mode #tvStage .dark-step b,body.tv-mode #tvStage .rune-step b{
+ display:flex!important;position:static!important;min-height:27px!important;align-items:center!important;justify-content:center!important;
+ margin:0!important;padding:5px 4px!important;border-top:1px solid #c9a45f!important;border-bottom:1px solid #c9a45f!important;
+ color:#f2d99f!important;text-align:center!important;font-size:clamp(11px,1.25vw,15px)!important;
+ background:linear-gradient(90deg,#28251f,#493b28,#28251f)!important;
+}
+body.tv-mode #tvStage .task-check-label{display:none!important}
+@media(max-width:620px){
+ #stage .potion-steps,#stage .spell-steps,#stage .dark-steps,#stage .rune-steps{gap:5px!important}
+ #stage .potion-step b,#stage .spell-step b,#stage .dark-step b,#stage .rune-step b{font-size:10px!important;padding:4px 2px!important}
+}
+
 </style>
 </head>
 <body>
