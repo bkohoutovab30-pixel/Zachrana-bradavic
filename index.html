@@ -2167,7 +2167,32 @@ body.tv-mode #tvStage .rune-step b{bottom:0!important}
 #stage .finale-control .finale-spell p{margin:10px 0 0;color:#fff0c9;font-size:clamp(17px,2vw,21px);font-style:italic}
 #stage .finale-control .control-navigation{justify-content:flex-start}
 @media(max-width:650px){#stage .finale-control{min-height:620px;margin:12px 0 24px}#stage .finale-control .finale-content{align-self:end;padding:26px 20px 34px}#stage .finale-control .finale-artifacts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-\n/* Závěrečné karty dostanou skutečné obrázky z jednotlivých hodin. */\n#stage .finale-control .finale-artifact,#tvStage .finale-control .finale-artifact{overflow:hidden;min-height:150px;padding:8px;background:linear-gradient(145deg,#24231fef,#111923ed)}\n#stage .finale-control .finale-artifact img,#tvStage .finale-control .finale-artifact img{display:block;width:100%;height:105px;object-fit:cover;border:1px solid #a88b5d;margin:0 0 7px;filter:sepia(.12) contrast(1.05)}\n#stage .finale-control .finale-artifact b,#tvStage .finale-control .finale-artifact b{font-size:14px;line-height:1.25}\n@media(max-width:620px){#stage .finale-control .finale-artifact img,#tvStage .finale-control .finale-artifact img{height:88px}}\n</style>
+\n/* Závěrečné karty dostanou skutečné obrázky z jednotlivých hodin. */\n#stage .finale-control .finale-artifact,#tvStage .finale-control .finale-artifact{overflow:hidden;min-height:150px;padding:8px;background:linear-gradient(145deg,#24231fef,#111923ed)}\n#stage .finale-control .finale-artifact img,#tvStage .finale-control .finale-artifact img{display:block;width:100%;height:105px;object-fit:cover;border:1px solid #a88b5d;margin:0 0 7px;filter:sepia(.12) contrast(1.05)}\n#stage .finale-control .finale-artifact b,#tvStage .finale-control .finale-artifact b{font-size:14px;line-height:1.25}\n@media(max-width:620px){#stage .finale-control .finale-artifact img,#tvStage .finale-control .finale-artifact img{height:88px}}\n
+/* Hradní pozadí ve všech jednotlivých úkolech napříč hodinami. */
+#stage .potion-step,
+#stage .spell-step,
+#stage .dark-step,
+#stage .rune-step,
+#tvStage .potion-step,
+#tvStage .spell-step,
+#tvStage .dark-step,
+#tvStage .rune-step{
+ background-image:linear-gradient(rgba(8,13,22,.34),rgba(8,13,22,.68)),url("./bradavice-pozadi.png")!important;
+ background-position:center!important;
+ background-size:cover!important;
+ background-repeat:no-repeat!important;
+}
+#stage .potion-step .potion-card-image,
+#stage .spell-step .spell-card-image,
+#stage .dark-step .dark-card-image,
+#stage .rune-step .rune-card-image,
+#tvStage .potion-step .potion-card-image,
+#tvStage .spell-step .spell-card-image,
+#tvStage .dark-step .dark-card-image,
+#tvStage .rune-step .rune-card-image{
+ opacity:.82;
+}
+</style>
 </head>
 <body>
 <header><div class="kicker">Starobylá škola čar a kouzel • Bradavice</div><div class="castle-mark" aria-hidden="true"><svg viewBox="0 0 1000 300" role="img" aria-label="Starobylý kamenný hrad s věžemi a hradbami">
