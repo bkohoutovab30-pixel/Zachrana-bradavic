@@ -2386,6 +2386,19 @@ body.tv-mode #tvStage .dark-step b,body.tv-mode #tvStage .rune-step b{
 body.tv-mode #tvStage .potion-step .task-check-label,body.tv-mode #tvStage .spell-step .task-check-label,
 body.tv-mode #tvStage .dark-step .task-check-label,body.tv-mode #tvStage .rune-step .task-check-label{display:none!important}
 
+
+/* Hodina kouzel – stejné plnobarevné karty jako v ostatních hodinách. */
+#stage .spell-step,body.tv-mode #tvStage .spell-step{
+ filter:none!important;opacity:1!important;
+ background:transparent!important;box-shadow:none!important;border:0!important;
+}
+#stage .spell-step.completed,body.tv-mode #tvStage .spell-step.completed{
+ filter:none!important;opacity:1!important;
+ background:transparent!important;box-shadow:none!important;border:0!important;
+}
+#stage .spell-step .spell-card-image,body.tv-mode #tvStage .spell-step .spell-card-image{
+ filter:none!important;opacity:1!important;
+}
 </style>
 </head>
 <body>
