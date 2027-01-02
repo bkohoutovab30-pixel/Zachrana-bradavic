@@ -1895,12 +1895,14 @@ let restoredNameDraft='';
 function restoreTaskChecks(){
  const checks=taskChecks[current]||[];
  document.querySelectorAll('#stage .task-check').forEach((el,index)=>{el.checked=!!checks[index]});
+ document.querySelectorAll('#stage .task-card').forEach((card,index)=>card.classList.toggle('completed',!!checks[index]));
 }
 document.addEventListener('change',event=>{
  if(event.target.matches('#stage .task-check')){
   taskChecks[current]=[...document.querySelectorAll('#stage .task-check')].map(el=>el.checked);
   document.querySelectorAll('#stage .task-card').forEach(card=>card.classList.toggle('completed',!!card.querySelector('.task-check:checked')));
   saveGameState();
+  syncTv();
  }
 });
 document.addEventListener('input',event=>{
@@ -2196,3 +2198,20 @@ if(new URLSearchParams(location.search).get('tv')==='1')initTvScreen();
 else if(restoreGameState()){ $('welcome').classList.add('hidden');$('game').classList.remove('hidden');renderChapters();if(done.every(Boolean)){showFinale();if(finalMissionFinished)finishMission()}else showChapter(current);}
 
 </script></body></html>
+
+/* Úkoly všech hodin: nesplněné obrázky jsou tmavé, splněné se zobrazí barevně.
+   Stejný stav se přenáší z ovládání také na TV; checkboxy zůstávají pouze v ovládání. */
+#stage .lesson-card>.lesson-card-image,
+body.tv-mode #tvStage .lesson-card>.lesson-card-image{
+ filter:grayscale(1) brightness(.42) saturate(.55)!important;
+ opacity:.78!important;
+ transition:filter .25s ease,opacity .25s ease!important;
+}
+#stage .lesson-card.completed>.lesson-card-image,
+#stage .lesson-card:has(.task-check:checked)>.lesson-card-image,
+body.tv-mode #tvStage .lesson-card.completed>.lesson-card-image,
+body.tv-mode #tvStage .lesson-card:has(.task-check:checked)>.lesson-card-image{
+ filter:none!important;
+ opacity:1!important;
+}
+body.tv-mode #tvStage .task-check-label{display:none!important}
