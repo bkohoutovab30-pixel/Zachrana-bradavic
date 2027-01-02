@@ -1719,6 +1719,21 @@ body.tv-mode #tvStage .lesson-card>b{
 body.tv-mode #tvStage .lesson-card{
  border-bottom:0!important;
 }
+
+/* Stav úkolů: obrázky jsou nejprve tmavé a barevné až po zaškrtnutí Splněno. */
+#stage .lesson-card>.lesson-card-image,
+body.tv-mode #tvStage .lesson-card>.lesson-card-image{
+ filter:grayscale(1) brightness(.38) saturate(.45)!important;
+ opacity:.82!important;
+ transition:filter .25s ease,opacity .25s ease!important;
+}
+#stage .lesson-card.completed>.lesson-card-image,
+#stage .lesson-card:has(.task-check:checked)>.lesson-card-image,
+body.tv-mode #tvStage .lesson-card.completed>.lesson-card-image{
+ filter:none!important;
+ opacity:1!important;
+}
+body.tv-mode #tvStage .task-check-label{display:none!important}
 </style>
 </head>
 <body>
@@ -2098,6 +2113,7 @@ function initTvScreen(){
       tvHtml=tvHtml.replace(/class="house-card"/g,'class="house-card" style="min-width:0!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:clamp(4px,1vw,10px)!important"');
       tvHtml=tvHtml.replace(/class="crest"/g,'class="crest" style="display:block!important;width:min(100%,240px)!important;max-width:240px!important;height:auto!important;aspect-ratio:1/1!important;object-fit:contain!important;margin:0 auto!important"');
       target.innerHTML=(isPotionTv?'':'<div class="kicker">Kapitola • '+escapeHtml(data.title||'Bradavice')+'</div><div class="progress-track"><div class="progress-fill" style="width:'+Math.max(0,Math.min(100,(data.progress||0)*20))+'%"></div></div>')+'<div class="panel'+(isPotionTv?' potion-tv-panel':'')+'">'+tvHtml+'</div>';
+      target.querySelectorAll('.task-check-label').forEach(label=>label.remove());
        /* TV sorting view: show only the four house crests, never the children's list. */
        const panel=target.querySelector('.panel');
        /* Běžné TV kapitoly: pevně omezit samotný hnědý rámeček,
@@ -2207,20 +2223,3 @@ if(new URLSearchParams(location.search).get('tv')==='1')initTvScreen();
 else if(restoreGameState()){ $('welcome').classList.add('hidden');$('game').classList.remove('hidden');renderChapters();if(done.every(Boolean)){showFinale();if(finalMissionFinished)finishMission()}else showChapter(current);}
 
 </script></body></html>
-
-/* Úkoly všech hodin: nesplněné obrázky jsou tmavé, splněné se zobrazí barevně.
-   Stejný stav se přenáší z ovládání také na TV; checkboxy zůstávají pouze v ovládání. */
-#stage .lesson-card>.lesson-card-image,
-body.tv-mode #tvStage .lesson-card>.lesson-card-image{
- filter:grayscale(1) brightness(.42) saturate(.55)!important;
- opacity:.78!important;
- transition:filter .25s ease,opacity .25s ease!important;
-}
-#stage .lesson-card.completed>.lesson-card-image,
-#stage .lesson-card:has(.task-check:checked)>.lesson-card-image,
-body.tv-mode #tvStage .lesson-card.completed>.lesson-card-image,
-body.tv-mode #tvStage .lesson-card:has(.task-check:checked)>.lesson-card-image{
- filter:none!important;
- opacity:1!important;
-}
-body.tv-mode #tvStage .task-check-label{display:none!important}
