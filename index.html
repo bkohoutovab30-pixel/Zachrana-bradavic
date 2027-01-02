@@ -1734,6 +1734,8 @@ body.tv-mode #tvStage .lesson-card.completed>.lesson-card-image{
  opacity:1!important;
 }
 body.tv-mode #tvStage .task-check-label{display:none!important}
+
+body.tv-mode #tvStage .lesson-card>b{border:0!important;box-shadow:none!important;background-image:none!important}
 </style>
 </head>
 <body>
@@ -2114,6 +2116,7 @@ function initTvScreen(){
       tvHtml=tvHtml.replace(/class="crest"/g,'class="crest" style="display:block!important;width:min(100%,240px)!important;max-width:240px!important;height:auto!important;aspect-ratio:1/1!important;object-fit:contain!important;margin:0 auto!important"');
       target.innerHTML=(isPotionTv?'':'<div class="kicker">Kapitola • '+escapeHtml(data.title||'Bradavice')+'</div><div class="progress-track"><div class="progress-fill" style="width:'+Math.max(0,Math.min(100,(data.progress||0)*20))+'%"></div></div>')+'<div class="panel'+(isPotionTv?' potion-tv-panel':'')+'">'+tvHtml+'</div>';
       target.querySelectorAll('.task-check-label').forEach(label=>label.remove());
+      target.querySelectorAll('.lesson-card').forEach(card=>{const img=card.querySelector('.lesson-card-image');if(img){const done=card.classList.contains('completed');img.style.setProperty('filter',done?'none':'grayscale(1) brightness(.38) saturate(.45)','important');img.style.setProperty('opacity',done?'1':'.82','important');}const heading=card.querySelector(':scope > b');if(heading){heading.style.setProperty('border-top','0','important');heading.style.setProperty('border-bottom','0','important');heading.style.setProperty('box-shadow','none','important');}});
        /* TV sorting view: show only the four house crests, never the children's list. */
        const panel=target.querySelector('.panel');
        /* Běžné TV kapitoly: pevně omezit samotný hnědý rámeček,
