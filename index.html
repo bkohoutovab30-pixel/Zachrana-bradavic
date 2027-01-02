@@ -1005,14 +1005,7 @@ body.tv-mode #tvStage p{font-size:clamp(13px,1.8vmin,20px);line-height:1.3}
   body.tv-mode #tvStage .hat-image{max-height:min(30dvh,34vw)!important}
   body.tv-mode #tvStage .house-list{margin:2px auto!important}
 }
-
-/* DRUHÁ HODINA – pátrání po receptu a příprava lektvaru */
-.potion-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
-.potion-step{display:flex;align-items:center;gap:12px;min-height:78px;padding:14px;background:linear-gradient(145deg,#17263b,#0b1424);border:1px solid #8e744d;color:#d8c8a9;opacity:.72}
-.potion-step.active{opacity:1;border-color:#f0d18a;background:linear-gradient(145deg,#68452f,#263b55);box-shadow:0 0 22px #e8c87933}
-.potion-step.completed{opacity:.9;border-color:#78916e}
 .potion-number{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border:1px solid #d6b36c;border-radius:50%;font-size:19px;color:#ffe5a7}
-.potion-step b{font-size:clamp(14px,1.8vw,19px);color:#ffe5a7}
 .potion-current{margin:18px 0;padding:clamp(18px,3vw,30px)}
 .potion-current h3{margin:8px 0 10px;font-size:clamp(24px,3vw,34px)}
 .potion-current p{font-size:clamp(16px,2vw,21px)}
@@ -1020,15 +1013,13 @@ body.tv-mode #tvStage p{font-size:clamp(13px,1.8vmin,20px);line-height:1.3}
 .potion-safety{text-align:center;font-size:14px}
 .potion-controls{align-items:center}
 .potion-controls .notice{max-width:560px}
-body.tv-mode #tvStage .potion-steps{gap:clamp(6px,1vw,14px);margin:clamp(10px,2vh,20px) 0}
-body.tv-mode #tvStage .potion-step{min-height:0;padding:clamp(10px,1.5vh,18px);gap:8px}
 body.tv-mode #tvStage .potion-number{width:clamp(28px,4vh,42px);height:clamp(28px,4vh,42px);flex-basis:clamp(28px,4vh,42px);font-size:clamp(15px,2vh,22px)}
 body.tv-mode #tvStage .potion-current{margin:clamp(8px,1.5vh,16px) 0;padding:clamp(14px,2vh,24px)}
 body.tv-mode #tvStage .potion-current h3{font-size:clamp(25px,4vh,42px)}
 body.tv-mode #tvStage .potion-current p{font-size:clamp(18px,2.6vh,27px);line-height:1.4}
 body.tv-mode #tvStage .potion-safety{font-size:clamp(13px,1.8vh,18px)}
-@media(max-width:700px){.potion-steps{grid-template-columns:1fr;gap:7px}.potion-step{min-height:58px}}
-@media(max-height:650px){body.tv-mode #tvStage .potion-steps{margin:6px 0}body.tv-mode #tvStage .potion-current{margin:5px 0;padding:10px 16px}body.tv-mode #tvStage .potion-current p{line-height:1.2}}
+@media(max-width:700px){}
+@media(max-height:650px){body.tv-mode #tvStage .potion-current{margin:5px 0;padding:10px 16px}body.tv-mode #tvStage .potion-current p{line-height:1.2}}
 
 /* Ilustrace Hodiny lektvarů – přizpůsobení notebooku i TV. */
 .scene-art .potion-hero{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;margin:0 auto}
@@ -1036,37 +1027,12 @@ body.tv-mode #tvStage .scene-art:has(.potion-hero){width:min(96vw,1500px);margin
 body.tv-mode #tvStage .scene-art .potion-hero{width:100%;max-height:68dvh;object-fit:contain}
 @media(max-height:650px){body.tv-mode #tvStage .scene-art .potion-hero{max-height:62dvh}}
 
-/* Na TV u lektvarů nezobrazujeme instrukce – ty předá dětem Moudrý klobouk. */
-body.tv-mode #tvStage .potion-steps:not(.spell-steps),
-body.tv-mode #tvStage .potion-current:not(.spell-current),
-body.tv-mode #tvStage .potion-safety,
-body.tv-mode #tvStage>.panel:has(.potion-steps:not(.spell-steps))>p{display:none!important}
-
 /* Hodina kouzel: ilustrace a tři zatemněné/odemčené symboly. */
 .scene-art .spell-hero{display:block;width:100%;height:auto;max-height:48vh;object-fit:contain;margin:0 auto}
-.spell-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.5vw,16px);margin:clamp(12px,2vh,22px) auto;max-width:1000px}
-.spell-step{min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 8px;border:2px solid #625a4b;border-radius:12px;background:linear-gradient(145deg,#172033,#0b1220);color:#8e887d;filter:grayscale(1);opacity:.48;box-shadow:inset 0 0 18px #0008;transition:all .5s ease}
-.spell-step .spell-glyph{font-family:Georgia,serif;font-size:clamp(36px,5vw,58px);line-height:1;color:#77716a;text-shadow:0 2px 6px #000}
-.spell-step b{font-size:clamp(12px,1.5vw,17px);color:#a49a87;text-align:center}
-.spell-step.completed{filter:none;opacity:1;border-color:#e5c779;background:radial-gradient(circle at 50% 25%,#77603b,#263149 75%);box-shadow:0 0 26px #e8c87977,inset 0 0 22px #f4d47722}
-.spell-step.completed .spell-glyph{color:#ffe7a0;text-shadow:0 0 9px #ffe6a0,0 0 24px #e8c879}
-.spell-step.completed b{color:#ffe6ae}
 body.tv-mode #tvStage .scene-art:has(.spell-hero){width:min(94vw,1250px);margin:clamp(4px,1vh,14px) auto;padding:0}
 body.tv-mode #tvStage .scene-art .spell-hero{max-height:43vh;width:100%}
-body.tv-mode #tvStage .spell-steps{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px);margin:clamp(8px,1.5vh,18px) auto}
-body.tv-mode #tvStage .spell-step{min-height:clamp(90px,16vh,160px);padding:clamp(8px,1.5vh,16px)}
-body.tv-mode #tvStage .spell-step .spell-glyph{font-size:clamp(42px,8vh,78px)}
-body.tv-mode #tvStage .spell-step b{font-size:clamp(14px,2.1vh,22px)}
 body.tv-mode #tvStage .spell-current{display:none!important}
-
-/* Hodina temných věd: na TV zůstane nadpis a tři přehledné čtverce s názvy zkoušek. */
-.dark-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.5vw,16px);max-width:1000px;margin:clamp(14px,2.5vh,26px) auto;width:100%}
-body.tv-mode #tvStage .panel:has(.dark-steps)>p,
-body.tv-mode #tvStage .dark-steps .task p,
-body.tv-mode #tvStage .dark-steps .task label{display:none!important}
-body.tv-mode #tvStage .dark-steps .task{aspect-ratio:1/1;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:clamp(10px,2vw,24px);margin:0;border:2px solid #806846;background:linear-gradient(145deg,#39352d,#171a18);box-shadow:inset 0 0 22px #0009,0 0 18px #c9a45f22}
-body.tv-mode #tvStage .dark-steps .task b{font-size:clamp(16px,2.2vw,27px);line-height:1.25;color:#e3c783}
-@media(max-width:700px){.dark-steps{gap:6px}body.tv-mode #tvStage .dark-steps .task{padding:7px}}
+@media(max-width:700px){}
 
 /* Na televizní obrazovce Hodiny kouzel ponecháme jen nadpis, ilustraci a tři symboly. */
 body.tv-mode #tvStage>p,
@@ -1076,19 +1042,14 @@ body.tv-mode #tvStage .potion-controls,
 body.tv-mode #tvStage>.toolbar,
 body.tv-mode #tvStage>#chapterMessage{display:none!important}
 
-@media(max-width:700px){.spell-steps{gap:6px}.spell-step{min-height:88px;padding:8px 4px}}
-@media(max-height:650px){body.tv-mode #tvStage .scene-art .spell-hero{max-height:35vh}body.tv-mode #tvStage .spell-step{min-height:78px}}
+@media(max-width:700px){}
+@media(max-height:650px){body.tv-mode #tvStage .scene-art .spell-hero{max-height:35vh}}
 
 /* Hodina lektvarů na TV – stejná kompozice jako další hodiny: ilustrace a tři čtvercové úkoly. */
 body.tv-mode #tvStage .scene-art:has(.potion-hero){width:min(94vw,1250px);margin:clamp(4px,1vh,14px) auto;padding:0}
 body.tv-mode #tvStage .scene-art .potion-hero{max-height:43vh;width:100%;object-fit:contain}
-body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps))>p,
-body.tv-mode #tvStage .potion-current:not(.spell-current){display:none!important}
-body.tv-mode #tvStage .potion-steps:not(.spell-steps){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px);width:min(94vw,1000px);margin:clamp(8px,1.5vh,18px) auto}
-body.tv-mode #tvStage .potion-step{aspect-ratio:1/1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(8px,1.5vh,16px);padding:clamp(10px,2vw,24px);border:2px solid #806846;border-radius:2px;background:linear-gradient(145deg,#39352d,#171a18);box-shadow:inset 0 0 22px #0009,0 0 18px #c9a45f22;opacity:1}
 body.tv-mode #tvStage .potion-number{width:clamp(38px,6vh,66px);height:clamp(38px,6vh,66px);flex:0 0 auto;border:2px solid #c9a45f;border-radius:50%;font-size:clamp(22px,3.5vh,38px);color:#e3c783}
-body.tv-mode #tvStage .potion-step b{font-size:clamp(16px,2.2vw,27px);line-height:1.25;color:#e3c783;text-align:center}
-@media(max-height:650px){body.tv-mode #tvStage .scene-art .potion-hero{max-height:37vh}body.tv-mode #tvStage .potion-steps:not(.spell-steps){margin:5px auto;gap:8px}body.tv-mode #tvStage .potion-step{padding:7px}}
+@media(max-height:650px){body.tv-mode #tvStage .scene-art .potion-hero{max-height:37vh}}
 
 
 /* OBRÁZKY V RÁMEČCÍCH – zachovat celý motiv, nikdy neořezávat. */
@@ -1119,50 +1080,6 @@ body.tv-mode #tvStage .potion-step b{font-size:clamp(16px,2.2vw,27px);line-heigh
  object-position:center;
  margin:0;
 }
-.spell-steps{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- width:min(100%,1000px);
- gap:clamp(8px,1.5vw,16px);
- margin:clamp(12px,2vh,22px) auto;
- align-items:stretch;
-}
-.spell-step{
- box-sizing:border-box;
- position:relative;
- display:grid;
- grid-template-rows:minmax(0,1fr) auto;
- align-items:center;
- justify-items:center;
- aspect-ratio:1 / 1;
- width:100%;
- min-width:0;
- min-height:0;
- padding:clamp(8px,1.3vw,16px);
- gap:8px;
- overflow:hidden;
-}
-.spell-step .spell-card-image{
- display:block;
- width:100%;
- height:100%;
- min-width:0;
- min-height:0;
- max-width:100%;
- max-height:100%;
- object-fit:contain;
- object-position:center;
- margin:0;
-}
-.spell-step b{
- display:block;
- width:100%;
- min-width:0;
- margin:0;
- text-align:center;
- line-height:1.2;
- font-size:clamp(12px,1.5vw,18px);
-}
 body.tv-mode #tvStage .scene-art:has(.spell-hero),
 body.tv-mode #tvStage .scene-art:has(.potion-hero){
  width:min(94vw,1500px);
@@ -1186,44 +1103,9 @@ body.tv-mode #tvStage .scene-art .potion-hero{
  max-height:100%;
  object-fit:contain;
 }
-body.tv-mode #tvStage .spell-steps{
- display:grid!important;
- grid-template-columns:repeat(3,minmax(0,1fr));
- width:min(94vw,1000px);
- gap:clamp(10px,2vw,24px);
- margin:clamp(8px,1.5vh,18px) auto;
-}
-body.tv-mode #tvStage .spell-step{
- display:grid;
- grid-template-rows:minmax(0,1fr) auto;
- aspect-ratio:1 / 1;
- width:100%;
- min-width:0;
- min-height:0;
- padding:clamp(8px,1.5vh,16px);
- overflow:hidden;
-}
-body.tv-mode #tvStage .spell-step .spell-card-image{
- display:block;
- width:100%;
- height:100%;
- min-width:0;
- min-height:0;
- max-width:100%;
- max-height:100%;
- object-fit:contain;
-}
-body.tv-mode #tvStage .spell-step b{
- display:block;
- width:100%;
- font-size:clamp(14px,2.1vh,22px);
- text-align:center;
-}
 @media(max-height:650px){
  body.tv-mode #tvStage .scene-art:has(.spell-hero),
  body.tv-mode #tvStage .scene-art:has(.potion-hero){max-height:34vh}
- body.tv-mode #tvStage .spell-steps{margin:5px auto;gap:8px}
- body.tv-mode #tvStage .spell-step{padding:6px}
 }
 
 /* HODINA KOUZEL – pevné pořadí obrázků na ovládací i TV obrazovce. */
@@ -1249,75 +1131,11 @@ body.tv-mode #tvStage .spell-step b{
   object-fit:contain;
   object-position:center;
 }
-#stage .spell-steps{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  width:min(100%,900px);
-  margin:12px auto 18px;
-  gap:clamp(8px,1.5vw,16px);
-}
-#stage .spell-step{
-  box-sizing:border-box;
-  display:grid;
-  grid-template-rows:minmax(0,1fr) auto;
-  aspect-ratio:1 / 1;
-  min-width:0;
-  min-height:0;
-  overflow:hidden;
-}
-#stage .spell-step .spell-card-image{
-  display:block;
-  width:100%;
-  height:100%;
-  min-width:0;
-  min-height:0;
-  object-fit:contain;
-  object-position:center;
-}
 body.tv-mode #tvStage .panel>p,
 body.tv-mode #tvStage .panel>h3{
   display:none!important;
 }
-body.tv-mode #tvStage .panel:has(.spell-steps){
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:clamp(4px,1vh,10px);
-  overflow:hidden!important;
-}
-body.tv-mode #tvStage .panel:has(.spell-steps) .scene-art:has(.spell-hero){
-  width:min(92vw,1200px);
-  max-width:1200px;
-  height:auto;
-  max-height:29vh;
-  aspect-ratio:16 / 7;
-  margin:4px auto;
-  flex:0 1 auto;
-}
-body.tv-mode #tvStage .panel:has(.spell-steps) .spell-steps{
-  display:grid!important;
-  grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  width:min(90vw,900px);
-  margin:4px auto;
-  gap:clamp(8px,1.2vw,16px);
-  flex:0 1 auto;
-}
-body.tv-mode #tvStage .panel:has(.spell-steps) .spell-step{
-  aspect-ratio:1 / 1;
-  min-height:0;
-  padding:clamp(6px,1vh,12px);
-}
-body.tv-mode #tvStage .panel:has(.spell-steps) .spell-step .spell-card-image{
-  width:100%;
-  height:100%;
-  max-width:100%;
-  max-height:100%;
-  object-fit:contain;
-}
 @media(max-height:650px){
-  body.tv-mode #tvStage .panel:has(.spell-steps) .scene-art:has(.spell-hero){max-height:24vh}
-  body.tv-mode #tvStage .panel:has(.spell-steps) .spell-steps{width:min(86vw,760px);gap:6px;margin:2px auto}
 }
 
 /* Hlavní ilustrace: zmenšení výšky o 0,5 cm (cca 19 px), bez ořezu motivu. */
@@ -1328,29 +1146,15 @@ body.tv-mode #tvStage .panel:has(.spell-steps) .spell-step .spell-card-image{
 body.tv-mode #tvStage .hat-image{max-height:calc(min(36dvh,38vw) - 19px)!important}
 body.tv-mode #tvStage .scene-art:has(.potion-hero),
 body.tv-mode #tvStage .scene-art:has(.spell-hero){max-height:calc(40vh - 19px)!important}
-body.tv-mode #tvStage .panel:has(.spell-steps) .scene-art:has(.spell-hero){max-height:calc(29vh - 19px)!important}
 @media(max-height:650px){
  body.tv-mode #tvStage .scene-art:has(.potion-hero),
  body.tv-mode #tvStage .scene-art:has(.spell-hero){max-height:calc(34vh - 19px)!important}
- body.tv-mode #tvStage .panel:has(.spell-steps) .scene-art:has(.spell-hero){max-height:calc(24vh - 19px)!important}
 }
-
-
-
-/* Hodina temných věd – stejné třífázové ovládání jako u lektvarů. */
-.dark-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.5vw,16px);width:min(100%,1000px);margin:clamp(10px,2vh,20px) auto}
-.dark-step{aspect-ratio:1/1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:clamp(8px,1.5vw,18px);box-sizing:border-box;text-align:center;border:2px solid #806846;background:linear-gradient(145deg,#292d29,#111a18);color:#e3c783;opacity:.62}
-.dark-step.active{opacity:1;border-color:#d6b36c;background:linear-gradient(145deg,#4b4935,#172b25);box-shadow:0 0 22px #c9a45f33}
-.dark-step.completed{opacity:.9;border-color:#78916e}
 .dark-number{display:grid;place-items:center;width:clamp(34px,5vh,54px);height:clamp(34px,5vh,54px);border:1px solid #d6b36c;border-radius:50%;font-size:clamp(18px,2.5vh,27px);flex:0 0 auto}
-.dark-step b{font-size:clamp(14px,1.8vw,20px);line-height:1.25}
-body.tv-mode #tvStage .dark-steps{width:min(94vw,1000px);gap:clamp(10px,2vw,24px);margin:clamp(8px,1.5vh,18px) auto}
-body.tv-mode #tvStage .dark-step{aspect-ratio:1/1;min-height:0;padding:clamp(10px,2vw,24px);gap:clamp(8px,1.5vh,16px);opacity:1}
-body.tv-mode #tvStage .dark-step b{font-size:clamp(16px,2.2vw,27px);line-height:1.25}
 body.tv-mode #tvStage .dark-number{width:clamp(38px,6vh,66px);height:clamp(38px,6vh,66px);font-size:clamp(22px,3.5vh,38px)}
 body.tv-mode #tvStage .dark-current{display:block!important}
 body.tv-mode #tvStage .dark-controls{display:none!important}
-@media(max-width:700px){.dark-steps{gap:6px}.dark-step{padding:7px}}
+@media(max-width:700px){}
 
 /* Zmenšení pouze velkých hlavních ilustrací o cca 0,5 cm.
    TV má vlastní rozměry, proto upravujeme i jeho rámečky přímo;
@@ -1449,59 +1253,6 @@ body.tv-mode #tvStage .scene-art:has(> img) > img{
   body.tv-mode #tvStage .scene-art:has(> .potion-hero){height:calc(34vh - 19px)!important}
   body.tv-mode #tvStage .scene-art:has(> .spell-hero){height:calc(24vh - 19px)!important}
 }
-
-
-/* Odškrtávání jednotlivých zkoušek v hodině temných věd. */
-#stage .dark-step{position:relative}
-#stage .dark-step .dark-check{display:flex;align-items:center;justify-content:center;gap:7px;margin:12px 0 0;color:#eadfca;font:13px Arial,sans-serif;letter-spacing:0}
-#stage .dark-step .dark-check input{width:auto;margin:0;accent-color:#c9a45f;transform:scale(1.15)}
-#stage .dark-step.completed{border-color:#b99b62;box-shadow:inset 0 0 22px #b99b6222,0 0 14px #c9a45f33}
-
-
-
-/* JEDNOTNÁ ŠABLONA VŠECH ÚKOLOVÝCH HODIN – ovládání i projekce */
-#stage .potion-steps,
-#stage .spell-steps,
-#stage .dark-steps{
-  display:grid!important;
-  grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  gap:clamp(10px,1.5vw,18px)!important;
-  width:100%!important;
-  max-width:1000px!important;
-  margin:18px auto 22px!important;
-  align-items:stretch!important;
-}
-#stage .potion-step,
-#stage .spell-step,
-#stage .dark-step{
-  box-sizing:border-box!important;
-  min-width:0!important;
-  min-height:clamp(112px,16vh,170px)!important;
-  aspect-ratio:1.35/1!important;
-  margin:0!important;
-  padding:clamp(12px,1.5vw,20px)!important;
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:10px!important;
-  text-align:center!important;
-  border:2px solid #a88b5d!important;
-  border-radius:4px!important;
-  background:linear-gradient(145deg,#454236,#20231f)!important;
-  box-shadow:inset 0 0 18px #0008,0 6px 15px #0005!important;
-  color:#f0e5cf!important;
-  opacity:1!important;
-  filter:none!important;
-}
-#stage .potion-step b,
-#stage .spell-step b,
-#stage .dark-step b{
-  color:#ead09a!important;
-  font-size:clamp(15px,1.5vw,20px)!important;
-  line-height:1.3!important;
-  text-align:center!important;
-}
 #stage .potion-number,
 #stage .spell-glyph,
 #stage .dark-number{
@@ -1515,20 +1266,6 @@ body.tv-mode #tvStage .scene-art:has(> img) > img{
   color:#f1d99f!important;
   font-size:clamp(22px,2.4vw,34px)!important;
   line-height:1!important;
-}
-#stage .spell-step .spell-card-image{
-  display:block!important;
-  width:clamp(54px,7vw,86px)!important;
-  height:clamp(54px,7vw,86px)!important;
-  object-fit:contain!important;
-}
-#stage .potion-step.active,
-#stage .spell-step.completed,
-#stage .dark-step.active,
-#stage .dark-step.completed{
-  border-color:#e2c47e!important;
-  background:linear-gradient(145deg,#665438,#30352e)!important;
-  box-shadow:0 0 18px #d8b87833,inset 0 0 18px #e8c87918!important;
 }
 #stage .task.potion-current,
 #stage .task.spell-current,
@@ -1590,10 +1327,6 @@ body.tv-mode #tvStage .scene-art:has(> img) > img{
   object-position:center!important;
 }
 @media(max-width:700px){
-  #stage .potion-steps,#stage .spell-steps,#stage .dark-steps{gap:6px!important}
-  #stage .potion-step,#stage .spell-step,#stage .dark-step{min-height:100px!important;padding:7px 4px!important}
-  #stage .potion-step b,#stage .spell-step b,#stage .dark-step b{font-size:12px!important}
-  #stage .spell-step .spell-card-image{width:42px!important;height:42px!important}
 }
 
 /* TV: stejná hierarchie, rozložení, rámečky a velikosti úkolových karet. */
@@ -1629,47 +1362,6 @@ body.tv-mode #tvStage .scene-art .potion-hero,
 body.tv-mode #tvStage .scene-art .spell-hero{
   width:100%!important;height:100%!important;max-height:100%!important;
   object-fit:contain!important;object-position:center!important;
-}
-body.tv-mode #tvStage .potion-steps,
-body.tv-mode #tvStage .spell-steps,
-body.tv-mode #tvStage .dark-steps{
-  display:grid!important;
-  grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  gap:clamp(10px,1.5vw,18px)!important;
-  width:min(94%,1000px)!important;
-  max-width:1000px!important;
-  margin:12px auto 16px!important;
-}
-body.tv-mode #tvStage .potion-step,
-body.tv-mode #tvStage .spell-step,
-body.tv-mode #tvStage .dark-step{
-  box-sizing:border-box!important;
-  min-width:0!important;
-  min-height:clamp(105px,17vh,160px)!important;
-  aspect-ratio:1.25/1!important;
-  margin:0!important;
-  padding:clamp(10px,1.5vw,18px)!important;
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:10px!important;
-  text-align:center!important;
-  border:2px solid #a88b5d!important;
-  border-radius:4px!important;
-  background:linear-gradient(145deg,#454236,#20231f)!important;
-  box-shadow:inset 0 0 18px #0008,0 6px 15px #0005!important;
-  color:#f0e5cf!important;
-  opacity:1!important;
-  filter:none!important;
-}
-body.tv-mode #tvStage .potion-step b,
-body.tv-mode #tvStage .spell-step b,
-body.tv-mode #tvStage .dark-step b{
-  color:#ead09a!important;
-  font-size:clamp(15px,1.7vw,23px)!important;
-  line-height:1.3!important;
-  text-align:center!important;
 }
 body.tv-mode #tvStage .potion-number,
 body.tv-mode #tvStage .spell-glyph,
@@ -1714,51 +1406,11 @@ body.tv-mode #tvStage .panel>.task:not(.potion-current):not(.spell-current):not(
 @media(max-height:650px){
  body.tv-mode #tvStage .scene-art:has(.potion-hero),
  body.tv-mode #tvStage .scene-art:has(.spell-hero){height:27vh!important;max-height:27vh!important}
- body.tv-mode #tvStage .potion-step,
- body.tv-mode #tvStage .spell-step,
- body.tv-mode #tvStage .dark-step{min-height:100px!important}
 }
 
 
 /* Zajistit, aby TV panel správně obalil i plovoucí závěrečné úkolové karty. */
 body.tv-mode #tvStage .panel:has(>.task:not(.potion-current):not(.spell-current):not(.dark-current)){display:flow-root!important}
-
-
-/* HODINA KOUZEL – obrázky vyplňují celé čtvercové karty, bez popisků. */
-#stage .spell-steps,
-body.tv-mode #tvStage .spell-steps{
-  grid-template-columns:repeat(3,minmax(0,1fr))!important;
-}
-#stage .spell-step,
-body.tv-mode #tvStage .spell-step{
-  box-sizing:border-box!important;
-  width:100%!important;
-  min-width:0!important;
-  min-height:0!important;
-  height:auto!important;
-  aspect-ratio:1 / 1!important;
-  padding:0!important;
-  gap:0!important;
-  overflow:hidden!important;
-  display:block!important;
-}
-#stage .spell-step .spell-card-image,
-body.tv-mode #tvStage .spell-step .spell-card-image{
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  min-width:100%!important;
-  min-height:100%!important;
-  max-width:none!important;
-  max-height:none!important;
-  margin:0!important;
-  object-fit:cover!important;
-  object-position:center!important;
-}
-#stage .spell-step b,
-body.tv-mode #tvStage .spell-step b{
-  display:none!important;
-}
 
 
 /* Jednoduché jednotné ovládání úkolů: checkbox pod kartou, splněná karta se zvýrazní. */
@@ -1769,7 +1421,6 @@ body.tv-mode #tvStage .spell-step b{
 }
 #stage .task-check-label{display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;margin:12px auto 2px!important;padding:8px 12px!important;color:#f0e5cf!important;font-size:15px!important;cursor:pointer!important}
 #stage .task-check-label input{width:20px!important;height:20px!important;accent-color:#d8b66f!important;cursor:pointer!important}
-#stage .spell-step .task-check-label{position:absolute!important;left:0!important;right:0!important;bottom:0!important;margin:0!important;padding:9px 4px!important;background:#111c!important}
 body.tv-mode #tvStage .task-check-label{display:none!important}
 
 
@@ -1780,25 +1431,12 @@ body:not(.tv-mode) #stage .crest{display:none!important}
 
 /* V ovládání nezobrazovat jednotlivé výsledky rozřazení – seznam dětí zůstane kompaktní. */
 #sorting .roster-row > div[id^="result"]{display:none!important}
-
-/* PÁTÁ HODINA – starověké runy ve stejném rozvržení jako předchozí zkoušky. */
-.rune-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.5vw,16px);max-width:1000px;margin:clamp(14px,2.5vh,26px) auto;width:100%}
-.rune-step{min-width:0;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:clamp(12px,1.6vw,20px);border:2px solid #806846;border-radius:3px;background:linear-gradient(145deg,#39352d,#171a18);box-shadow:inset 0 0 22px #0009,0 0 18px #c9a45f22}
 .rune-symbol{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 10px;border:2px double #c9a45f;background:radial-gradient(circle,#51432f,#171a18);color:#e8cf91;font-size:34px}
-.rune-step b{color:#e3c783;font-size:clamp(16px,1.7vw,21px);line-height:1.25}
-.rune-step p{flex:1;color:#d4c8b3;font-size:clamp(14px,1.25vw,17px);margin:9px 0}
 .rune-spell{max-width:760px;margin:22px auto 10px;padding:18px;text-align:center;border:3px double #c9a45f;background:radial-gradient(ellipse at 50% 0%,#5b4b34,#20231f 75%);box-shadow:inset 0 0 24px #c9a45f22,0 8px 22px #0007}
 .rune-spell strong{display:block;color:#f0d99f;font-size:clamp(24px,4vw,42px);letter-spacing:.12em;text-shadow:0 0 18px #e8c87955}
-#stage .rune-step .task-check-label{margin-top:auto!important}
-body.tv-mode #tvStage .rune-steps{gap:clamp(8px,1.5vw,16px);max-width:1100px;margin:clamp(12px,2.5vh,24px) auto}
-body.tv-mode #tvStage .rune-step{aspect-ratio:1/1;min-height:0;justify-content:center;padding:clamp(10px,2vw,24px)}
-body.tv-mode #tvStage .rune-step p,
-body.tv-mode #tvStage .rune-step .task-check-label{display:none!important}
-body.tv-mode #tvStage .rune-step .rune-symbol{width:clamp(42px,7vh,76px);height:clamp(42px,7vh,76px);font-size:clamp(28px,5vh,52px)}
-body.tv-mode #tvStage .rune-step b{font-size:clamp(16px,2.2vw,27px);line-height:1.25}
 body.tv-mode #tvStage .rune-spell{margin:clamp(8px,1.5vh,16px) auto;padding:clamp(10px,1.8vh,18px)}
-@media(max-width:700px){.rune-steps{gap:6px}.rune-step{padding:9px 6px;min-height:190px}.rune-step p{font-size:13px}}
-@media(max-height:650px){body.tv-mode #tvStage .rune-step .rune-symbol{width:38px;height:38px;font-size:28px}}
+@media(max-width:700px){}
+@media(max-height:650px){}
 
 
 /* Referenční tabulka run – zůstává skrytá, dokud ji organizátor neotevře. */
@@ -1824,7 +1462,6 @@ body.tv-mode #tvStage .rune-reference-table tr{display:grid;grid-template-column
 body.tv-mode #tvStage .rune-reference-table td{padding:8px 9px;font-size:clamp(19px,2.1vw,27px);line-height:1.05;border:0}
 body.tv-mode #tvStage .rune-reference-table .rune-table-symbol{font-size:clamp(38px,4vw,54px);line-height:1.05}
 body.tv-mode #tvStage.rune-table-open .rune-spell{display:none!important}
-body.tv-mode #tvStage.rune-table-open .rune-steps{display:none!important}
 body.tv-mode #tvStage .rune-reference-table.hidden{display:none!important}
 @media(max-width:520px){.rune-reference-table{padding:10px}.rune-reference-table th,.rune-reference-table td{padding:5px 8px}}
 
@@ -1851,142 +1488,13 @@ body.tv-mode #tvStage .rune-reference-controls{max-width:1500px}
 @media(max-width:900px){
  body.tv-mode #tvStage .rune-reference-table tbody{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-
-/* Ovládací obrazovka Hodiny temných věd – tři stejné čtverce v jedné řadě. */
-body:not(.tv-mode) #stage .dark-steps{
-  display:grid!important;
-  grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  align-items:stretch!important;
-  justify-items:stretch!important;
-  width:100%!important;
-  max-width:900px!important;
-  margin:20px auto 24px!important;
-  gap:clamp(10px,1.5vw,18px)!important;
-}
-body:not(.tv-mode) #stage .dark-step{
-  box-sizing:border-box!important;
-  width:100%!important;
-  aspect-ratio:1/1!important;
-  min-height:0!important;
-  height:auto!important;
-  margin:0!important;
-  padding:clamp(12px,1.5vw,20px)!important;
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:center!important;
-  text-align:center!important;
-}
-body:not(.tv-mode) #stage .dark-step p{
-  margin:10px 0!important;
-  line-height:1.4!important;
-}
-body:not(.tv-mode) #stage .dark-step .task-check-label{
-  margin-top:auto!important;
-}
 @media(max-width:700px){
-  body:not(.tv-mode) #stage .dark-steps{gap:6px!important}
-  body:not(.tv-mode) #stage .dark-step{padding:8px 5px!important}
-  body:not(.tv-mode) #stage .dark-step p{font-size:12px!important}
-}
-
-
-
-/* Tři čtvercové obrázkové karty pro hodinu lektvarů – stejné rozvržení jako u kouzel. */
-#stage .potion-steps:not(.spell-steps){
- display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.5vw,16px);
- width:min(100%,1000px);margin:clamp(12px,2vh,22px) auto;
-}
-#stage .potion-steps:not(.spell-steps) .potion-step{
- position:relative!important;display:block!important;aspect-ratio:1/1!important;min-height:0!important;
- padding:0!important;margin:0!important;overflow:hidden!important;opacity:.72;
- border:2px solid #806846!important;background:#171a18!important;
 }
 #stage .potion-card-image{
  display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
  object-fit:cover!important;object-position:center!important;margin:0!important;
 }
-#stage .potion-step b{
- position:absolute!important;left:0;right:0;bottom:0;padding:clamp(8px,1.2vw,14px) 5px!important;
- margin:0!important;text-align:center!important;font-size:clamp(13px,1.6vw,19px)!important;
- line-height:1.2!important;color:#ffe6ae!important;background:linear-gradient(transparent,#090d15ed 35%)!important;
-}
-#stage .potion-step p{display:none!important}
-#stage .potion-step .task-check-label{
- position:absolute!important;left:0;right:0;bottom:0;margin:0!important;
- padding:7px 3px!important;background:#090d15dd!important;font-size:13px!important;
-}
-#stage .potion-step:has(.task-check-label) b{bottom:34px!important}
-#stage .potion-step:has(.task-check:checked){opacity:1!important;border-color:#e8c879!important}
-body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step{padding:0!important;opacity:1!important}
-
-/* TV: tři obrázky lektvarů musí zůstat skutečně čtvercové stejně jako na ovládací obrazovce. */
-body.tv-mode #tvStage .potion-steps:not(.spell-steps){
- display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
- width:min(100%,1000px)!important;margin:clamp(10px,2vh,20px) auto!important;
- gap:clamp(8px,1.5vw,16px)!important;
-}
-body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step{
- position:relative!important;display:block!important;box-sizing:border-box!important;
- width:100%!important;min-width:0!important;min-height:0!important;
- aspect-ratio:1/1!important;height:auto!important;max-height:none!important;
- padding:0!important;margin:0!important;overflow:hidden!important;
- border:2px solid #806846!important;background:#171a18!important;
-}
-body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-card-image{
- display:block!important;position:absolute!important;inset:0!important;
- width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
- object-fit:cover!important;object-position:center!important;margin:0!important;
-}
-body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step b{
- position:absolute!important;left:0!important;right:0!important;bottom:0!important;
- padding:clamp(8px,1.2vw,14px) 5px!important;margin:0!important;
- text-align:center!important;font-size:clamp(16px,2.2vw,27px)!important;
- line-height:1.2!important;color:#ffe6ae!important;
- background:linear-gradient(transparent,#090d15ed 35%)!important;
-}
-body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step .task-check-label{display:none!important}
-
-body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step b{bottom:0!important;font-size:clamp(16px,2.2vw,27px)!important}
-body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step p{display:none!important}
-/* TV lektvary: bez titulků a dělicích čar, pouze tři rámečky. */
-body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) h3,
-body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) hr,
-body.tv-mode #tvStage .potion-steps:not(.spell-steps),
-body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step,
-body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step *{
- border-top:0!important;border-bottom:0!important;
-}
-/* TV lektvary: definitivně odstranit horizontální oddělovače pod kartami. */
-body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .potion-steps::before,
-body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .potion-steps::after,
-body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .potion-step::before,
-body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .potion-step::after,
-body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .potion-step *::before,
-body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .potion-step *::after{
- content:none!important;display:none!important;border:0!important;background:none!important;box-shadow:none!important;
-}
-body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .potion-steps{
- border:0!important;outline:0!important;box-shadow:none!important;background:none!important;
-}
-body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .potion-step{
- border:2px solid #806846!important;box-shadow:none!important;
-}
-body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .potion-step:not(:has(img)){
- border:0!important;
-}
-body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) hr,
-body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .divider,
-body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .separator{
- display:none!important;border:0!important;height:0!important;
-}
-body.tv-mode #tvStage .panel:has(.potion-steps:not(.spell-steps)) .potion-steps{
- margin:0 auto!important;padding:0!important;
-}
 @media(max-width:700px){
- #stage .potion-steps:not(.spell-steps){gap:6px!important}
- #stage .potion-steps:not(.spell-steps) .potion-step b{font-size:12px!important;padding:7px 2px!important}
- #stage .potion-step .task-check-label{font-size:11px!important;padding:5px 1px!important}
 }
 
 
@@ -2045,98 +1553,6 @@ body.tv-mode #tvStage .potion-tv-panel{
  border-image:none!important;outline:0!important;box-shadow:0 22px 55px #000b!important;
 }
 
-/* TV lektvary: odstranit linku přímo pod každou fotografií; rámeček karty zůstává. */
-body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step .potion-card-image{
- border:0!important;border-bottom:0!important;outline:0!important;box-shadow:none!important;
-}
-body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step,
-body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step b{
- outline:0!important;
-}
-body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step b::before,
-body.tv-mode #tvStage .potion-steps:not(.spell-steps) .potion-step b::after{
- content:none!important;display:none!important;border:0!important;box-shadow:none!important;
-}
-
-/* Temné vědy: nové ilustrace vyplní čtvercové karty bez deformace. */
-#stage .dark-step{position:relative;overflow:hidden;isolation:isolate;padding:0!important;}
-#stage .dark-step .dark-card-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;}
-#stage .dark-step b{z-index:1;position:absolute;left:0;right:0;bottom:0;padding:clamp(28px,5vh,54px) 9px 12px;background:linear-gradient(transparent,rgba(8,10,9,.94));color:#f2d99f!important;text-shadow:0 2px 5px #000;font-size:clamp(13px,1.5vw,19px)!important;}
-#stage .dark-step p{display:none!important;}
-#stage .dark-step .task-check-label{position:absolute;top:8px;right:8px;padding:5px 8px;border-radius:4px;background:rgba(10,12,10,.78);text-shadow:0 1px 3px #000;z-index:2;}
-body.tv-mode #tvStage .dark-step{position:relative!important;overflow:hidden!important;isolation:isolate!important;padding:0!important;}
-body.tv-mode #tvStage .dark-step .dark-card-image{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;z-index:0!important;}
-body.tv-mode #tvStage .dark-step b{z-index:1!important;position:absolute!important;left:0!important;right:0!important;bottom:0!important;padding:clamp(30px,5vh,58px) 10px 14px!important;background:linear-gradient(transparent,rgba(8,10,9,.95))!important;color:#f2d99f!important;text-shadow:0 2px 5px #000!important;}
-body.tv-mode #tvStage .dark-step p,body.tv-mode #tvStage .dark-step .task-check-label{display:none!important;}
-
-
-/* Starověké runy – tři čtvercové obrázkové karty sjednocené s ostatními hodinami. */
-#stage .rune-steps,
-body.tv-mode #tvStage .rune-steps{
- display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
- gap:clamp(8px,1.5vw,16px)!important;width:min(100%,1000px)!important;
- margin:clamp(12px,2vh,22px) auto!important;
-}
-#stage .rune-step,
-body.tv-mode #tvStage .rune-step{
- position:relative!important;display:block!important;box-sizing:border-box!important;
- width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;
- aspect-ratio:1/1!important;padding:0!important;margin:0!important;overflow:hidden!important;
-}
-#stage .rune-step .rune-card-image,
-body.tv-mode #tvStage .rune-step .rune-card-image{
- display:block!important;position:absolute!important;inset:0!important;
- width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;
- max-width:none!important;max-height:none!important;margin:0!important;
- object-fit:cover!important;object-position:center!important;z-index:0!important;
-}
-#stage .rune-step b,
-body.tv-mode #tvStage .rune-step b{
- position:absolute!important;z-index:1!important;left:0!important;right:0!important;bottom:0!important;
- display:block!important;padding:clamp(28px,5vh,54px) 9px 12px!important;
- margin:0!important;color:#f0d99f!important;text-shadow:0 2px 5px #000!important;
- background:linear-gradient(transparent,rgba(8,10,9,.94))!important;
- font-size:clamp(13px,1.5vw,19px)!important;line-height:1.25!important;
-}
-#stage .rune-step p{display:none!important}
-#stage .rune-step .task-check-label{position:absolute!important;z-index:2!important;top:8px!important;right:8px!important;left:auto!important;bottom:auto!important;margin:0!important;padding:5px 8px!important;border-radius:4px!important;background:rgba(10,12,10,.78)!important;text-shadow:0 1px 3px #000!important;}
-body.tv-mode #tvStage .rune-step p,
-body.tv-mode #tvStage .rune-step .task-check-label{display:none!important}
-
-/* Runy: checkbox „Splněno“ je pod obrázkem, mimo jeho plochu. */
-#stage .rune-step{
- aspect-ratio:auto!important;
- height:auto!important;
- padding:100% 0 42px!important;
- overflow:hidden!important;
-}
-#stage .rune-step .rune-card-image{
- inset:0 0 42px 0!important;
- width:100%!important;
- height:calc(100% - 42px)!important;
- min-height:0!important;
-}
-#stage .rune-step b{
- bottom:42px!important;
- padding:clamp(24px,4vh,44px) 9px 9px!important;
-}
-#stage .rune-step .task-check-label{
- position:absolute!important;
- z-index:2!important;
- left:0!important;right:0!important;bottom:0!important;top:auto!important;
- display:flex!important;
- box-sizing:border-box!important;
- height:42px!important;
- margin:0!important;
- padding:5px 8px!important;
- border-top:1px solid #a88b5d!important;
- border-radius:0!important;
- background:linear-gradient(180deg,#302b22,#171a18)!important;
-}
-body.tv-mode #tvStage .rune-step{aspect-ratio:1/1!important;padding:0!important}
-body.tv-mode #tvStage .rune-step .rune-card-image{inset:0!important;width:100%!important;height:100%!important}
-body.tv-mode #tvStage .rune-step b{bottom:0!important}
-
 /* Závěrečná ovládací obrazovka – jednotný bradavický pergamenový a zlatý styl. */
 #stage .finale-control{max-width:980px;margin:0 auto;padding:clamp(22px,4vw,42px);border:1px solid #b49765;border-radius:5px;background:linear-gradient(145deg,#293342f5,#111925 72%,#0e1520);box-shadow:inset 0 0 0 4px #111925,inset 0 0 0 5px #b497653d,0 18px 42px #0008;}
 #stage .finale-control .intro-art{margin-bottom:8px}
@@ -2167,31 +1583,7 @@ body.tv-mode #tvStage .rune-step b{bottom:0!important}
 #stage .finale-control .finale-spell p{margin:10px 0 0;color:#fff0c9;font-size:clamp(17px,2vw,21px);font-style:italic}
 #stage .finale-control .control-navigation{justify-content:flex-start}
 @media(max-width:650px){#stage .finale-control{min-height:620px;margin:12px 0 24px}#stage .finale-control .finale-content{align-self:end;padding:26px 20px 34px}#stage .finale-control .finale-artifacts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-\n/* Závěrečné karty dostanou skutečné obrázky z jednotlivých hodin. */\n#stage .finale-control .finale-artifact,#tvStage .finale-control .finale-artifact{overflow:hidden;min-height:150px;padding:8px;background:linear-gradient(145deg,#24231fef,#111923ed)}\n#stage .finale-control .finale-artifact img,#tvStage .finale-control .finale-artifact img{display:block;width:100%;height:105px;object-fit:cover;border:1px solid #a88b5d;margin:0 0 7px;filter:sepia(.12) contrast(1.05)}\n#stage .finale-control .finale-artifact b,#tvStage .finale-control .finale-artifact b{font-size:14px;line-height:1.25}\n@media(max-width:620px){#stage .finale-control .finale-artifact img,#tvStage .finale-control .finale-artifact img{height:88px}}\n
-/* Hradní pozadí ve všech jednotlivých úkolech napříč hodinami. */
-#stage .potion-step,
-#stage .spell-step,
-#stage .dark-step,
-#stage .rune-step,
-#tvStage .potion-step,
-#tvStage .spell-step,
-#tvStage .dark-step,
-#tvStage .rune-step{
- background-image:linear-gradient(rgba(8,13,22,.34),rgba(8,13,22,.68)),url("./bradavice-pozadi.png")!important;
- background-position:center!important;
- background-size:cover!important;
- background-repeat:no-repeat!important;
-}
-#stage .potion-step .potion-card-image,
-#stage .spell-step .spell-card-image,
-#stage .dark-step .dark-card-image,
-#stage .rune-step .rune-card-image,
-#tvStage .potion-step .potion-card-image,
-#tvStage .spell-step .spell-card-image,
-#tvStage .dark-step .dark-card-image,
-#tvStage .rune-step .rune-card-image{
- opacity:.82;
-}
+\n/* Závěrečné karty dostanou skutečné obrázky z jednotlivých hodin. */\n#stage .finale-control .finale-artifact,#tvStage .finale-control .finale-artifact{overflow:hidden;min-height:150px;padding:8px;background:linear-gradient(145deg,#24231fef,#111923ed)}\n#stage .finale-control .finale-artifact img,#tvStage .finale-control .finale-artifact img{display:block;width:100%;height:105px;object-fit:cover;border:1px solid #a88b5d;margin:0 0 7px;filter:sepia(.12) contrast(1.05)}\n#stage .finale-control .finale-artifact b,#tvStage .finale-control .finale-artifact b{font-size:14px;line-height:1.25}\n@media(max-width:620px){#stage .finale-control .finale-artifact img,#tvStage .finale-control .finale-artifact img{height:88px}}
 
 /* Obrázky na závěrečné obrazovce přesně vyplní šířku svých karet. */
 #stage .finale-control .finale-artifact,
@@ -2224,262 +1616,19 @@ body.tv-mode #tvStage .rune-step b{bottom:0!important}
 #tvStage .task-card.completed{
  background:linear-gradient(rgba(8,13,22,.30),rgba(8,13,22,.62)),url("./bradavice-pozadi.png") center center / cover no-repeat!important;
 }
-
-/* Hodina lektvarů: stejný hradní obrázek jako na úvodní obrazovce. */
-#stage:has(.potion-steps),
-body.tv-mode #tvStage .potion-tv-panel{
- background-image:linear-gradient(rgba(7,10,16,.48),rgba(7,10,16,.68)),url("./bradavice-pozadi.png")!important;
- background-position:center center!important;
- background-size:cover!important;
- background-repeat:no-repeat!important;
- background-color:#10141a!important;
-}
-
-/* Stejné hradní pozadí jako na úvodní obrazovce pro všechny zbývající hodiny. */
-#stage:has(.house-list),
-#stage:has(.spell-steps),
-#stage:has(.dark-steps),
-#stage:has(.rune-steps),
-body.tv-mode #tvStage .panel:has(.house-list),
-body.tv-mode #tvStage .panel:has(.spell-steps),
-body.tv-mode #tvStage .panel:has(.dark-steps),
-body.tv-mode #tvStage .panel:has(.rune-steps){
- background-image:linear-gradient(rgba(7,10,16,.48),rgba(7,10,16,.68)),url("./bradavice-pozadi.png")!important;
- background-position:center center!important;
- background-size:cover!important;
- background-repeat:no-repeat!important;
- background-color:#10141a!important;
-}
-
-/* Hradní fotografie patří jako pozadí celé plochy hodiny, ne do obrázkových karet úkolů. */
-#stage > .panel:has(.potion-steps),
-#stage > .panel:has(.house-list),
-#stage > .panel:has(.spell-steps),
-#stage > .panel:has(.dark-steps),
-#stage > .panel:has(.rune-steps),
-body.tv-mode #tvStage > .panel:has(.potion-steps),
-body.tv-mode #tvStage > .panel:has(.house-list),
-body.tv-mode #tvStage > .panel:has(.spell-steps),
-body.tv-mode #tvStage > .panel:has(.dark-steps),
-body.tv-mode #tvStage > .panel:has(.rune-steps){
- background-image:linear-gradient(rgba(7,10,16,.48),rgba(7,10,16,.68)),url("./bradavice-pozadi.png")!important;
- background-position:center center!important;
- background-size:cover!important;
- background-repeat:no-repeat!important;
- background-color:#10141a!important;
-}
-
-/* Obrázkové karty: odstranit vlastní tmavé podkladové plochy, ponechat pouze skutečný obrázek. */
-#stage .potion-step,
-#stage .spell-step,
-#stage .dark-step,
-#stage .rune-step,
-body.tv-mode #tvStage .potion-step,
-body.tv-mode #tvStage .spell-step,
-body.tv-mode #tvStage .dark-step,
-body.tv-mode #tvStage .rune-step{
- background:transparent!important;
- box-shadow:none!important;
- border-color:transparent!important;
-}
-
-/* Jednotný vzhled obrázkových karet ve všech hodinách – pevný rámeček, stejný čtverec a popisek. */
-#stage .potion-steps,#stage .spell-steps,#stage .dark-steps,#stage .rune-steps,
-body.tv-mode #tvStage .potion-steps,body.tv-mode #tvStage .spell-steps,
-body.tv-mode #tvStage .dark-steps,body.tv-mode #tvStage .rune-steps{
- display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
- gap:clamp(10px,2vw,22px)!important;align-items:stretch!important;
-}
-#stage .potion-step,#stage .spell-step,#stage .dark-step,#stage .rune-step,
-body.tv-mode #tvStage .potion-step,body.tv-mode #tvStage .spell-step,
-body.tv-mode #tvStage .dark-step,body.tv-mode #tvStage .rune-step{
- position:relative!important;display:block!important;box-sizing:border-box!important;
- width:100%!important;min-width:0!important;height:auto!important;aspect-ratio:1/1!important;
- padding:0!important;margin:0!important;overflow:hidden!important;isolation:isolate!important;
- border:3px double #c9a45f!important;border-radius:4px!important;
- background:linear-gradient(145deg,#292a25,#111514)!important;
- box-shadow:0 6px 18px #0009,inset 0 0 0 3px #171817!important;
-}
-#stage .potion-step img,#stage .spell-step img,#stage .dark-step img,#stage .rune-step img,
-body.tv-mode #tvStage .potion-step img,body.tv-mode #tvStage .spell-step img,
-body.tv-mode #tvStage .dark-step img,body.tv-mode #tvStage .rune-step img{
- position:absolute!important;inset:0!important;display:block!important;
- width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;
- max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;
- object-fit:cover!important;object-position:center!important;opacity:1!important;
- border:0!important;outline:0!important;box-shadow:none!important;
-}
-#stage .potion-step b,#stage .spell-step b,#stage .dark-step b,#stage .rune-step b,
-body.tv-mode #tvStage .potion-step b,body.tv-mode #tvStage .spell-step b,
-body.tv-mode #tvStage .dark-step b,body.tv-mode #tvStage .rune-step b{
- display:block!important;position:absolute!important;z-index:2!important;
- left:0!important;right:0!important;bottom:0!important;top:auto!important;
- box-sizing:border-box!important;margin:0!important;padding:clamp(24px,4vh,42px) 8px 10px!important;
- color:#f2d99f!important;text-align:center!important;line-height:1.2!important;
- font-size:clamp(13px,1.5vw,19px)!important;text-shadow:0 2px 5px #000!important;
- background:linear-gradient(transparent,rgba(8,10,9,.94))!important;
-}
-#stage .potion-step p,#stage .spell-step p,#stage .dark-step p,#stage .rune-step p,
-body.tv-mode #tvStage .potion-step p,body.tv-mode #tvStage .spell-step p,
-body.tv-mode #tvStage .dark-step p,body.tv-mode #tvStage .rune-step p{display:none!important}
-#stage .potion-step .task-check-label,#stage .spell-step .task-check-label,
-#stage .dark-step .task-check-label,#stage .rune-step .task-check-label{
- position:absolute!important;z-index:3!important;left:0!important;right:0!important;
- top:auto!important;bottom:0!important;display:flex!important;align-items:center!important;
- width:max-content!important;max-width:100%!important;margin:0!important;padding:5px 9px!important;
- border:1px solid #c9a45f!important;border-radius:0 4px 0 0!important;
- background:rgba(10,12,10,.88)!important;color:#f2e4c8!important;font-size:12px!important;
-}
-body.tv-mode #tvStage .potion-step .task-check-label,body.tv-mode #tvStage .spell-step .task-check-label,
-body.tv-mode #tvStage .dark-step .task-check-label,body.tv-mode #tvStage .rune-step .task-check-label{display:none!important}
 #stage .task-card.completed,body.tv-mode #tvStage .task-card.completed{
  border-color:#f0d99f!important;box-shadow:0 0 0 2px #c9a45f88,0 0 20px #c9a45f55!important;
 }
 @media(max-width:620px){
- #stage .potion-steps,#stage .spell-steps,#stage .dark-steps,#stage .rune-steps,
- body.tv-mode #tvStage .potion-steps,body.tv-mode #tvStage .spell-steps,
- body.tv-mode #tvStage .dark-steps,body.tv-mode #tvStage .rune-steps{gap:7px!important}
-}
-
-
-/* Checkbox je pod obrázkovým rámečkem; rámeček i obrázek mají shodný čtvercový formát. */
-#stage .potion-step,#stage .spell-step,#stage .dark-step,#stage .rune-step,
-body.tv-mode #tvStage .potion-step,body.tv-mode #tvStage .spell-step,
-body.tv-mode #tvStage .dark-step,body.tv-mode #tvStage .rune-step{
- display:flex!important;flex-direction:column!important;align-items:stretch!important;
- aspect-ratio:auto!important;height:auto!important;overflow:visible!important;
- padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
- box-shadow:none!important;
-}
-#stage .potion-step img,#stage .spell-step img,#stage .dark-step img,#stage .rune-step img,
-body.tv-mode #tvStage .potion-step img,body.tv-mode #tvStage .spell-step img,
-body.tv-mode #tvStage .dark-step img,body.tv-mode #tvStage .rune-step img{
- position:relative!important;inset:auto!important;display:block!important;
- box-sizing:border-box!important;width:100%!important;height:auto!important;
- aspect-ratio:1/1!important;min-width:0!important;min-height:0!important;
- max-width:100%!important;max-height:none!important;object-fit:cover!important;
- border:3px double #c9a45f!important;border-radius:4px!important;
- box-shadow:0 6px 18px #0009!important;
-}
-#stage .potion-step b,#stage .spell-step b,#stage .dark-step b,#stage .rune-step b,
-body.tv-mode #tvStage .potion-step b,body.tv-mode #tvStage .spell-step b,
-body.tv-mode #tvStage .dark-step b,body.tv-mode #tvStage .rune-step b{
- display:block!important;position:absolute!important;z-index:2!important;
- left:3px!important;right:3px!important;top:auto!important;bottom:42px!important;
- box-sizing:border-box!important;margin:0!important;padding:clamp(24px,4vh,42px) 8px 10px!important;
- color:#f2d99f!important;text-align:center!important;line-height:1.2!important;
- font-size:clamp(13px,1.5vw,19px)!important;text-shadow:0 2px 5px #000!important;
- background:linear-gradient(transparent,rgba(8,10,9,.94))!important;
-}
-#stage .potion-step .task-check-label,#stage .spell-step .task-check-label,
-#stage .dark-step .task-check-label,#stage .rune-step .task-check-label{
- position:relative!important;inset:auto!important;z-index:3!important;
- display:flex!important;align-items:center!important;justify-content:center!important;
- box-sizing:border-box!important;width:100%!important;max-width:none!important;
- min-height:34px!important;margin:7px 0 0!important;padding:5px 9px!important;
- border:1px solid #c9a45f!important;border-radius:4px!important;
- background:rgba(10,12,10,.88)!important;color:#f2e4c8!important;font-size:12px!important;
 }
 #stage .task-card.completed img,body.tv-mode #tvStage .task-card.completed img{
  border-color:#f0d99f!important;box-shadow:0 0 0 2px #c9a45f88,0 0 20px #c9a45f55!important;
 }
-body.tv-mode #tvStage .potion-step .task-check-label,body.tv-mode #tvStage .spell-step .task-check-label,
-body.tv-mode #tvStage .dark-step .task-check-label,body.tv-mode #tvStage .rune-step .task-check-label{display:none!important}
-
-
-/* Hodina kouzel – stejné plnobarevné karty jako v ostatních hodinách. */
-#stage .spell-step,body.tv-mode #tvStage .spell-step{
- filter:none!important;opacity:1!important;
- background:transparent!important;box-shadow:none!important;border:0!important;
-}
-#stage .spell-step.completed,body.tv-mode #tvStage .spell-step.completed{
- filter:none!important;opacity:1!important;
- background:transparent!important;box-shadow:none!important;border:0!important;
-}
-#stage .spell-step .spell-card-image,body.tv-mode #tvStage .spell-step .spell-card-image{
- filter:none!important;opacity:1!important;
-}
-
-/* Konečné sjednocení karet a viditelnosti ovládání úkolů ve všech hodinách. */
-#stage .potion-steps,#stage .spell-steps,#stage .dark-steps,#stage .rune-steps,
-body.tv-mode #tvStage .potion-steps,body.tv-mode #tvStage .spell-steps,
-body.tv-mode #tvStage .dark-steps,body.tv-mode #tvStage .rune-steps{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(10px,2vw,22px)!important;align-items:start!important}
-#stage .potion-step,#stage .spell-step,#stage .dark-step,#stage .rune-step,
-body.tv-mode #tvStage .potion-step,body.tv-mode #tvStage .spell-step,body.tv-mode #tvStage .dark-step,body.tv-mode #tvStage .rune-step{display:flex!important;position:relative!important;flex-direction:column!important;align-items:stretch!important;min-width:0!important;width:100%!important;height:auto!important;aspect-ratio:auto!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:none!important;opacity:1!important}
-#stage .potion-step img,#stage .spell-step img,#stage .dark-step img,#stage .rune-step img,body.tv-mode #tvStage .potion-step img,body.tv-mode #tvStage .spell-step img,body.tv-mode #tvStage .dark-step img,body.tv-mode #tvStage .rune-step img{display:block!important;position:relative!important;inset:auto!important;box-sizing:border-box!important;width:100%!important;height:auto!important;aspect-ratio:1/1!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:none!important;object-fit:cover!important;opacity:1!important;filter:none!important;border:3px double #c9a45f!important;border-radius:4px!important;box-shadow:0 6px 18px #0009!important}
-#stage .potion-step b,#stage .spell-step b,#stage .dark-step b,#stage .rune-step b,body.tv-mode #tvStage .potion-step b,body.tv-mode #tvStage .spell-step b,body.tv-mode #tvStage .dark-step b,body.tv-mode #tvStage .rune-step b{display:block!important;position:absolute!important;z-index:2!important;left:3px!important;right:3px!important;bottom:34px!important;top:auto!important;margin:0!important;padding:25px 8px 8px!important;color:#f2d99f!important;text-align:center!important;line-height:1.2!important;font-size:clamp(12px,1.4vw,18px)!important;text-shadow:0 2px 5px #000!important;background:linear-gradient(transparent,rgba(8,10,9,.94))!important}
-#stage .potion-step .task-check-label,#stage .spell-step .task-check-label,#stage .dark-step .task-check-label,#stage .rune-step .task-check-label{display:flex!important;position:relative!important;inset:auto!important;z-index:3!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;min-height:34px!important;margin:7px 0 0!important;padding:5px 9px!important;border:1px solid #c9a45f!important;border-radius:4px!important;background:rgba(10,12,10,.9)!important;color:#f2e4c8!important;font-size:12px!important}
 #stage .task-check-label input[type=checkbox]{display:inline-block!important;width:auto!important;min-width:16px!important;height:16px!important;margin:0 7px 0 0!important;accent-color:#c9a45f!important;opacity:1!important;visibility:visible!important}
 body.tv-mode #tvStage .task-check-label{display:none!important}
 #stage .task-card.completed img,body.tv-mode #tvStage .task-card.completed img{border-color:#f0d99f!important;box-shadow:0 0 0 2px #c9a45f88,0 0 20px #c9a45f55!important}
 #stage .potion-safety{display:none!important}
-@media(max-width:620px){#stage .potion-steps,#stage .spell-steps,#stage .dark-steps,#stage .rune-steps,body.tv-mode #tvStage .potion-steps,body.tv-mode #tvStage .spell-steps,body.tv-mode #tvStage .dark-steps,body.tv-mode #tvStage .rune-steps{gap:7px!important}}
-
-/* Výslovné zobrazení checkboxů na ovládací obrazovce – včetně lektvarů. */
-body:not(.tv-mode) #stage .potion-step .task-check-label,
-body:not(.tv-mode) #stage .potion-step .task-check-label input[type="checkbox"]{
- display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:5!important;pointer-events:auto!important;
-}
-body:not(.tv-mode) #stage .potion-step .task-check-label input[type="checkbox"]{
- display:inline-block!important;width:18px!important;min-width:18px!important;height:18px!important;margin:0 7px 0 0!important;accent-color:#c9a45f!important;
-}
-
-/* Lektvary: viditelný řádek Splněno pod každou kartou v ovládání. */
-body:not(.tv-mode) #stage .potion-step .potion-task-control{
- display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:20!important;
- align-items:center!important;justify-content:center!important;gap:8px!important;box-sizing:border-box!important;
- width:100%!important;min-height:38px!important;margin:7px 0 0!important;padding:6px 9px!important;
- border:1px solid #c9a45f!important;border-radius:4px!important;background:#20231f!important;
- color:#f2e4c8!important;font:14px Georgia,serif!important;cursor:pointer!important;
-}
-body:not(.tv-mode) #stage .potion-step .potion-task-control input[type="checkbox"]{
- display:inline-block!important;visibility:visible!important;opacity:1!important;position:static!important;
- width:19px!important;min-width:19px!important;height:19px!important;margin:0!important;
- accent-color:#c9a45f!important;pointer-events:auto!important;
-}
-
-/* FINÁLNÍ SJEDNOCENÍ OBRÁZKOVÝCH KARET VŠECH ČTYŘ HODIN */
-#stage .potion-steps,#stage .spell-steps,#stage .dark-steps,#stage .rune-steps,
-body.tv-mode #tvStage .potion-steps,body.tv-mode #tvStage .spell-steps,
-body.tv-mode #tvStage .dark-steps,body.tv-mode #tvStage .rune-steps{
- display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
- gap:clamp(10px,2vw,22px)!important;width:min(100%,1000px)!important;margin:18px auto 22px!important;
- align-items:start!important;
-}
-#stage .potion-step,#stage .spell-step,#stage .dark-step,#stage .rune-step,
-body.tv-mode #tvStage .potion-step,body.tv-mode #tvStage .spell-step,
-body.tv-mode #tvStage .dark-step,body.tv-mode #tvStage .rune-step{
- display:flex!important;position:relative!important;flex-direction:column!important;align-items:stretch!important;
- min-width:0!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;
- overflow:visible!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
- background:transparent!important;box-shadow:none!important;opacity:1!important;filter:none!important;
-}
-#stage .potion-step img,#stage .spell-step img,#stage .dark-step img,#stage .rune-step img,
-body.tv-mode #tvStage .potion-step img,body.tv-mode #tvStage .spell-step img,
-body.tv-mode #tvStage .dark-step img,body.tv-mode #tvStage .rune-step img{
- display:block!important;position:relative!important;inset:auto!important;box-sizing:border-box!important;
- width:100%!important;height:auto!important;aspect-ratio:1/1!important;min-width:0!important;min-height:0!important;
- max-width:100%!important;max-height:none!important;object-fit:cover!important;object-position:center!important;
- margin:0!important;border:3px double #c9a45f!important;border-radius:4px!important;
- box-shadow:0 6px 18px #0009!important;opacity:1!important;filter:none!important;
-}
-#stage .potion-step b,#stage .spell-step b,#stage .dark-step b,#stage .rune-step b,
-body.tv-mode #tvStage .potion-step b,body.tv-mode #tvStage .spell-step b,
-body.tv-mode #tvStage .dark-step b,body.tv-mode #tvStage .rune-step b{
- display:block!important;position:absolute!important;z-index:2!important;left:3px!important;right:3px!important;
- bottom:42px!important;top:auto!important;box-sizing:border-box!important;margin:0!important;
- padding:25px 8px 8px!important;color:#f2d99f!important;text-align:center!important;line-height:1.2!important;
- font-size:clamp(12px,1.4vw,18px)!important;text-shadow:0 2px 5px #000!important;
- background:linear-gradient(transparent,rgba(8,10,9,.94))!important;
-}
-#stage .potion-step .task-check-label,#stage .spell-step .task-check-label,
-#stage .dark-step .task-check-label,#stage .rune-step .task-check-label{
- display:flex!important;position:relative!important;inset:auto!important;z-index:3!important;
- align-items:center!important;justify-content:center!important;box-sizing:border-box!important;
- width:100%!important;min-height:38px!important;margin:7px 0 0!important;padding:6px 9px!important;
- border:1px solid #c9a45f!important;border-radius:4px!important;background:rgba(10,12,10,.9)!important;
- color:#f2e4c8!important;font-size:13px!important;cursor:pointer!important;
-}
+@media(max-width:620px){}
 #stage .task-check-label input[type=checkbox]{
  display:inline-block!important;visibility:visible!important;opacity:1!important;position:static!important;
  width:18px!important;min-width:18px!important;height:18px!important;margin:0 7px 0 0!important;
@@ -2490,230 +1639,61 @@ body.tv-mode #tvStage .task-check-label{display:none!important}
  border-color:#f0d99f!important;box-shadow:0 0 0 2px #c9a45f88,0 0 20px #c9a45f55!important;
 }
 @media(max-width:620px){
- #stage .potion-steps,#stage .spell-steps,#stage .dark-steps,#stage .rune-steps,
- body.tv-mode #tvStage .potion-steps,body.tv-mode #tvStage .spell-steps,
- body.tv-mode #tvStage .dark-steps,body.tv-mode #tvStage .rune-steps{gap:7px!important}
- #stage .potion-step b,#stage .spell-step b,#stage .dark-step b,#stage .rune-step b{font-size:11px!important}
- #stage .potion-step .task-check-label,#stage .spell-step .task-check-label,
- #stage .dark-step .task-check-label,#stage .rune-step .task-check-label{font-size:10px!important;padding:4px 2px!important}
 }
-
-/* KONEČNÁ OPRAVA KARET STAROVĚKÝCH RUN – samostatný obrázek, název a checkbox. */
-#stage .rune-steps{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;width:100%!important;max-width:1000px!important;margin:14px auto!important;}
-#stage .rune-step{position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;aspect-ratio:auto!important;padding:0!important;margin:0!important;overflow:hidden!important;border:2px solid #a88b5d!important;background:#111827!important;}
-#stage .rune-step .rune-card-image{position:relative!important;inset:auto!important;display:block!important;flex:0 0 auto!important;width:100%!important;height:auto!important;aspect-ratio:4/3!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:none!important;object-fit:cover!important;object-position:center!important;opacity:1!important;z-index:1!important;margin:0!important;}
-#stage .rune-step>b{position:static!important;display:block!important;box-sizing:border-box!important;width:100%!important;min-height:42px!important;padding:10px 6px!important;margin:0!important;text-align:center!important;color:#f0d99f!important;background:linear-gradient(180deg,#302b22,#171a18)!important;font-size:clamp(13px,1.35vw,18px)!important;line-height:1.2!important;}
-#stage .rune-step .task-check-label{position:static!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;box-sizing:border-box!important;width:100%!important;height:38px!important;margin:0!important;padding:5px!important;border-top:1px solid #a88b5d!important;background:#111827!important;color:#f3ead6!important;}
-#stage .rune-step .task-check-label input{display:inline-block!important;width:auto!important;margin:0!important;}
-@media(max-width:600px){#stage .rune-steps{gap:6px!important}#stage .rune-step>b{font-size:12px!important;padding:7px 3px!important}}
-
-/* Temné vědy: přepsání starších absolutních stylů, aby rámečky odpovídaly ostatním hodinám. */
-#stage .dark-step .dark-card-image,
-body.tv-mode #tvStage .dark-step .dark-card-image{
- position:relative!important;inset:auto!important;display:block!important;box-sizing:border-box!important;
- flex:0 0 auto!important;width:100%!important;height:auto!important;aspect-ratio:1/1!important;
- min-width:0!important;min-height:0!important;max-width:100%!important;max-height:none!important;
- object-fit:cover!important;object-position:center!important;margin:0!important;
- border:3px double #c9a45f!important;border-radius:4px!important;box-shadow:0 6px 18px #0009!important;
- opacity:1!important;filter:none!important;z-index:1!important;
-}
-#stage .dark-step,
-body.tv-mode #tvStage .dark-step{
- display:flex!important;position:relative!important;flex-direction:column!important;align-items:stretch!important;
- justify-content:flex-start!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;
- height:auto!important;min-height:0!important;aspect-ratio:auto!important;overflow:visible!important;
- margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
- background:transparent!important;box-shadow:none!important;opacity:1!important;filter:none!important;
-}
-#stage .dark-step>b,
-body.tv-mode #tvStage .dark-step>b{
- display:block!important;position:absolute!important;z-index:2!important;left:3px!important;right:3px!important;
- bottom:42px!important;top:auto!important;box-sizing:border-box!important;margin:0!important;
- padding:25px 8px 8px!important;color:#f2d99f!important;text-align:center!important;line-height:1.2!important;
- text-shadow:0 2px 5px #000!important;background:linear-gradient(transparent,rgba(8,10,9,.94))!important;
-}
-#stage .dark-step .task-check-label{
- display:flex!important;position:relative!important;inset:auto!important;z-index:3!important;
- align-items:center!important;justify-content:center!important;box-sizing:border-box!important;
- width:100%!important;min-height:38px!important;margin:7px 0 0!important;padding:6px 9px!important;
- border:1px solid #c9a45f!important;border-radius:4px!important;background:rgba(10,12,10,.9)!important;
- color:#f2e4c8!important;font-size:13px!important;
-}
-body.tv-mode #tvStage .dark-step .task-check-label{display:none!important}
-
-
-/* Hodina kouzel: stejné rozměry obrázkových rámečků jako u lektvarů, temných věd a run. */
-#stage .spell-step .spell-card-image,
-body.tv-mode #tvStage .spell-step .spell-card-image{
- position:relative!important;inset:auto!important;display:block!important;box-sizing:border-box!important;
- flex:0 0 auto!important;width:100%!important;height:auto!important;aspect-ratio:1/1!important;
- min-width:0!important;min-height:0!important;max-width:100%!important;max-height:none!important;
- object-fit:cover!important;object-position:center!important;margin:0!important;padding:0!important;
- border:3px double #c9a45f!important;border-radius:4px!important;box-shadow:0 6px 18px #0009!important;
- opacity:1!important;filter:none!important;z-index:1!important;
-}
-#stage .spell-step,
-body.tv-mode #tvStage .spell-step{
- display:flex!important;position:relative!important;flex-direction:column!important;align-items:stretch!important;
- justify-content:flex-start!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;
- height:auto!important;min-height:0!important;aspect-ratio:auto!important;overflow:visible!important;
- margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
- background:transparent!important;box-shadow:none!important;opacity:1!important;filter:none!important;
-}
-#stage .spell-step>b,
-body.tv-mode #tvStage .spell-step>b{
- display:block!important;position:absolute!important;z-index:2!important;left:3px!important;right:3px!important;
- bottom:42px!important;top:auto!important;box-sizing:border-box!important;margin:0!important;
- padding:25px 8px 8px!important;color:#f2d99f!important;text-align:center!important;line-height:1.2!important;
- text-shadow:0 2px 5px #000!important;background:linear-gradient(transparent,rgba(8,10,9,.94))!important;
-}
-#stage .spell-step .task-check-label{
- display:flex!important;position:relative!important;inset:auto!important;z-index:3!important;
- align-items:center!important;justify-content:center!important;box-sizing:border-box!important;
- width:100%!important;min-height:38px!important;margin:7px 0 0!important;padding:6px 9px!important;
- border:1px solid #c9a45f!important;border-radius:4px!important;background:rgba(10,12,10,.9)!important;
- color:#f2e4c8!important;font-size:13px!important;
-}
-body.tv-mode #tvStage .spell-step .task-check-label{display:none!important}
-
-
-/* JEDNOTNÝ VZHLED KARET VŠECH VYUČOVACÍCH HODIN – podle vzoru starověkých run. */
-#stage .potion-steps,#stage .spell-steps,#stage .dark-steps,#stage .rune-steps{
- display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
- gap:8px!important;width:min(100%,1000px)!important;margin:18px auto 22px!important;align-items:stretch!important;
-}
-#stage .potion-step,#stage .spell-step,#stage .dark-step,#stage .rune-step{
- display:flex!important;position:relative!important;flex-direction:column!important;align-items:stretch!important;
- min-width:0!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;
- overflow:hidden!important;margin:0!important;padding:2px!important;
- border:3px double #c9a45f!important;border-radius:2px!important;
- background:linear-gradient(145deg,#28251f,#101827)!important;
- box-shadow:0 4px 12px #0009!important;opacity:1!important;filter:none!important;
-}
-#stage .potion-step img,#stage .spell-step img,#stage .dark-step img,#stage .rune-step img{
- display:block!important;position:relative!important;inset:auto!important;box-sizing:border-box!important;
- width:100%!important;height:auto!important;aspect-ratio:4/3!important;min-width:0!important;min-height:0!important;
- max-width:100%!important;max-height:none!important;object-fit:cover!important;object-position:center!important;
- flex:0 0 auto!important;margin:0!important;border:0!important;border-radius:0!important;
- box-shadow:none!important;opacity:1!important;filter:none!important;
-}
-#stage .potion-step b,#stage .spell-step b,#stage .dark-step b,#stage .rune-step b{
- display:flex!important;position:static!important;z-index:auto!important;left:auto!important;right:auto!important;
- top:auto!important;bottom:auto!important;box-sizing:border-box!important;flex:1 0 auto!important;
- min-height:27px!important;align-items:center!important;justify-content:center!important;
- margin:0!important;padding:5px 4px!important;
- border-top:1px solid #c9a45f!important;border-bottom:1px solid #c9a45f!important;
- color:#f2d99f!important;text-align:center!important;line-height:1.15!important;
- font-size:clamp(11px,1.25vw,15px)!important;text-shadow:0 1px 3px #000!important;
- background:linear-gradient(90deg,#28251f,#493b28,#28251f)!important;
-}
-#stage .potion-step .task-check-label,#stage .spell-step .task-check-label,
-#stage .dark-step .task-check-label,#stage .rune-step .task-check-label{
- display:flex!important;position:static!important;inset:auto!important;z-index:3!important;
- flex:0 0 auto!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;
- width:100%!important;min-height:23px!important;margin:0!important;padding:3px 4px!important;
- border:0!important;border-radius:0!important;background:#101827!important;
- color:#f2e4c8!important;font-size:11px!important;line-height:1!important;cursor:pointer!important;
-}
-#stage .potion-step .task-check-label input[type=checkbox],#stage .spell-step .task-check-label input[type=checkbox],
-#stage .dark-step .task-check-label input[type=checkbox],#stage .rune-step .task-check-label input[type=checkbox]{
- display:inline-block!important;visibility:visible!important;opacity:1!important;position:static!important;
- width:13px!important;min-width:13px!important;height:13px!important;margin:0 4px 0 0!important;
- padding:0!important;accent-color:#c9a45f!important;pointer-events:auto!important;
-}
-#stage .potion-step.completed,#stage .spell-step.completed,#stage .dark-step.completed,#stage .rune-step.completed{
- border-color:#f0d99f!important;box-shadow:0 0 0 1px #c9a45f88,0 0 16px #c9a45f55!important;
-}
-body.tv-mode #tvStage .potion-steps,body.tv-mode #tvStage .spell-steps,
-body.tv-mode #tvStage .dark-steps,body.tv-mode #tvStage .rune-steps{
- display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;
- width:min(94vw,1000px)!important;margin:18px auto!important;align-items:stretch!important;
-}
-body.tv-mode #tvStage .potion-step,body.tv-mode #tvStage .spell-step,
-body.tv-mode #tvStage .dark-step,body.tv-mode #tvStage .rune-step{
- display:flex!important;flex-direction:column!important;align-items:stretch!important;overflow:hidden!important;
- min-width:0!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;
- margin:0!important;padding:2px!important;border:3px double #c9a45f!important;border-radius:2px!important;
- background:linear-gradient(145deg,#28251f,#101827)!important;box-shadow:0 4px 12px #0009!important;
-}
-body.tv-mode #tvStage .potion-step img,body.tv-mode #tvStage .spell-step img,
-body.tv-mode #tvStage .dark-step img,body.tv-mode #tvStage .rune-step img{
- display:block!important;position:relative!important;width:100%!important;height:auto!important;aspect-ratio:4/3!important;
- object-fit:cover!important;margin:0!important;border:0!important;box-shadow:none!important;
-}
-body.tv-mode #tvStage .potion-step b,body.tv-mode #tvStage .spell-step b,
-body.tv-mode #tvStage .dark-step b,body.tv-mode #tvStage .rune-step b{
- display:flex!important;position:static!important;min-height:27px!important;align-items:center!important;justify-content:center!important;
- margin:0!important;padding:5px 4px!important;border-top:1px solid #c9a45f!important;border-bottom:1px solid #c9a45f!important;
- color:#f2d99f!important;text-align:center!important;font-size:clamp(11px,1.25vw,15px)!important;
- background:linear-gradient(90deg,#28251f,#493b28,#28251f)!important;
-}
+@media(max-width:600px){}
 body.tv-mode #tvStage .task-check-label{display:none!important}
 @media(max-width:620px){
- #stage .potion-steps,#stage .spell-steps,#stage .dark-steps,#stage .rune-steps{gap:5px!important}
- #stage .potion-step b,#stage .spell-step b,#stage .dark-step b,#stage .rune-step b{font-size:10px!important;padding:4px 2px!important}
+}
+@media(max-width:620px){
 }
 
 
-/* Jediná společná komponenta karet pro všechny hodiny – vyšší priorita než starší styly. */
-#stage .potion-steps,#stage .spell-steps,#stage .dark-steps,#stage .rune-steps,
-body.tv-mode #tvStage .potion-steps,body.tv-mode #tvStage .spell-steps,
-body.tv-mode #tvStage .dark-steps,body.tv-mode #tvStage .rune-steps{
+/* JEDINÝ PLATNÝ VZHLED KARET VŠECH HODIN – vzor Hodiny kouzel. */
+#stage .lesson-cards,body.tv-mode #tvStage .lesson-cards{
  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
- gap:8px!important;width:100%!important;max-width:1000px!important;margin:18px auto 22px!important;
- align-items:stretch!important;
+ gap:6px!important;width:min(100%,660px)!important;max-width:660px!important;
+ margin:14px auto 18px!important;padding:0!important;align-items:stretch!important;
 }
-#stage .lesson-unified-card,body.tv-mode #tvStage .lesson-unified-card{
+#stage .lesson-card,body.tv-mode #tvStage .lesson-card{
  display:flex!important;position:relative!important;flex-direction:column!important;align-items:stretch!important;
  justify-self:stretch!important;box-sizing:border-box!important;min-width:0!important;width:100%!important;
- height:auto!important;min-height:0!important;aspect-ratio:auto!important;overflow:hidden!important;
- margin:0!important;padding:2px!important;border:3px double #c9a45f!important;border-radius:2px!important;
- background:linear-gradient(145deg,#28251f,#101827)!important;box-shadow:0 4px 12px #0009!important;
+ height:auto!important;min-height:0!important;overflow:hidden!important;margin:0!important;padding:2px!important;
+ border:2px solid #c9a45f!important;border-radius:0!important;background:#101522!important;
+ box-shadow:0 2px 8px #0009!important;
 }
-#stage .lesson-unified-card>img,body.tv-mode #tvStage .lesson-unified-card>img{
- display:block!important;position:relative!important;inset:auto!important;flex:0 0 auto!important;
- box-sizing:border-box!important;width:100%!important;height:auto!important;aspect-ratio:1/1!important;
- min-width:0!important;min-height:0!important;max-width:100%!important;max-height:none!important;
- object-fit:cover!important;object-position:center!important;margin:0!important;padding:0!important;
- border:0!important;border-radius:0!important;box-shadow:none!important;
+#stage .lesson-card>.lesson-card-image,body.tv-mode #tvStage .lesson-card>.lesson-card-image{
+ display:block!important;position:static!important;flex:0 0 auto!important;box-sizing:border-box!important;
+ width:100%!important;height:auto!important;aspect-ratio:1/1!important;min-width:0!important;min-height:0!important;
+ max-width:100%!important;max-height:none!important;object-fit:cover!important;object-position:center!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
 }
-#stage .lesson-unified-card>b,body.tv-mode #tvStage .lesson-unified-card>b{
- display:flex!important;position:static!important;inset:auto!important;flex:0 0 auto!important;
- box-sizing:border-box!important;width:100%!important;min-height:27px!important;align-items:center!important;
- justify-content:center!important;margin:0!important;padding:5px 4px!important;
- border-top:1px solid #c9a45f!important;border-bottom:1px solid #c9a45f!important;
- color:#f2d99f!important;text-align:center!important;line-height:1.15!important;
- font-size:clamp(11px,1.25vw,15px)!important;text-shadow:0 1px 3px #000!important;
- background:linear-gradient(90deg,#28251f,#493b28,#28251f)!important;
+#stage .lesson-card>b,body.tv-mode #tvStage .lesson-card>b{
+ display:flex!important;position:static!important;flex:0 0 auto!important;box-sizing:border-box!important;
+ width:100%!important;min-height:19px!important;align-items:center!important;justify-content:center!important;
+ margin:0!important;padding:3px 2px!important;border-top:1px solid #c9a45f!important;
+ border-bottom:1px solid #c9a45f!important;background:#182033!important;color:#f2d99f!important;
+ text-align:center!important;line-height:1.05!important;font-size:clamp(9px,1vw,12px)!important;
+ text-shadow:0 1px 3px #000!important;
 }
-#stage .lesson-unified-card>.task-check-label{
- display:flex!important;position:static!important;inset:auto!important;flex:0 0 auto!important;
- box-sizing:border-box!important;width:100%!important;min-height:23px!important;align-items:center!important;
- justify-content:center!important;margin:0!important;padding:3px 4px!important;border:0!important;
- border-radius:0!important;background:#101827!important;color:#f2e4c8!important;font-size:11px!important;
- line-height:1!important;cursor:pointer!important;
+#stage .lesson-card>.task-check-label,body.tv-mode #tvStage .lesson-card>.task-check-label{
+ display:flex!important;position:static!important;flex:0 0 auto!important;box-sizing:border-box!important;
+ width:100%!important;min-height:15px!important;align-items:center!important;justify-content:center!important;
+ margin:0!important;padding:2px!important;border:0!important;border-radius:0!important;
+ background:#101522!important;color:#f2e4c8!important;font-size:9px!important;line-height:1!important;
 }
-#stage .lesson-unified-card>.task-check-label input[type=checkbox]{
+#stage .lesson-card>.task-check-label input[type=checkbox],body.tv-mode #tvStage .lesson-card>.task-check-label input[type=checkbox]{
  display:inline-block!important;visibility:visible!important;opacity:1!important;position:static!important;
- width:13px!important;min-width:13px!important;height:13px!important;margin:0 4px 0 0!important;
+ width:10px!important;min-width:10px!important;height:10px!important;margin:0 4px 0 0!important;
  padding:0!important;accent-color:#c9a45f!important;pointer-events:auto!important;
 }
-#stage .lesson-unified-card.completed,body.tv-mode #tvStage .lesson-unified-card.completed{
- border-color:#f0d99f!important;box-shadow:0 0 0 1px #c9a45f88,0 0 16px #c9a45f55!important;
+#stage .lesson-card.completed,body.tv-mode #tvStage .lesson-card.completed{
+ border-color:#f0d99f!important;box-shadow:0 0 0 1px #c9a45f88,0 0 12px #c9a45f55!important;
 }
-body.tv-mode #tvStage .lesson-unified-card>.task-check-label{display:flex!important;position:static!important;inset:auto!important;flex:0 0 auto!important;box-sizing:border-box!important;width:100%!important;min-height:23px!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:3px 4px!important;border:0!important;border-radius:0!important;background:#101827!important;color:#f2e4c8!important;font-size:11px!important;line-height:1!important;cursor:pointer!important;}
 @media(max-width:620px){
- #stage .lesson-unified-card>b{font-size:10px!important;padding:4px 2px!important}
- #stage .potion-steps,#stage .spell-steps,#stage .dark-steps,#stage .rune-steps{gap:5px!important}
+ #stage .lesson-cards{gap:4px!important;width:100%!important}
+ #stage .lesson-card>b{font-size:8px!important}
+ #stage .lesson-card>.task-check-label{font-size:8px!important}
 }
-
-
-body.tv-mode #tvStage .lesson-unified-card>.task-check-label input[type=checkbox]{
- display:inline-block!important;visibility:visible!important;opacity:1!important;position:static!important;
- width:13px!important;min-width:13px!important;height:13px!important;margin:0 4px 0 0!important;
- padding:0!important;accent-color:#c9a45f!important;pointer-events:auto!important;
-}
-
 </style>
 </head>
 <body>
@@ -2955,7 +1935,7 @@ const potionSteps=[
 {title:'Rozluštění receptu',text:'Dejte všechny indicie dohromady. Vyberte správné ingredience a zjistěte správný poměr a pořadí.'},
 {title:'Míchání lektvaru',text:'Podle odhaleného receptu odměřte ingredience a společně připravte kouzelný nápoj.'}
 ];
-html+='<div class="potion-steps">'+potionSteps.map((step,index)=>'<div class="lesson-unified-card potion-step task-card '+((taskChecks[1]||[])[index]?'completed':'')+'"><img class="potion-card-image" src="'+['./lektvary/hled%C3%A1n%C3%AD_pergamenu.png','./lektvary/rozlu%C5%A1t%C4%9Bn%C3%AD_receptu.png','./lektvary/m%C3%ADch%C3%A1n%C3%AD_lektvaru.png'][index]+'" alt="'+step.title+'"><b>'+step.title+'</b><label class="task-check-label potion-task-control"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div>';
+html+='<div class="lesson-cards">'+potionSteps.map((step,index)=>'<div class="lesson-card task-card '+((taskChecks[1]||[])[index]?'completed':'')+'"><img class="lesson-card-image" src="'+['./lektvary/hled%C3%A1n%C3%AD_pergamenu.png','./lektvary/rozlu%C5%A1t%C4%9Bn%C3%AD_receptu.png','./lektvary/m%C3%ADch%C3%A1n%C3%AD_lektvaru.png'][index]+'" alt="'+step.title+'"><b>'+step.title+'</b><label class="task-check-label potion-task-control"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div>';
 }
 if(i===2){
 const spellSteps=[
@@ -2963,13 +1943,13 @@ const spellSteps=[
 {title:'Accio – Přivolání předmětu',text:'Namotávejte provázek a přitáhněte předmět k sobě. Kdo ho dokáže přivolat nejrychleji?'},
 {title:'Protego – Ochranný štít',text:'Házejte míčkem do koše. Každý přesný zásah posílí váš společný ochranný štít.'}
 ];
-html+='<div class="spell-steps">'+spellSteps.map((step,index)=>'<div class="lesson-unified-card spell-step task-card '+((taskChecks[2]||[])[index]?'completed':'')+'"><img class="spell-card-image" src="'+['./Wingardium%20Leviosa.png','./Accio.png','./Protego.png'][index]+'" alt="'+step.title+'"><b>'+step.title.split(/[–—-]/)[0].trim()+'</b><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div>';
+html+='<div class="lesson-cards">'+spellSteps.map((step,index)=>'<div class="lesson-card task-card '+((taskChecks[2]||[])[index]?'completed':'')+'"><img class="lesson-card-image" src="'+['./Wingardium%20Leviosa.png','./Accio.png','./Protego.png'][index]+'" alt="'+step.title+'"><b>'+step.title.split(/[–—-]/)[0].trim()+'</b><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div>';
 }
 if(i===3){
 const darkSteps=tasks[i];
-html+='<div class="dark-steps">'+darkSteps.map((step,index)=>'<div class="lesson-unified-card dark-step task-card '+((taskChecks[3]||[])[index]?'completed':'')+'"><img class="dark-card-image" src="./hodina%20temn%C3%BDch%20v%C4%9Bd/'+['Tajemstvi%20lesn%C3%AD%20mlhy.png','Stopy%20kouzeln%C3%BDch%20tvor%C5%AF.png','Setk%C3%A1n%C3%AD%20s%20temn%C3%BDm%20tvorem.png'][index]+'" alt="'+step[0]+'"><b>'+step[0]+'</b><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><div class="toolbar"><button onclick="complete(3)">Dokončit hodinu a pokračovat</button></div>';
+html+='<div class="lesson-cards">'+darkSteps.map((step,index)=>'<div class="lesson-card task-card '+((taskChecks[3]||[])[index]?'completed':'')+'"><img class="lesson-card-image" src="./hodina%20temn%C3%BDch%20v%C4%9Bd/'+['Tajemstvi%20lesn%C3%AD%20mlhy.png','Stopy%20kouzeln%C3%BDch%20tvor%C5%AF.png','Setk%C3%A1n%C3%AD%20s%20temn%C3%BDm%20tvorem.png'][index]+'" alt="'+step[0]+'"><b>'+step[0]+'</b><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><div class="toolbar"><button onclick="complete(3)">Dokončit hodinu a pokračovat</button></div>';
 }
-if(i===4){html+='<div class="rune-steps">'+tasks[i].map((step,index)=>'<div class="lesson-unified-card rune-step task-card '+((taskChecks[4]||[])[index]?'completed':'')+'"><img class="rune-card-image" src="'+['./hodina%20starov%C4%9Bk%C3%BDch%20run/hled%C3%A1n%C3%AD.png','./hodina%20starov%C4%9Bk%C3%BDch%20run/rozlu%C5%A1t%C4%9Bn%C3%AD.png','./hodina%20starov%C4%9Bk%C3%BDch%20run/kouzlo.png'][index]+'" alt="'+step[0]+'"><b>'+step[0]+'</b><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><div class="rune-spell"><div class="scene-caption">Zaklínadlo, které zachrání Bradavice</div><strong>SPOJME SE VŠICHNI SPOLU</strong></div><div class="rune-reference-controls"><button class="secondary" onclick="toggleRuneTable()">Zobrazit tabulku starověkých run</button><div id="runeReferenceTable" class="rune-reference-table hidden"><h3>Překladová tabulka starověkých run</h3><p class="notice">Podle čísla určete pořadí runy a přečtěte odpovídající písmeno. Mezery mezi slovy doplňte podle zaklínadla.</p><table><thead><tr><th>Písmeno</th><th>Runa</th></tr></thead><tbody>'+runeAlphabet.map(row=>'<tr><td><b>'+row.letter+'</b></td><td class="rune-table-symbol">'+row.rune+'</td></tr>').join('')+'</tbody></table><button class="ghost" onclick="toggleRuneTable()">Skrýt tabulku</button></div></div>'}
+if(i===4){html+='<div class="lesson-cards">'+tasks[i].map((step,index)=>'<div class="lesson-card task-card '+((taskChecks[4]||[])[index]?'completed':'')+'"><img class="lesson-card-image" src="'+['./hodina%20starov%C4%9Bk%C3%BDch%20run/hled%C3%A1n%C3%AD.png','./hodina%20starov%C4%9Bk%C3%BDch%20run/rozlu%C5%A1t%C4%9Bn%C3%AD.png','./hodina%20starov%C4%9Bk%C3%BDch%20run/kouzlo.png'][index]+'" alt="'+step[0]+'"><b>'+step[0]+'</b><label class="task-check-label"><input type="checkbox" class="task-check"> Splněno</label></div>').join('')+'</div><div class="rune-spell"><div class="scene-caption">Zaklínadlo, které zachrání Bradavice</div><strong>SPOJME SE VŠICHNI SPOLU</strong></div><div class="rune-reference-controls"><button class="secondary" onclick="toggleRuneTable()">Zobrazit tabulku starověkých run</button><div id="runeReferenceTable" class="rune-reference-table hidden"><h3>Překladová tabulka starověkých run</h3><p class="notice">Podle čísla určete pořadí runy a přečtěte odpovídající písmeno. Mezery mezi slovy doplňte podle zaklínadla.</p><table><thead><tr><th>Písmeno</th><th>Runa</th></tr></thead><tbody>'+runeAlphabet.map(row=>'<tr><td><b>'+row.letter+'</b></td><td class="rune-table-symbol">'+row.rune+'</td></tr>').join('')+'</tbody></table><button class="ghost" onclick="toggleRuneTable()">Skrýt tabulku</button></div></div>'}
 if(i!==3||darkPhase===3){html+='<div class="toolbar"><span class="notice">'+(done[i]?'Tuto hodinu už máte absolvovanou.':'Po splnění všech úkolů pokračujte do další hodiny.')+'</span><button onclick="complete('+i+')" '+(done[i]?'disabled':'')+'>'+(i===0?'Dokončit rozřazení':'Dokončit hodinu a pokračovat')+'</button></div>';}html+='<div class="control-navigation"><button class="secondary" onclick="navigateStep(-1)" '+(i===0?'disabled':'')+'>← Zpět</button><button class="secondary" onclick="navigateStep(1)" '+(i===chapters.length-1?'disabled':'')+'>Vpřed →</button><button type="button" class="ghost" data-restart-game onclick="restartGame();return false;">↻ Hrát od začátku</button></div><div id="chapterMessage" class="notice"></div>';$('stage').innerHTML=html;if(i===0&&names.length)renderSorting();restoreTaskChecks();saveGameState();syncTv()}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function saveNames(){const rows=$('names').value.split('\n').map(x=>x.trim()).filter(Boolean);names=[];vocativeNames=[];rows.forEach(row=>{const parts=row.split(/\s*[-–—]\s*/);names.push(parts[0].trim());vocativeNames.push((parts[1]||parts[0]).trim())});revealed={};summoned={};Object.keys(assignedHouses).forEach(k=>delete assignedHouses[k]);renderSorting();saveGameState()}
